@@ -36,3 +36,35 @@ python -m venv --system-site-packages --without-pip .venv-phase1
 ```
 
 默认使用 GPU `0 1 2 3 4`。可用 `--gpus 0` 在单张卡上顺序运行，或用 `--stage` 选择阶段。`with_external` 保留待审核的外部数据来源。本次德州角蜥测试图缺少公开身份标签，结果包含全量图对统计。
+
+## Phase 3 缓存基准
+
+Phase 3 在 `phase3-development` 分支运行。需要 Phase 2 完整本地产物和原有
+`.venv-phase1`。配置在 `configs/phase3/official_only.json`，MiewID 保持禁用。
+基准依次回放原始结果、在 Calib 比较配置、冻结参数、评估 Holdout，并输出角蜥无监督检索与聚类。
+
+在 Phase 3 检出目录执行，按实际位置设置以下路径。每次完整复跑使用新的输出目录。
+
+```bash
+project=/home/ngui/cv-proj1
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
+"$project/.venv-phase1/bin/python" -B scripts/phase3_benchmark.py \
+  --phase2 "$project/artifacts/phase2" \
+  --output "$project/artifacts/phase3/official_only_replay" \
+  --checkpoints "$project/checkpoints/lightglue" --stage all
+```
+
+可按 `baseline`、`calib`、`holdout`、`texas`、`report` 分阶段运行。
+`--checkpoints` 指向已下载并验证的 LightGlue 缓存。该选项补算猞猁 Calib
+Top-50 中缺失的图对，使用已有 ALIKED/DISK 描述子和 Pascal GPU。省略该选项时，
+基准记录配对覆盖率，缺少完整 Calib 候选的方法使用 DINOv2 排序。
+在本项目服务器上，设备 0 为通过验证的 TITAN X Pascal。
+
+输出目录包括报告、阶段日志、试验 JSON、冻结配置、Query 预测，以及角蜥邻居和簇成员。
+缓存图实验和输出依赖的文件使用 SHA-256 记录。聚类及角蜥实验使用 CPU 缓存。
+相同输出目录中的已完成阶段会拒绝重写。
+
+```bash
+PYTHONPATH=scripts "$project/.venv-phase1/bin/python" -B -m unittest discover -s tests -v
+```

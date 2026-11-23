@@ -95,10 +95,10 @@ def image_variant(path, variant):
     raise ValueError(f"Unknown crop variant: {variant}")
 
 
-def initialize_weights(method):
+def initialize_weights(method, checkpoint_root=None):
     from test_lightglue import weight_cache
     os.environ["TORCH_FORCE_WEIGHTS_ONLY_LOAD"] = "1"
-    return weight_cache(method)
+    return weight_cache(method) if checkpoint_root is None else weight_cache(method, checkpoint_root)
 
 
 def local_root(options):
@@ -299,17 +299,20 @@ def texas_pairs(frame):
     return pd.DataFrame(itertools.combinations(indices, 2), columns=["a", "b"])
 
 
-def match_pairs(options, frame, pairs, method, dataset, variant, part, parts, caps, output_scope=None):
+def match_pairs(options, frame, pairs, method, dataset, variant, part, parts, caps, output_scope=None,
+                *, descriptor_cache=None, output_directory=None, checkpoint_root=None):
     torch = cuda()
     from lightglue import LightGlue
 
     cv2.setNumThreads(1)
-    revision, weights = initialize_weights(method)
+    revision, weights = initialize_weights(method, checkpoint_root)
     torch.backends.cuda.enable_mem_efficient_sdp(True)
-    directory = PHASE/"pair_benchmark"/options["name"]/dataset/(output_scope or variant)/method
+    directory = (output_directory if output_directory is not None else
+                 PHASE/"pair_benchmark"/options["name"]/dataset/(output_scope or variant)/method)
     directory.mkdir(parents=True, exist_ok=True)
     target = directory/f"part_{part:02d}_of_{parts:02d}_kp{'-'.join(map(str,caps))}.csv.gz"
-    cache_path = local_root(options)/dataset/variant/f"{method}.h5"
+    cache_path = (descriptor_cache if descriptor_cache is not None else
+                  local_root(options)/dataset/variant/f"{method}.h5")
     selected = pairs.iloc[part::parts][["a", "b"]].to_numpy(dtype=np.int32)
     plan_hash = hashlib.sha256(selected.tobytes()).hexdigest()
     meta = target.with_suffix(".json")

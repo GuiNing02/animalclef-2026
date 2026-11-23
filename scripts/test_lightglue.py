@@ -14,8 +14,7 @@ from benchmark_models import (
 )
 
 
-def weight_cache(method):
-    root = CHECKPOINTS / "lightglue"
+def weight_cache(method, root=CHECKPOINTS / "lightglue"):
     manifest = read_json(root / "weights.json")
     pair = manifest["methods"][method]
     for entry in pair:
