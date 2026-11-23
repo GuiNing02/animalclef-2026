@@ -1,0 +1,1815 @@
+{
+  "images": 274,
+  "labeled_images": 0,
+  "pairs_per_crop_cap": 37401,
+  "top_k": 10,
+  "supervised_metrics": null,
+  "graph_stability": {
+    "512/none": {
+      "raw_ventral_topk_jaccard": 0.07525917269199907,
+      "raw_topk_jaccard_vs_dino": 0.025076332236057437,
+      "ventral_topk_jaccard_vs_dino": 0.028806630860821723
+    },
+    "512/affine": {
+      "raw_ventral_topk_jaccard": 0.09665305881210606,
+      "raw_topk_jaccard_vs_dino": 0.04797725851769828,
+      "ventral_topk_jaccard_vs_dino": 0.04952116587446862
+    },
+    "512/homography": {
+      "raw_ventral_topk_jaccard": 0.09536054785597169,
+      "raw_topk_jaccard_vs_dino": 0.04735611750142496,
+      "ventral_topk_jaccard_vs_dino": 0.04837524073530039
+    },
+    "1024/none": {
+      "raw_ventral_topk_jaccard": 0.08153017257613764,
+      "raw_topk_jaccard_vs_dino": 0.025903997147584863,
+      "ventral_topk_jaccard_vs_dino": 0.027949148669584367
+    },
+    "1024/affine": {
+      "raw_ventral_topk_jaccard": 0.12093236774599908,
+      "raw_topk_jaccard_vs_dino": 0.046257272277588204,
+      "ventral_topk_jaccard_vs_dino": 0.050231444863769556
+    },
+    "1024/homography": {
+      "raw_ventral_topk_jaccard": 0.107253634631547,
+      "raw_topk_jaccard_vs_dino": 0.03935221802897109,
+      "ventral_topk_jaccard_vs_dino": 0.04248177693410569
+    }
+  },
+  "cases": {
+    "dinov2/raw": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.5051094890510949,
+      "median_neighbor_score": 0.948129266500473,
+      "median_neighbor_match_confidence": null,
+      "median_neighbor_affine_inliers": null,
+      "cluster_profiles": {
+        "average": {
+          "0.85": {
+            "clusters": 2,
+            "singletons": 1,
+            "max_size": 273,
+            "size_histogram": {
+              "1": 1,
+              "273": 1
+            }
+          }
+        },
+        "complete": {
+          "0.85": {
+            "clusters": 8,
+            "singletons": 0,
+            "max_size": 91,
+            "size_histogram": {
+              "2": 1,
+              "13": 1,
+              "23": 1,
+              "25": 1,
+              "28": 1,
+              "29": 1,
+              "63": 1,
+              "91": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.85": {
+            "clusters": 1,
+            "singletons": 0,
+            "max_size": 274,
+            "size_histogram": {
+              "274": 1
+            }
+          }
+        }
+      }
+    },
+    "aliked/raw/512/none": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.6094890510948905,
+      "median_neighbor_score": 0.344274565577507,
+      "median_neighbor_match_confidence": 0.3451772779226303,
+      "median_neighbor_affine_inliers": 7.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 156,
+            "singletons": 70,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 70,
+              "2": 67,
+              "3": 11,
+              "4": 5,
+              "5": 2,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 219,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 28,
+              "3": 4,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 160,
+            "singletons": 69,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 69,
+              "2": 78,
+              "3": 7,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 218,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 27,
+              "3": 5,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 220,
+            "singletons": 183,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 183,
+              "2": 28,
+              "3": 5,
+              "4": 2,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 76,
+            "singletons": 20,
+            "max_size": 23,
+            "size_histogram": {
+              "1": 20,
+              "2": 17,
+              "3": 9,
+              "4": 13,
+              "5": 6,
+              "6": 3,
+              "7": 3,
+              "8": 1,
+              "9": 1,
+              "12": 1,
+              "20": 1,
+              "23": 1
+            }
+          },
+          "0.55": {
+            "clusters": 211,
+            "singletons": 175,
+            "max_size": 8,
+            "size_histogram": {
+              "1": 175,
+              "2": 22,
+              "3": 6,
+              "4": 6,
+              "5": 1,
+              "8": 1
+            }
+          },
+          "0.75": {
+            "clusters": 218,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 26,
+              "3": 4,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.5672514619883041,
+        "average/0.35/0.75": 0.52046783625731,
+        "average/0.55/0.75": 0.9175257731958762,
+        "complete/0.35/0.55": 0.5909090909090909,
+        "complete/0.35/0.75": 0.5584415584415584,
+        "complete/0.55/0.75": 0.945054945054945,
+        "chinese_whispers/0.35/0.55": 0.11912943871706758,
+        "chinese_whispers/0.35/0.75": 0.10776361529548088,
+        "chinese_whispers/0.55/0.75": 0.8157894736842105
+      }
+    },
+    "aliked/raw/512/affine": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.5861313868613138,
+      "median_neighbor_score": 0.1692445871109763,
+      "median_neighbor_match_confidence": 0.2822237610816955,
+      "median_neighbor_affine_inliers": 15.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 213,
+            "singletons": 174,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 174,
+              "2": 27,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 219,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 28,
+              "3": 4,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 213,
+            "singletons": 174,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 174,
+              "2": 27,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 220,
+            "singletons": 181,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 181,
+              "2": 29,
+              "3": 6,
+              "4": 3,
+              "5": 1
+            }
+          },
+          "0.75": {
+            "clusters": 223,
+            "singletons": 184,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 184,
+              "2": 30,
+              "3": 7,
+              "4": 1,
+              "5": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 211,
+            "singletons": 173,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 173,
+              "2": 25,
+              "3": 6,
+              "4": 4,
+              "5": 2,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 218,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 26,
+              "3": 4,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.95,
+        "average/0.35/0.75": 0.89,
+        "average/0.55/0.75": 0.9368421052631579,
+        "complete/0.35/0.55": 0.75,
+        "complete/0.35/0.75": 0.67,
+        "complete/0.55/0.75": 0.8933333333333333,
+        "chinese_whispers/0.35/0.55": 0.8981481481481481,
+        "chinese_whispers/0.35/0.75": 0.8611111111111112,
+        "chinese_whispers/0.55/0.75": 0.9587628865979382
+      }
+    },
+    "aliked/raw/512/homography": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.5781021897810219,
+      "median_neighbor_score": 0.22666861489415163,
+      "median_neighbor_match_confidence": 0.28977154195308685,
+      "median_neighbor_affine_inliers": 14.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 209,
+            "singletons": 167,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 167,
+              "2": 29,
+              "3": 7,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 219,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 28,
+              "3": 4,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 209,
+            "singletons": 167,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 167,
+              "2": 29,
+              "3": 7,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 218,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 27,
+              "3": 5,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 220,
+            "singletons": 183,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 183,
+              "2": 28,
+              "3": 5,
+              "4": 2,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 203,
+            "singletons": 163,
+            "max_size": 8,
+            "size_histogram": {
+              "1": 163,
+              "2": 25,
+              "3": 6,
+              "4": 5,
+              "5": 3,
+              "8": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 218,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 26,
+              "3": 4,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.9238095238095239,
+        "average/0.35/0.75": 0.8476190476190476,
+        "average/0.55/0.75": 0.9175257731958762,
+        "complete/0.35/0.55": 0.8666666666666667,
+        "complete/0.35/0.75": 0.819047619047619,
+        "complete/0.55/0.75": 0.945054945054945,
+        "chinese_whispers/0.35/0.55": 0.7404580152671756,
+        "chinese_whispers/0.35/0.75": 0.7099236641221374,
+        "chinese_whispers/0.55/0.75": 0.9587628865979382
+      }
+    },
+    "aliked/raw/1024/none": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.6007299270072993,
+      "median_neighbor_score": 0.2886776775121689,
+      "median_neighbor_match_confidence": 0.2892200946807861,
+      "median_neighbor_affine_inliers": 11.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 194,
+            "singletons": 136,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 136,
+              "2": 46,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 215,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 25,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 194,
+            "singletons": 136,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 136,
+              "2": 46,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 179,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 179,
+              "2": 26,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 218,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 25,
+              "3": 5,
+              "4": 5,
+              "7": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 169,
+            "singletons": 115,
+            "max_size": 9,
+            "size_histogram": {
+              "1": 115,
+              "2": 29,
+              "3": 14,
+              "4": 3,
+              "5": 4,
+              "6": 3,
+              "9": 1
+            }
+          },
+          "0.55": {
+            "clusters": 215,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 25,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.8235294117647058,
+        "average/0.35/0.75": 0.7983193277310925,
+        "average/0.55/0.75": 0.9693877551020408,
+        "complete/0.35/0.55": 0.8067226890756303,
+        "complete/0.35/0.75": 0.7647058823529411,
+        "complete/0.55/0.75": 0.9479166666666666,
+        "chinese_whispers/0.35/0.55": 0.4666666666666667,
+        "chinese_whispers/0.35/0.75": 0.4523809523809524,
+        "chinese_whispers/0.55/0.75": 0.9693877551020408
+      }
+    },
+    "aliked/raw/1024/affine": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.5905109489051095,
+      "median_neighbor_score": 0.224948763847351,
+      "median_neighbor_match_confidence": 0.2452854141592979,
+      "median_neighbor_affine_inliers": 24.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 211,
+            "singletons": 170,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 170,
+              "2": 29,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 211,
+            "singletons": 170,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 170,
+              "2": 29,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 218,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 25,
+              "3": 5,
+              "4": 5,
+              "7": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 206,
+            "singletons": 165,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 165,
+              "2": 25,
+              "3": 10,
+              "4": 3,
+              "5": 2,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.9509803921568627,
+        "average/0.35/0.75": 0.9313725490196079,
+        "average/0.55/0.75": 0.979381443298969,
+        "complete/0.35/0.55": 0.9313725490196079,
+        "complete/0.35/0.75": 0.8921568627450981,
+        "complete/0.55/0.75": 0.9578947368421052,
+        "chinese_whispers/0.35/0.55": 0.8508771929824561,
+        "chinese_whispers/0.35/0.75": 0.8333333333333334,
+        "chinese_whispers/0.55/0.75": 0.979381443298969
+      }
+    },
+    "aliked/raw/1024/homography": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.5912408759124088,
+      "median_neighbor_score": 0.2491478205968936,
+      "median_neighbor_match_confidence": 0.2584158182144165,
+      "median_neighbor_affine_inliers": 20.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 210,
+            "singletons": 168,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 168,
+              "2": 30,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 210,
+            "singletons": 168,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 168,
+              "2": 30,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 218,
+            "singletons": 182,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 182,
+              "2": 25,
+              "3": 5,
+              "4": 5,
+              "7": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 203,
+            "singletons": 161,
+            "max_size": 8,
+            "size_histogram": {
+              "1": 161,
+              "2": 26,
+              "3": 10,
+              "4": 2,
+              "5": 3,
+              "8": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 180,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 180,
+              "2": 24,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.941747572815534,
+        "average/0.35/0.75": 0.9223300970873787,
+        "average/0.55/0.75": 0.979381443298969,
+        "complete/0.35/0.55": 0.9223300970873787,
+        "complete/0.35/0.75": 0.883495145631068,
+        "complete/0.55/0.75": 0.9578947368421052,
+        "chinese_whispers/0.35/0.55": 0.7698412698412699,
+        "chinese_whispers/0.35/0.75": 0.753968253968254,
+        "chinese_whispers/0.55/0.75": 0.979381443298969
+      }
+    },
+    "aliked/lizard_ventral/512/none": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.6583941605839416,
+      "median_neighbor_score": 0.3569629254440466,
+      "median_neighbor_match_confidence": 0.3599719703197479,
+      "median_neighbor_affine_inliers": 5.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 147,
+            "singletons": 48,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 48,
+              "2": 83,
+              "3": 8,
+              "4": 6,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 220,
+            "singletons": 183,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 183,
+              "2": 28,
+              "3": 4,
+              "4": 4,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 155,
+            "singletons": 52,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 52,
+              "2": 92,
+              "3": 7,
+              "4": 3,
+              "5": 1
+            }
+          },
+          "0.55": {
+            "clusters": 220,
+            "singletons": 179,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 179,
+              "2": 32,
+              "3": 6,
+              "4": 2,
+              "5": 1
+            }
+          },
+          "0.75": {
+            "clusters": 225,
+            "singletons": 185,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 185,
+              "2": 33,
+              "3": 5,
+              "4": 2
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 16,
+            "singletons": 9,
+            "max_size": 242,
+            "size_histogram": {
+              "1": 9,
+              "2": 1,
+              "3": 2,
+              "4": 2,
+              "7": 1,
+              "242": 1
+            }
+          },
+          "0.55": {
+            "clusters": 211,
+            "singletons": 173,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 173,
+              "2": 23,
+              "3": 9,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.5689655172413793,
+        "average/0.35/0.75": 0.4885057471264368,
+        "average/0.55/0.75": 0.8585858585858586,
+        "complete/0.35/0.55": 0.5106382978723404,
+        "complete/0.35/0.75": 0.425531914893617,
+        "complete/0.55/0.75": 0.8333333333333334,
+        "chinese_whispers/0.35/0.55": 0.003595767268244238,
+        "chinese_whispers/0.35/0.75": 0.0032533132426971678,
+        "chinese_whispers/0.55/0.75": 0.9047619047619048
+      }
+    },
+    "aliked/lizard_ventral/512/affine": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.602919708029197,
+      "median_neighbor_score": 0.11253232322633264,
+      "median_neighbor_match_confidence": 0.307130828499794,
+      "median_neighbor_affine_inliers": 9.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 219,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 28,
+              "3": 6,
+              "4": 3,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 233,
+            "singletons": 198,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 198,
+              "2": 30,
+              "3": 4,
+              "4": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 219,
+            "singletons": 179,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 179,
+              "2": 30,
+              "3": 6,
+              "4": 3,
+              "5": 1
+            }
+          },
+          "0.55": {
+            "clusters": 223,
+            "singletons": 182,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 182,
+              "2": 33,
+              "3": 6,
+              "4": 2
+            }
+          },
+          "0.75": {
+            "clusters": 233,
+            "singletons": 198,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 198,
+              "2": 30,
+              "3": 4,
+              "4": 1
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 27,
+              "3": 6,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 226,
+            "singletons": 194,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 194,
+              "2": 23,
+              "3": 5,
+              "4": 3,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.8585858585858586,
+        "average/0.35/0.75": 0.48484848484848486,
+        "average/0.55/0.75": 0.5647058823529412,
+        "complete/0.35/0.55": 0.8289473684210527,
+        "complete/0.35/0.75": 0.631578947368421,
+        "complete/0.55/0.75": 0.7619047619047619,
+        "chinese_whispers/0.35/0.55": 0.9494949494949495,
+        "chinese_whispers/0.35/0.75": 0.7777777777777778,
+        "chinese_whispers/0.55/0.75": 0.8191489361702128
+      }
+    },
+    "aliked/lizard_ventral/512/homography": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.6131386861313869,
+      "median_neighbor_score": 0.1580166555941105,
+      "median_neighbor_match_confidence": 0.3176270723342895,
+      "median_neighbor_affine_inliers": 8.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 213,
+            "singletons": 174,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 174,
+              "2": 27,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 27,
+              "3": 6,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 222,
+            "singletons": 184,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 184,
+              "2": 30,
+              "3": 5,
+              "4": 2,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 217,
+            "singletons": 176,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 176,
+              "2": 30,
+              "3": 7,
+              "4": 3,
+              "5": 1
+            }
+          },
+          "0.55": {
+            "clusters": 221,
+            "singletons": 181,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 181,
+              "2": 31,
+              "3": 6,
+              "4": 2,
+              "5": 1
+            }
+          },
+          "0.75": {
+            "clusters": 225,
+            "singletons": 185,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 185,
+              "2": 33,
+              "3": 5,
+              "4": 2
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 212,
+            "singletons": 173,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 173,
+              "2": 26,
+              "3": 7,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 215,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 25,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 181,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 181,
+              "2": 25,
+              "3": 5,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.94,
+        "average/0.35/0.75": 0.78,
+        "average/0.55/0.75": 0.8297872340425532,
+        "complete/0.35/0.55": 0.8987341772151899,
+        "complete/0.35/0.75": 0.759493670886076,
+        "complete/0.55/0.75": 0.8450704225352113,
+        "chinese_whispers/0.35/0.55": 0.9607843137254902,
+        "chinese_whispers/0.35/0.75": 0.9313725490196079,
+        "chinese_whispers/0.55/0.75": 0.9693877551020408
+      }
+    },
+    "aliked/lizard_ventral/1024/none": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.6357664233576642,
+      "median_neighbor_score": 0.3037377893924713,
+      "median_neighbor_match_confidence": 0.3046692162752151,
+      "median_neighbor_affine_inliers": 9.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 186,
+            "singletons": 122,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 122,
+              "2": 50,
+              "3": 8,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 179,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 179,
+              "2": 27,
+              "3": 6,
+              "4": 4,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 187,
+            "singletons": 123,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 123,
+              "2": 51,
+              "3": 7,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 215,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 28,
+              "3": 6,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 219,
+            "singletons": 179,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 179,
+              "2": 29,
+              "3": 7,
+              "4": 4
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 138,
+            "singletons": 80,
+            "max_size": 10,
+            "size_histogram": {
+              "1": 80,
+              "2": 19,
+              "3": 20,
+              "4": 12,
+              "5": 3,
+              "6": 1,
+              "8": 1,
+              "9": 1,
+              "10": 1
+            }
+          },
+          "0.55": {
+            "clusters": 213,
+            "singletons": 175,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 175,
+              "2": 25,
+              "3": 7,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 215,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 25,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.7674418604651163,
+        "average/0.35/0.75": 0.6976744186046512,
+        "average/0.55/0.75": 0.9090909090909091,
+        "complete/0.35/0.55": 0.7480314960629921,
+        "complete/0.35/0.75": 0.5826771653543307,
+        "complete/0.55/0.75": 0.7789473684210526,
+        "chinese_whispers/0.35/0.55": 0.32247557003257327,
+        "chinese_whispers/0.35/0.75": 0.32131147540983607,
+        "chinese_whispers/0.55/0.75": 0.9702970297029703
+      }
+    },
+    "aliked/lizard_ventral/1024/affine": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.5678832116788322,
+      "median_neighbor_score": 0.17143023759126663,
+      "median_neighbor_match_confidence": 0.2645025551319122,
+      "median_neighbor_affine_inliers": 16.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 210,
+            "singletons": 168,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 168,
+              "2": 30,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 179,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 179,
+              "2": 27,
+              "3": 6,
+              "4": 4,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 211,
+            "singletons": 168,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 168,
+              "2": 30,
+              "3": 7,
+              "4": 5,
+              "5": 1
+            }
+          },
+          "0.55": {
+            "clusters": 216,
+            "singletons": 176,
+            "max_size": 5,
+            "size_histogram": {
+              "1": 176,
+              "2": 28,
+              "3": 7,
+              "4": 4,
+              "5": 1
+            }
+          },
+          "0.75": {
+            "clusters": 219,
+            "singletons": 179,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 179,
+              "2": 29,
+              "3": 7,
+              "4": 4
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 209,
+            "singletons": 167,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 167,
+              "2": 30,
+              "3": 5,
+              "4": 5,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 215,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 25,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.9611650485436893,
+        "average/0.35/0.75": 0.8737864077669902,
+        "average/0.55/0.75": 0.9090909090909091,
+        "complete/0.35/0.55": 0.9120879120879121,
+        "complete/0.35/0.75": 0.8131868131868132,
+        "complete/0.55/0.75": 0.891566265060241,
+        "chinese_whispers/0.35/0.55": 0.9339622641509434,
+        "chinese_whispers/0.35/0.75": 0.9245283018867925,
+        "chinese_whispers/0.55/0.75": 0.98989898989899
+      }
+    },
+    "aliked/lizard_ventral/1024/homography": {
+      "neighbor_rows": 2740,
+      "top_k_reciprocity": 0.5591240875912409,
+      "median_neighbor_score": 0.22321444749832148,
+      "median_neighbor_match_confidence": 0.26918825507164,
+      "median_neighbor_affine_inliers": 15.0,
+      "cluster_profiles": {
+        "average": {
+          "0.35": {
+            "clusters": 203,
+            "singletons": 154,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 154,
+              "2": 37,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 217,
+            "singletons": 179,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 179,
+              "2": 27,
+              "3": 6,
+              "4": 4,
+              "7": 1
+            }
+          }
+        },
+        "complete": {
+          "0.35": {
+            "clusters": 203,
+            "singletons": 154,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 154,
+              "2": 37,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 215,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 28,
+              "3": 6,
+              "4": 3,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 219,
+            "singletons": 179,
+            "max_size": 4,
+            "size_histogram": {
+              "1": 179,
+              "2": 29,
+              "3": 7,
+              "4": 4
+            }
+          }
+        },
+        "chinese_whispers": {
+          "0.35": {
+            "clusters": 195,
+            "singletons": 146,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 146,
+              "2": 33,
+              "3": 8,
+              "4": 5,
+              "5": 1,
+              "6": 1,
+              "7": 1
+            }
+          },
+          "0.55": {
+            "clusters": 214,
+            "singletons": 176,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 176,
+              "2": 26,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          },
+          "0.75": {
+            "clusters": 215,
+            "singletons": 178,
+            "max_size": 7,
+            "size_histogram": {
+              "1": 178,
+              "2": 25,
+              "3": 6,
+              "4": 4,
+              "5": 1,
+              "7": 1
+            }
+          }
+        }
+      },
+      "threshold_coassignment_jaccard": {
+        "average/0.35/0.55": 0.9,
+        "average/0.35/0.75": 0.8181818181818182,
+        "average/0.55/0.75": 0.9090909090909091,
+        "complete/0.35/0.55": 0.8636363636363636,
+        "complete/0.35/0.75": 0.6727272727272727,
+        "complete/0.55/0.75": 0.7789473684210526,
+        "chinese_whispers/0.35/0.55": 0.7443609022556391,
+        "chinese_whispers/0.35/0.75": 0.7368421052631579,
+        "chinese_whispers/0.55/0.75": 0.98989898989899
+      }
+    }
+  },
+  "reference_config": {
+    "case": "aliked/raw/1024/affine",
+    "clustering": "average",
+    "threshold": 0.55,
+    "status": "Predeclared diagnostic entry point; all variants are exported"
+  },
+  "wall_seconds": 3.259300895035267,
+  "gpu_peak_allocated_mib": 0,
+  "input_sha256": {
+    "dinov2/official_only/rows.csv": "c6ce1490ad131847a1f1cd99e7b9cf106c28c22ae4c0fca9b7fd06e791bfa336",
+    "dataset_audit/official_only/images.csv": "66aa432f47472d4fc2cf01cf8c93b9cf446c580df7756c3c3d854e78831175f1",
+    "dinov2/official_only/summary.json": "879a92cc531500fe91e93b9a60f397df7b3b412d5617d1d0b63605d16f231056",
+    "dinov2/official_only/embeddings_l2.npy": "57125e31ac170dbcb0c84bc9dc15a423ca15e906850a392eeed270c67f547041",
+    "splits/official_only/summary.json": "5df14daf4fd5399c571cc4944ce358ba391265b5579276dda8809f5c1344068b",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_00_of_05_kp512-1024.csv.gz": "a069d03769e56c7c5391453842c540278911d696edcf9ce30cb2ca84adbacf1e",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_00_of_05_kp512-1024.csv.json": "c39e0d590f8a84053a14e799238e980ab466c8331488c911c903d2f2bac7f986",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_01_of_05_kp512-1024.csv.gz": "49e535390315fef4e7729122687585e67c993d53b16c25d110facc7756001b06",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_01_of_05_kp512-1024.csv.json": "4c2163379d26556b4edc6e8d86e1b48ac52249807e0a865c6b9be395fcf5f4e5",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_02_of_05_kp512-1024.csv.gz": "e44fe8313ad904cd81fe5b00f3679a86267f2027a35a427a1411dd3ad37f5bf6",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_02_of_05_kp512-1024.csv.json": "1443d0349526728fbccb11268fc6a76578b7312d60404918d264fa10a6ee87ab",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_03_of_05_kp512-1024.csv.gz": "d7dde48bb4a784ffaaf1d0c17127e92936fdacfb23efe64cc3df2b10bd7579cf",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_03_of_05_kp512-1024.csv.json": "016976d386cfc067bd203acd49e9a8d45e43b680c107cf8c8b188d036bb24606",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_04_of_05_kp512-1024.csv.gz": "773b852952b2c98b042f0ff83f711babd41859943de49227ffe3f2508446cfe8",
+    "pair_benchmark/official_only/TexasHornedLizards/raw/aliked/part_04_of_05_kp512-1024.csv.json": "4b3ee3b56943d87c8814aaa2798185edaa0db65838f3490f3139a93836e41d5b",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_00_of_05_kp512-1024.csv.gz": "71e6178053f59c44455228edda289b546144c68eb69ac3896d8cf0449b0b2770",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_00_of_05_kp512-1024.csv.json": "325d53ccebfeb3fd9d31b33059f1c474354f1df1c43991e9497ed8b4ee634b18",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_01_of_05_kp512-1024.csv.gz": "2548c29c3309910533a579dc7002083697210ac5ca40c952e7e34814a7dc0fa2",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_01_of_05_kp512-1024.csv.json": "157c44288f2a5be8d4ae3774ca5d74e58f04d041164446cf68347479e77c2f2d",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_02_of_05_kp512-1024.csv.gz": "cf96723cf2553193d153c0b196779308537c96eec37f1facd093430e6a95bb4a",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_02_of_05_kp512-1024.csv.json": "cbc8fdc4192fc77559a0d9d08080857371d0afb52ff398af9020d1ce645db5d3",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_03_of_05_kp512-1024.csv.gz": "6882856e59afaeb8d5331442d6d25360e44104140cc4ad3cb5fffee16011572a",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_03_of_05_kp512-1024.csv.json": "a300853990a6e5fcdb92dd262c9a8f577f8c597ad64142104ef11b3d140937d4",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_04_of_05_kp512-1024.csv.gz": "60de647e0e5d42d453a09b142afc4905e8825ab1b45d828d744ff5a0cacf29c5",
+    "pair_benchmark/official_only/TexasHornedLizards/lizard_ventral/aliked/part_04_of_05_kp512-1024.csv.json": "ee8f9cd31762bb1cd447c4c3e98144f225f011386a9a95797598943478f8ca71"
+  }
+}
