@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/cvg/LightGlue",
+  "source_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+  "methods": {
+    "aliked": [
+      {
+        "filename": "aliked-n16.pth",
+        "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+        "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+        "asset_id": null,
+        "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+        "bytes": 2738091
+      },
+      {
+        "filename": "aliked_lightglue_v0-1_arxiv.pth",
+        "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+        "revision": "v0.1_arxiv",
+        "asset_id": 131252166,
+        "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+        "bytes": 47632827
+      }
+    ],
+    "disk": [
+      {
+        "filename": "depth-save.pth",
+        "url": "https://raw.githubusercontent.com/cvlab-epfl/disk/8dc6d4d65b47210f629e21ad1fbfb56944b11696/depth-save.pth",
+        "revision": "8dc6d4d65b47210f629e21ad1fbfb56944b11696",
+        "asset_id": null,
+        "sha256": "9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe",
+        "bytes": 4375832
+      },
+      {
+        "filename": "disk_lightglue_v0-1_arxiv.pth",
+        "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/disk_lightglue.pth",
+        "revision": "v0.1_arxiv",
+        "asset_id": 114312647,
+        "sha256": "b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335",
+        "bytes": 47631405
+      }
+    ],
+    "superpoint-open": [
+      {
+        "filename": "superpoint_v6_from_tf.pth",
+        "url": "https://raw.githubusercontent.com/rpautrat/SuperPoint/1411bbd68c50163555d39c1b26e9e046ebd48f27/weights/superpoint_v6_from_tf.pth",
+        "revision": "1411bbd68c50163555d39c1b26e9e046ebd48f27",
+        "license": "MIT",
+        "sha256": "cd5d19a5061848e248c17728878ea166b66512076d43c77dbcf27f4a88a56084",
+        "bytes": 5251225,
+        "code_url": "https://raw.githubusercontent.com/rpautrat/SuperPoint/1411bbd68c50163555d39c1b26e9e046ebd48f27/superpoint_pytorch.py",
+        "code_sha256": "c06e3b0aad7548316ca59db3be9f56c7fcd126a1cf7a73359445fb778598f365"
+      },
+      {
+        "filename": "superpoint_lightglue_v0-1_arxiv.pth",
+        "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/superpoint_lightglue.pth",
+        "revision": "v0.1_arxiv",
+        "license": "Apache-2.0",
+        "sha256": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a",
+        "bytes": 47500279,
+        "asset_id": 114312652
+      }
+    ]
+  }
+}

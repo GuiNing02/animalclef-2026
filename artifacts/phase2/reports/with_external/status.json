@@ -1,0 +1,13 @@
+{
+  "status": "blocked",
+  "reason": "No external labeled set with documented license and official-test independence is admitted.",
+  "source_reviews": [
+    {
+      "dataset": "Texas Christian University ventral photographs",
+      "source": "https://doi.org/10.18776/tcu/data/66887",
+      "identity_labels": "PIT tags and genotypes, per Biffi et al. 2025",
+      "license": null,
+      "status": "candidate, not admitted; official-test overlap and image terms must be checked"
+    }
+  ]
+}

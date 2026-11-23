@@ -1,0 +1,77 @@
+AnimalCLEF 2026 Phase 1 部署与测试报告
+2026-11-23T19:03:28+08:00
+
+环境与依赖
+项目用 .venv-phase1 继承 animalclef。Transformers 4.45.2 要求 Hub <1.0，因此项目内使用 Hub 0.36.0，Conda 中保留 2.4.0。基础环境包清单安装前后逐字节一致。
+使用 Python 3.10.4、PyTorch 2.5.1+cu121、torchvision 0.20.1+cu121、CUDA 12.1、NumPy 1.26.4、timm 1.0.31 和 OpenCV Headless 4.11.0.86。LightGlue 的 editable 安装声明 OpenCV Headless，环境只含这一个 OpenCV wheel。
+项目环境与基础 Conda 环境分别运行 pip check，均返回 No broken requirements found。
+新增包及版本
+  certifi==2026.11.20
+  charset-normalizer==3.5.3
+  huggingface-hub==0.36.0
+  kornia==0.7.4
+  kornia_rs==0.2.0
+  lightglue==0.0
+  regex==2026.9.29
+  requests==2.34.2
+  tokenizers==0.20.3
+  transformers==4.45.2
+  urllib3==2.8.0
+基础 requirements.txt 用于复现 Conda 基础环境，Phase 1 新增锁定见 requirements-phase1.txt。
+
+测试输入与计时
+GPU 0 NVIDIA TITAN X (Pascal)，Compute Capability 6.1，驱动 530.30.02。
+只读使用 AnimalCLEF 原图。局部匹配使用同一身份、同一日期的蝾螈训练照片 4256 和 4258。缩放长边至 640 像素，保持比例。另有图片 0 和 5980 用于 MiewID 预处理检查。
+各局部配置先预热 1 次，再测 5 次。耗时包含从 CPU 传到 CUDA、两张图的特征提取、匹配和结果回传，排除磁盘解码、模型加载与结果写盘。峰值为 PyTorch 分配量，包含模型张量。
+三种局部管线均使用 eval 和 inference_mode。默认 FP32。对比组仅给提取器使用 FP16 autocast，匹配器始终使用 FP32、flash=False、mp=False，未编译。
+
+局部特征实测
+方法 | 提取器精度 | 上限 | 实际关键点 | 匹配数 | 置信度 min/mean/max | 中位 ms/图对 | 峰值 MiB
+aliked | fp32 | 512 | 512/512 | 363 | 0.1414/0.9436/0.9993 | 46.28 | 322.98
+aliked | fp32 | 1024 | 1024/1024 | 799 | 0.1261/0.9381/0.9995 | 48.74 | 322.98
+disk | fp32 | 512 | 512/512 | 378 | 0.1050/0.9294/0.9998 | 54.72 | 312.99
+disk | fp32 | 1024 | 1024/1024 | 774 | 0.1086/0.9646/1.0000 | 51.47 | 312.99
+superpoint-open | fp32 | 512 | 512/512 | 405 | 0.1287/0.7130/0.9970 | 44.19 | 186.10
+superpoint-open | fp32 | 1024 | 1024/1024 | 733 | 0.1026/0.5190/0.9882 | 52.03 | 186.10
+aliked | fp16 | 512 | 512/512 | 364 | 0.1010/0.9402/0.9993 | 45.40 | 314.54
+aliked | fp16 | 1024 | 1024/1024 | 798 | 0.1275/0.9381/0.9997 | 52.02 | 463.58
+disk | fp16 | 512 | 511/512 | 377 | 0.1018/0.9266/0.9997 | 59.04 | 272.67
+disk | fp16 | 1024 | 1024/1024 | 773 | 0.1067/0.9649/1.0000 | 62.67 | 272.92
+superpoint-open | fp16 | 512 | 512/512 | 405 | 0.1337/0.7185/0.9971 | 48.51 | 187.68
+superpoint-open | fp16 | 1024 | 1024/1024 | 731 | 0.1026/0.5222/0.9883 | 53.96 | 187.68
+12 个配置均通过，未发现 CUDA 架构错误或非有限值。总体峰值 463.58 MiB。
+ALIKED 在 512 上限下两种精度耗时接近，在 1024 下 FP16 更慢且显存更高。DISK 的 FP16 提取显存较低但两种上限均更慢。SuperPoint Open 的 FP16 提取稍慢。维持 FP32 默认值。
+SuperPoint 使用 Rémi Pautrat 和 Paul-Edouard Sarlin 的 MIT 实现及相应权重。LightGlue 匹配器用 Apache-2.0 的公开 superpoint checkpoint，训练时使用 Magic Leap 版描述子。该组只验证组合的 CUDA 可运行性和样例匹配，结果不能替代 Magic Leap 原版配对或数据集级精度评估。
+Magic Leap 原版 SuperPoint 代码及权重限学术或非营利机构的非商业研究，服务器测试条件未确认，原版权重未加载。
+SuperPoint Open 许可与权重说明 https://github.com/rpautrat/SuperPoint/tree/1411bbd68c50163555d39c1b26e9e046ebd48f27
+LightGlue 许可 https://github.com/cvg/LightGlue#license
+同类组合说明 https://aihub.qualcomm.com/iot/models/lightglue
+Magic Leap 许可 https://github.com/magicleap/SuperPointPretrainedNetwork/blob/master/LICENSE
+
+局部模型版本与权重
+LightGlue 代码 commit 5a650c444718caffc2669dc0094cde908f42dd73，匹配器权重 release v0.1_arxiv。
+aliked
+  aliked-n16.pth · 683d7c65197395c0b3f01ebe76e1084a27e73a65 · SHA-256 5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2
+  aliked_lightglue_v0-1_arxiv.pth · v0.1_arxiv · SHA-256 d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503
+disk
+  depth-save.pth · 8dc6d4d65b47210f629e21ad1fbfb56944b11696 · SHA-256 9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe
+  disk_lightglue_v0-1_arxiv.pth · v0.1_arxiv · SHA-256 b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335
+superpoint-open
+  superpoint_v6_from_tf.pth · 1411bbd68c50163555d39c1b26e9e046ebd48f27 · SHA-256 cd5d19a5061848e248c17728878ea166b66512076d43c77dbcf27f4a88a56084
+  superpoint_lightglue_v0-1_arxiv.pth · v0.1_arxiv · SHA-256 6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a
+
+MiewID-msv3 状态
+仓库 conservationxlabs/miewid-msv3，固定 revision 4f1d7f2b521149e5fe34bb85f377248ce9971a7d。
+已审查四个固定源文件并核验 SHA-256。静态特征维度为 2152。实际四张图像的官方预处理结果为 [4, 3, 440, 440]，像素张量均为有限值。
+加载脚本使用固定权重与代码 revision、trust_remote_code=True、safetensors、eval().to("cuda")。它会从完整 checkpoint 恢复骨干，并核查加载结果，避免模型构造器另外下载 timm 骨干权重。
+Wild Me 公布的权重使用范围限 Conservation X Labs 托管应用，当前服务器授权待确认。此轮未获取官方权重，batch 1、2、4 的 embedding、实际输出形状、FP16 对比、推理时间和峰值显存均未测。
+权重使用条件 https://www.wildme.org/miewid.html
+
+文件及复跑入口
+  checkpoints/lightglue/weights.json 记录权重来源、版本和哈希。
+  checkpoints/miewid-msv3/revision.json 记录 MiewID revision 及源码审查信息。
+  artifacts/phase1/benchmarks/inputs.json 为实际图像清单，summary.json 收录每组测试。
+  artifacts/phase1/lightglue/ 包含 12 个经过读回核验的 NPZ。
+  artifacts/phase1/reports/install.log 和 verification.log 记录安装及依赖和产物检查。
+  在项目根目录使用以下命令复跑。移除 --compare-fp16 即为仅 FP32。
+  CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 .venv-phase1/bin/python scripts/benchmark_models.py --compare-fp16

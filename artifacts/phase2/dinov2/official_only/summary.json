@@ -1,0 +1,82 @@
+{
+  "model": {
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "model": "dinov2_vitb14",
+    "resolution": 518,
+    "weights": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "license": "Apache-2.0",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "checkpoint": "/home/ngui/cv-proj1/checkpoints/dinov2/dinov2_vitb14_pretrain.pth",
+    "precision": "fp32",
+    "transform": "RGB, bicubic square resize, ImageNet normalization"
+  },
+  "images": 15483,
+  "embedding_dim": 768,
+  "peak_allocated_mib": 1565.35595703125,
+  "longest_shard_seconds": 450.64569994807243,
+  "sum_inference_seconds": 1792.1542731896043,
+  "shards": [
+    {
+      "rows": 3871,
+      "completed": 3871,
+      "new_rows": 3871,
+      "embedding_dim": 768,
+      "batch_size": 4,
+      "wall_seconds": 449.04464388638735,
+      "inference_seconds": 447.48733024299145,
+      "peak_allocated_mib": 1565.35595703125,
+      "device": "NVIDIA TITAN X (Pascal)",
+      "capability": [
+        6,
+        1
+      ]
+    },
+    {
+      "rows": 3871,
+      "completed": 3871,
+      "new_rows": 3871,
+      "embedding_dim": 768,
+      "batch_size": 4,
+      "wall_seconds": 450.64569994807243,
+      "inference_seconds": 448.9011861011386,
+      "peak_allocated_mib": 1565.35595703125,
+      "device": "NVIDIA TITAN X (Pascal)",
+      "capability": [
+        6,
+        1
+      ]
+    },
+    {
+      "rows": 3871,
+      "completed": 3871,
+      "new_rows": 3871,
+      "embedding_dim": 768,
+      "batch_size": 4,
+      "wall_seconds": 450.3382477648556,
+      "inference_seconds": 448.6957323886454,
+      "peak_allocated_mib": 1565.35595703125,
+      "device": "NVIDIA TITAN X (Pascal)",
+      "capability": [
+        6,
+        1
+      ]
+    },
+    {
+      "rows": 3870,
+      "completed": 3870,
+      "new_rows": 3870,
+      "embedding_dim": 768,
+      "batch_size": 4,
+      "wall_seconds": 449.0300725325942,
+      "inference_seconds": 447.07002445682883,
+      "peak_allocated_mib": 1565.35595703125,
+      "device": "NVIDIA TITAN X (Pascal)",
+      "capability": [
+        6,
+        1
+      ]
+    }
+  ],
+  "cosine_row_index": "rows.csv, within each dataset in order"
+}

@@ -1,0 +1,29 @@
+{
+  "repository": "conservationxlabs/miewid-msv3",
+  "revision": "4f1d7f2b521149e5fe34bb85f377248ce9971a7d",
+  "reviewed_file_sha256": {
+    "config.json": "be4daa421d2d6781a71ca6ae2ea86732afec823aaeb9166311acf56066cc7464",
+    "configuration_miewid.py": "61cdc49f3df558105e7cced133cc05f423cbfff744cec4fc87c8f65447dfdeba",
+    "heads.py": "7581dc405a3d68f14779fbc8d2b2ee9aa2e4116bc1f53422410d2509095c6737",
+    "modeling_miewid.py": "09ef802d44b528acb4848199ef5403dff3b9ac7a7d1c1c4af254f0c84aae5bd7"
+  },
+  "review": "Reviewed the pinned config, model, configuration class, and classifier heads. The inference return path is backbone, GeM pooling and batch normalization. The model constructor requests external timm backbone weights, which the loader suppresses and verifies from the MiewID safetensors checkpoint.",
+  "embedding_dim_from_code": 2152,
+  "preprocessing_check": {
+    "shape": [
+      4,
+      3,
+      440,
+      440
+    ],
+    "finite": true,
+    "image_ids": [
+      "4256",
+      "4258",
+      "0",
+      "5980"
+    ]
+  },
+  "checkpoint_status": "pending confirmation of local model rights",
+  "publisher_terms": "https://www.wildme.org/miewid.html"
+}

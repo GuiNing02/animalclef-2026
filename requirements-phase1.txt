@@ -1,0 +1,16 @@
+# Install in a project venv inheriting the base animalclef Conda environment.
+# Resolve the editable source at LightGlue commit 5a650c444718caffc2669dc0094cde908f42dd73.
+# Replace opencv-python with opencv-python-headless in its requirements.txt.
+# Run pip from the project root so the editable path resolves correctly.
+--only-binary=:all:
+certifi==2026.11.20
+charset-normalizer==3.5.3
+huggingface-hub==0.36.0
+kornia==0.7.4
+kornia-rs==0.2.0
+regex==2026.9.29
+requests==2.34.2
+tokenizers==0.20.3
+transformers==4.45.2
+urllib3==2.8.0
+-e ./third_party/LightGlue

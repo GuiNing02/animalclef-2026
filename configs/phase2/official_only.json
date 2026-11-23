@@ -1,0 +1,28 @@
+{
+  "name": "official_only",
+  "miewid": "disabled",
+  "dataset_root": "/home/ngui/cv-proj/data/raw",
+  "metadata": "metadata.csv",
+  "existing_splits": "/home/ngui/cv-proj/data/processed/splits_global_v5",
+  "seeds": [7, 42, 2026],
+  "local_evaluation_seeds": [2026],
+  "dinov2": {
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "model": "dinov2_vitb14",
+    "resolution": 518,
+    "weights": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "license": "Apache-2.0"
+  },
+  "top_k": 50,
+  "positive_cap_per_identity": 12,
+  "probe_images_per_identity": 5,
+  "fit_query_cap_per_species": 260,
+  "threshold_query_cap_per_species": 260,
+  "outer_query_cap_per_species": 520,
+  "local_candidates_per_image": 5,
+  "local_max_edge": 640,
+  "keypoint_caps": [512, 1024],
+  "local_methods": ["aliked", "disk", "superpoint-open"],
+  "external_sources": []
+}
