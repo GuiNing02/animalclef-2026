@@ -120,6 +120,22 @@ def report(project):
                       f"选出 {chosen['scoring_model']} / {chosen['candidate_plan']} / "
                       f"{chosen['method']} / {chosen['threshold']}。"
                       f"{'进入 Confirm' if item['advances_to_confirm'] else '无 challenger 达到预设标准'}。", ""]
+            if species == "SalamanderID2025":
+                top50 = item["coverage"]["blend_50"]["top_side_positives"]
+                full_grid = full["tuned"]["all"]
+                full_ari = max(aggregate(bundle["best"])["ari"] for bundle in full_grid.values())
+                lines += [f"Top-50 覆盖 {top50['inside']} / {top50['total']} 个俯视–侧视正对。"
+                          f"全图对的最佳 Calib ARI 为 {full_ari:.5f}，作为候选截断诊断。", ""]
+            if species == "SeaTurtleID2022":
+                comparison = (
+                    ("无 Mega LightGBM", "no_mega_lgbm"), ("Mega-L 原始余弦", "mega_l_raw"),
+                    ("Mega-L 单调校准", "mega_l_monotonic"), ("Mega-L + 局部 + LightGBM", "lgbm"),
+                )
+                for description, key in comparison:
+                    best = max(aggregate(result[key]["best"])["ari"] for result in full["tuned"].values()
+                               if key in result)
+                    lines.append(f"- {description}的最佳 Calib ARI 为 {best:.5f}。")
+                lines.append("")
     else:
         lines += ["", "## 相同 Calib 协议下的比较", "", "待匹配完整性核验后评分。"]
     if confirm_path.exists() or (folder / "frozen_config.json").exists():
@@ -129,13 +145,19 @@ def report(project):
             records = {path.stem: load_json(path) for path in sorted((folder / "confirm").glob("*.json"))}
         lines += ["", "## 冻结后的独立 Confirm", "",
                   "全部完成。" if confirm_path.exists() else "正在执行。下表列出已完成的物种。", "",
-                  row("物种", "图像/身份", "Fit-only 基准 ARI", "Challenger ARI", "发布决定"),
-                  row("---", "---", "---:", "---:", "---")]
+                  row("物种", "图像/身份", "基准→新版 ARI", "AMI", "Precision", "Recall", "误合并", "误拆分", "发布决定"),
+                  row("---", "---", "---:", "---:", "---:", "---:", "---:", "---:", "---")]
         for species, item in records.items():
             trials = item["metrics"]
-            lines.append(row(species, f"{item['images']}/{item['identities']}", scalar(aggregate(trials["fit_only_baseline"])["ari"]),
-                             scalar(aggregate(trials["challenger"])["ari"]) if "challenger" in trials else "—",
+            reference = aggregate(trials["fit_only_baseline"])
+            trial = aggregate(trials["challenger"]) if "challenger" in trials else None
+            fields = []
+            for key in ("ari", "ami", "pair_precision", "pair_recall", "false_merge_pairs", "false_split_pairs"):
+                fmt = str if key.startswith("false_") else scalar
+                fields.append(f"{fmt(reference[key])} → {fmt(trial[key]) if trial else '—'}")
+            lines.append(row(species, f"{item['images']}/{item['identities']}", *fields,
                              "更新" if item["adopt_challenger"] else "沿用 Phase 5"))
+        lines.extend(["", "猞猁 Confirm 只有 11 个身份。海龟由 1,802 张图像精确去重为 1,801 张。"])
     else:
         lines += ["", "## Confirm", "", "封存，尚未评分。"]
     if official_path.exists():
@@ -145,6 +167,27 @@ def report(project):
                   f"{'、'.join(result['fallback_species'])}。",
                   f"提交文件 SHA-256 为 `{result['validation']['submission_sha256']}`。"
                   "未上传 Kaggle，无新增线上分数。"]
+        counts = result["validation"]["cluster_counts"]
+        lines.extend(["", f"官方推理与导出用时 {result['wall_seconds'] / 60:.2f} 分钟。各物种簇数为 "
+                      + "、".join(f"{name} {count}" for name, count in counts.items()) + "。"])
+        for species, update in result["updates"].items():
+            conflict = update["anchors"]["clusters_with_multiple_gallery_ids"]
+            resources = update["resources"].values()
+            copied = sum(entry["copied_descriptor_images"] for entry in resources)
+            extracted = sum(entry["extracted_images"] for entry in resources)
+            lines.append(f"{species} 复用补充缓存中的 {copied:,} 条分支描述子，新提取 {extracted:,} 条。"
+                         f"图库身份冲突的中间簇有 {conflict} 个。")
+        lines.append("联合聚类在导出时按每张 Query 得分最高的图库身份锚定。该检查仅记录结构，"
+                     "官方 Query 身份未知。")
+        texas = load_json(folder / "official/texas_structure.json")
+        lines += ["", f"角蜥无监督对照共 {texas['images']} 张图像、{texas['matched_pairs']:,} 条匹配。"
+                  "候选使用相同活跃边预算，最终保留 Phase 5。", "",
+                  row("角蜥对照", "簇数", "单例", "Top-5 互惠率", "与 ALIKED 邻居 Jaccard"),
+                  row("---", "---:", "---:", "---:", "---:")]
+        for name, trial in texas["trials"].items():
+            size = trial["size_profile"]
+            lines.append(row(name, size["clusters"], size["singletons"], scalar(trial["reciprocity"]),
+                             scalar(trial["top_k_jaccard_with_aliked"])))
     else:
         lines += ["", "## 官方推理", "", "尚未生成新版本。未上传 Kaggle。"]
     lines += ["", "运行命令在 README 的 Phase 8 节。每个物种的完整指标、模型、图对覆盖和 GPU 资源见相邻 JSON 和日志。"]

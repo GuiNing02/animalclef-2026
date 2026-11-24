@@ -1,0 +1,105 @@
+{
+  "scope": "calib_candidate_coverage_only",
+  "no_model_scored": true,
+  "confirm_scored": false,
+  "assignment_sha256": "bf2f7853ae6e6bc7e6637ce33e34c24202ce541a8a5517ea10c82e320d99eecc",
+  "species": {
+    "LynxID2025": {
+      "blend_05": {
+        "candidate_pairs": 893,
+        "covered_positives": 138,
+        "total_positives": 337,
+        "covered_top_side_positives": 0,
+        "total_top_side_positives": 0
+      },
+      "blend_20": {
+        "candidate_pairs": 1601,
+        "covered_positives": 248,
+        "total_positives": 337,
+        "covered_top_side_positives": 0,
+        "total_top_side_positives": 0
+      },
+      "blend_50": {
+        "candidate_pairs": 2687,
+        "covered_positives": 334,
+        "total_positives": 337,
+        "covered_top_side_positives": 0,
+        "total_top_side_positives": 0
+      }
+    },
+    "SalamanderID2025": {
+      "all": {
+        "candidate_pairs": 34980,
+        "covered_positives": 390,
+        "total_positives": 390,
+        "covered_top_side_positives": 179,
+        "total_top_side_positives": 179
+      },
+      "blend_05": {
+        "candidate_pairs": 3156,
+        "covered_positives": 94,
+        "total_positives": 390,
+        "covered_top_side_positives": 10,
+        "total_top_side_positives": 179
+      },
+      "blend_20": {
+        "candidate_pairs": 5491,
+        "covered_positives": 123,
+        "total_positives": 390,
+        "covered_top_side_positives": 10,
+        "total_top_side_positives": 179
+      },
+      "blend_50": {
+        "candidate_pairs": 9755,
+        "covered_positives": 157,
+        "total_positives": 390,
+        "covered_top_side_positives": 14,
+        "total_top_side_positives": 179
+      }
+    },
+    "SeaTurtleID2022": {
+      "blend_05": {
+        "candidate_pairs": 9813,
+        "covered_positives": 2219,
+        "total_positives": 3853,
+        "covered_top_side_positives": 126,
+        "total_top_side_positives": 409
+      },
+      "blend_20": {
+        "candidate_pairs": 16677,
+        "covered_positives": 2885,
+        "total_positives": 3853,
+        "covered_top_side_positives": 228,
+        "total_top_side_positives": 409
+      },
+      "blend_50": {
+        "candidate_pairs": 30800,
+        "covered_positives": 3066,
+        "total_positives": 3853,
+        "covered_top_side_positives": 269,
+        "total_top_side_positives": 409
+      },
+      "dino_05": {
+        "candidate_pairs": 10303,
+        "covered_positives": 711,
+        "total_positives": 3853,
+        "covered_top_side_positives": 21,
+        "total_top_side_positives": 409
+      },
+      "dino_20": {
+        "candidate_pairs": 18968,
+        "covered_positives": 1051,
+        "total_positives": 3853,
+        "covered_top_side_positives": 27,
+        "total_top_side_positives": 409
+      },
+      "dino_50": {
+        "candidate_pairs": 35761,
+        "covered_positives": 1387,
+        "total_positives": 3853,
+        "covered_top_side_positives": 44,
+        "total_top_side_positives": 409
+      }
+    }
+  }
+}
