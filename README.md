@@ -218,3 +218,31 @@ CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
 )
 PYTHONPATH=scripts "$python" -B -m unittest discover -s tests -v |& tee "$phase/unit_tests.log"
 ```
+
+## Phase 8 补齐局部证据
+
+Phase 8 沿用 Phase 6 的身份隔离 Fit / Calib 和既有全局向量。脚本在五张 Pascal GPU 上只补齐
+计划缺失的局部匹配。原有复用输入和新增匹配结果分开存放。每个 worker 每 256 对写独立分片，
+可用同一配置续跑。Calib 的拟合及比较必须通过每个局部分支的 100% 候选覆盖检查。
+Phase 5 原参数只作历史回放。拟合、阈值选择和 Confirm 严格使用各自分区。
+
+```bash
+set -euo pipefail
+project=/home/ngui/cv-proj1
+raw=/home/ngui/cv-proj/data/raw
+out="$project/artifacts/phase8"
+python="$project/.venv-phase1/bin/python"
+mkdir -p "$out"
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 MKL_NUM_THREADS=2
+"$python" -Bu scripts/phase8_evidence.py development --project "$project" |& tee -a "$out/evidence.log"
+export PYTHONPATH="$project/artifacts/phase6/deps"
+"$python" -Bu scripts/phase8_benchmark.py --project "$project" |& tee -a "$out/benchmark.log"
+"$python" -Bu scripts/phase8_release.py freeze --project "$project"
+"$python" -Bu scripts/phase8_release.py confirm --project "$project" |& tee -a "$out/confirm.log"
+"$python" -Bu scripts/phase8_release.py official --project "$project" --raw "$raw" |& tee -a "$out/official.log"
+"$python" -B scripts/phase8_report.py --project "$project"
+```
+
+确认阶段只读取已冻结模型，相同冻结的已完成结果会被复用。
+本地新版 CSV 和 Phase 5 格式核验在 `artifacts/phase8/official/submission/`。
+Confirm 未通过的新配置回退到原 Phase 5 预测。竞赛提交与 GitHub 推送不属于这些脚本。

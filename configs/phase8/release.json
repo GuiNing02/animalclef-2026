@@ -1,0 +1,9 @@
+{
+  "confirm_cohort": "all_phase6_confirm_exact_dedup",
+  "turtle_mega_scope": "organizer_provided_noncommercial_coursework",
+  "turtle_train_overlap_disclosed": true,
+  "texas": {"retain_phase5": true, "global_local_weight": 0.5, "neighbor_k": 5},
+  "organizer_rules": "https://www.imageclef.org/AnimalCLEF2026",
+  "kaggle_rules": "https://www.kaggle.com/competitions/animal-clef-2026/rules",
+  "mega_l_license": "https://huggingface.co/BVRA/MegaDescriptor-L-384/tree/33b3c6f4ee0c386a4126cc3dcd23843920613fa1"
+}
