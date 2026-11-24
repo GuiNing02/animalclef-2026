@@ -187,3 +187,34 @@ PYTHONPATH=scripts "$python" -B -m unittest discover -s tests -v
 
 查看本地 `artifacts/phase6/phase6_round1_report.md`、`round1/summary.json` 和
 `pair_round1/` 中的配对报告。已完成的输出目录采用单独保存，复跑请使用新的本地输出根。
+
+## Phase 7 身份学习与图聚类
+
+首轮复用 Phase 6 的 Fit 和 Calib、MegaDescriptor 与 DINOv2 缓存，以及已计算的局部匹配。
+猞猁投影使用 FP32 CUDA，蝾螈和海龟分类器及聚类对照使用 CPU。所有配对模型只用 Fit 拟合。
+查看 `artifacts/phase7/phase7_report.md` 和各次运行的 `evaluation.json`。
+`configs/phase7/release_decision.json` 记录保留 Phase 5 的决定。Confirm 继续封存。
+
+在带有 `.venv-phase1` 和 Phase 2–6 本地缓存的项目根目录运行。下例使用一个新的
+Phase 7 输出位置。已有运行目录会触发错误，避免覆盖已保存的实验。聚类脚本读取默认命名的配对运行。
+
+```bash
+set -euo pipefail
+project=/home/ngui/cv-proj1
+phase="$project/artifacts/phase7"
+python="$project/.venv-phase1/bin/python"
+mkdir -p "$phase"
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 MKL_NUM_THREADS=2
+
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
+  "$python" -Bu scripts/phase7_lynx.py --project "$project" |& tee "$phase/lynx_supcon.log"
+(
+  export PYTHONPATH="$project/artifacts/phase6/deps"
+  for species in salamander turtle; do
+    "$python" -Bu scripts/phase7_pairs.py "$species" --project "$project" |& tee "$phase/${species}_pairs.log"
+  done
+  "$python" -Bu scripts/phase7_graph.py --project "$project" |& tee "$phase/graph_ablation.log"
+  "$python" -B -m pip check |& tee "$phase/pip_check_lightgbm.log"
+)
+PYTHONPATH=scripts "$python" -B -m unittest discover -s tests -v |& tee "$phase/unit_tests.log"
+```

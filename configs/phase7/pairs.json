@@ -1,0 +1,14 @@
+{
+  "seed": 71423,
+  "salamander": {
+    "hard_cross_view_k": 8,
+    "positive_weights": [1.5, 2.0],
+    "tree_shapes": [
+      {"max_depth": 4, "num_leaves": 11},
+      {"max_depth": 6, "num_leaves": 23}
+    ],
+    "platt_fold_count": 4,
+    "minimum_calib_ari_gain": 0.005,
+    "maximum_added_false_merges": 2
+  }
+}
