@@ -1,0 +1,347 @@
+{
+  "species": {
+    "LynxID2025": {
+      "DINOv2": {
+        "retrieval": {
+          "known": {
+            "queries": 25,
+            "top1": 0.6,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 49,
+            "positive_pair_coverage_top5": 0.8163265306122449
+          },
+          "cross_view": {
+            "queries": 15,
+            "top1": 0.6666666666666666,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 15,
+            "positive_pair_coverage_top5": 1.0
+          }
+        },
+        "query_pair_roc_auc": 0.5925152816115947,
+        "query_pair_ap": 0.23717863805560951,
+        "query_top5_covered_positive_pairs": 87,
+        "all_positive_query_pairs": 288,
+        "calibrated_slope": -0.038051048603567256
+      },
+      "Mega-T": {
+        "retrieval": {
+          "known": {
+            "queries": 25,
+            "top1": 0.76,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 49,
+            "positive_pair_coverage_top5": 0.9387755102040817
+          },
+          "cross_view": {
+            "queries": 15,
+            "top1": 0.7333333333333333,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 15,
+            "positive_pair_coverage_top5": 1.0
+          }
+        },
+        "query_pair_roc_auc": 0.6116009396399709,
+        "query_pair_ap": 0.2514654373977111,
+        "query_top5_covered_positive_pairs": 85,
+        "all_positive_query_pairs": 288,
+        "calibrated_slope": -0.004042223728846305
+      },
+      "Mega-L": {
+        "retrieval": {
+          "known": {
+            "queries": 25,
+            "top1": 0.8,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 49,
+            "positive_pair_coverage_top5": 0.8979591836734694
+          },
+          "cross_view": {
+            "queries": 15,
+            "top1": 0.8,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 15,
+            "positive_pair_coverage_top5": 1.0
+          }
+        },
+        "query_pair_roc_auc": 0.6127536809835065,
+        "query_pair_ap": 0.24430290298865476,
+        "query_top5_covered_positive_pairs": 84,
+        "all_positive_query_pairs": 288,
+        "calibrated_slope": 0.0295609102916112
+      },
+      "DINOv2+Mega-T": {
+        "retrieval": {
+          "known": {
+            "queries": 25,
+            "top1": 0.72,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 49,
+            "positive_pair_coverage_top5": 0.8571428571428571
+          },
+          "cross_view": {
+            "queries": 15,
+            "top1": 0.6666666666666666,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 15,
+            "positive_pair_coverage_top5": 1.0
+          }
+        },
+        "query_pair_roc_auc": 0.6134577878582066,
+        "query_pair_ap": 0.2669264298105181,
+        "query_top5_covered_positive_pairs": 102,
+        "all_positive_query_pairs": 288,
+        "calibrated_slope": -0.02344081214065141
+      },
+      "DINOv2+Mega-L": {
+        "retrieval": {
+          "known": {
+            "queries": 25,
+            "top1": 0.8,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 49,
+            "positive_pair_coverage_top5": 0.8367346938775511
+          },
+          "cross_view": {
+            "queries": 15,
+            "top1": 0.7333333333333333,
+            "top5": 1.0,
+            "top50": 1.0,
+            "positive_gallery_pairs": 15,
+            "positive_pair_coverage_top5": 1.0
+          }
+        },
+        "query_pair_roc_auc": 0.6077003121748179,
+        "query_pair_ap": 0.251716478393787,
+        "query_top5_covered_positive_pairs": 89,
+        "all_positive_query_pairs": 288,
+        "calibrated_slope": -0.006669142267672217
+      }
+    },
+    "SalamanderID2025": {
+      "DINOv2": {
+        "retrieval": {
+          "known": {
+            "queries": 55,
+            "top1": 0.14545454545454545,
+            "top5": 0.3090909090909091,
+            "top50": 1.0,
+            "positive_gallery_pairs": 95,
+            "positive_pair_coverage_top5": 0.21052631578947367
+          },
+          "cross_view": {
+            "queries": 33,
+            "top1": 0.09090909090909091,
+            "top5": 0.3939393939393939,
+            "top50": 1.0,
+            "positive_gallery_pairs": 47,
+            "positive_pair_coverage_top5": 0.2765957446808511
+          }
+        },
+        "query_pair_roc_auc": 0.3760007419721166,
+        "query_pair_ap": 0.16008759265102734,
+        "query_top5_covered_positive_pairs": 59,
+        "all_positive_query_pairs": 295,
+        "calibrated_slope": -0.4710293868493257
+      },
+      "Mega-T": {
+        "retrieval": {
+          "known": {
+            "queries": 55,
+            "top1": 0.10909090909090909,
+            "top5": 0.21818181818181817,
+            "top50": 1.0,
+            "positive_gallery_pairs": 95,
+            "positive_pair_coverage_top5": 0.12631578947368421
+          },
+          "cross_view": {
+            "queries": 33,
+            "top1": 0.0,
+            "top5": 0.42424242424242425,
+            "top50": 1.0,
+            "positive_gallery_pairs": 47,
+            "positive_pair_coverage_top5": 0.3617021276595745
+          }
+        },
+        "query_pair_roc_auc": 0.36189548388193016,
+        "query_pair_ap": 0.1381442627588745,
+        "query_top5_covered_positive_pairs": 49,
+        "all_positive_query_pairs": 295,
+        "calibrated_slope": -0.5436611275293641
+      },
+      "Mega-L": {
+        "retrieval": {
+          "known": {
+            "queries": 55,
+            "top1": 0.14545454545454545,
+            "top5": 0.34545454545454546,
+            "top50": 1.0,
+            "positive_gallery_pairs": 95,
+            "positive_pair_coverage_top5": 0.21052631578947367
+          },
+          "cross_view": {
+            "queries": 33,
+            "top1": 0.09090909090909091,
+            "top5": 0.42424242424242425,
+            "top50": 1.0,
+            "positive_gallery_pairs": 47,
+            "positive_pair_coverage_top5": 0.3404255319148936
+          }
+        },
+        "query_pair_roc_auc": 0.39887231566099246,
+        "query_pair_ap": 0.14957160078640222,
+        "query_top5_covered_positive_pairs": 56,
+        "all_positive_query_pairs": 295,
+        "calibrated_slope": -0.46173978436533664
+      },
+      "DINOv2+Mega-T": {
+        "retrieval": {
+          "known": {
+            "queries": 55,
+            "top1": 0.12727272727272726,
+            "top5": 0.2727272727272727,
+            "top50": 1.0,
+            "positive_gallery_pairs": 95,
+            "positive_pair_coverage_top5": 0.16842105263157894
+          },
+          "cross_view": {
+            "queries": 33,
+            "top1": 0.09090909090909091,
+            "top5": 0.3939393939393939,
+            "top50": 1.0,
+            "positive_gallery_pairs": 47,
+            "positive_pair_coverage_top5": 0.2978723404255319
+          }
+        },
+        "query_pair_roc_auc": 0.356837612888792,
+        "query_pair_ap": 0.14692437939683126,
+        "query_top5_covered_positive_pairs": 57,
+        "all_positive_query_pairs": 295,
+        "calibrated_slope": -0.5692364687722702
+      },
+      "DINOv2+Mega-L": {
+        "retrieval": {
+          "known": {
+            "queries": 55,
+            "top1": 0.12727272727272726,
+            "top5": 0.3090909090909091,
+            "top50": 1.0,
+            "positive_gallery_pairs": 95,
+            "positive_pair_coverage_top5": 0.17894736842105263
+          },
+          "cross_view": {
+            "queries": 33,
+            "top1": 0.06060606060606061,
+            "top5": 0.45454545454545453,
+            "top50": 1.0,
+            "positive_gallery_pairs": 47,
+            "positive_pair_coverage_top5": 0.3191489361702128
+          }
+        },
+        "query_pair_roc_auc": 0.3806826709863415,
+        "query_pair_ap": 0.15622911486529809,
+        "query_top5_covered_positive_pairs": 58,
+        "all_positive_query_pairs": 295,
+        "calibrated_slope": -0.5131051385129815
+      }
+    },
+    "SeaTurtleID2022": {
+      "DINOv2": {
+        "retrieval": {
+          "known": {
+            "queries": 329,
+            "top1": 0.22188449848024316,
+            "top5": 0.3768996960486322,
+            "top50": 0.9118541033434651,
+            "positive_gallery_pairs": 658,
+            "positive_pair_coverage_top5": 0.22948328267477203
+          }
+        },
+        "query_pair_roc_auc": 0.5152717820173607,
+        "query_pair_ap": 0.16324149535265292,
+        "query_top5_covered_positive_pairs": 445,
+        "all_positive_query_pairs": 3195,
+        "calibrated_slope": -0.03980192366789454
+      },
+      "Mega-T": {
+        "retrieval": {
+          "known": {
+            "queries": 329,
+            "top1": 0.5349544072948328,
+            "top5": 0.7416413373860182,
+            "top50": 0.9726443768996961,
+            "positive_gallery_pairs": 658,
+            "positive_pair_coverage_top5": 0.5896656534954408
+          }
+        },
+        "query_pair_roc_auc": 0.6948726688372977,
+        "query_pair_ap": 0.3851724846048873,
+        "query_top5_covered_positive_pairs": 1023,
+        "all_positive_query_pairs": 3195,
+        "calibrated_slope": 0.7387225852143419
+      },
+      "Mega-L": {
+        "retrieval": {
+          "known": {
+            "queries": 329,
+            "top1": 0.8054711246200608,
+            "top5": 0.8814589665653495,
+            "top50": 0.993920972644377,
+            "positive_gallery_pairs": 658,
+            "positive_pair_coverage_top5": 0.8191489361702128
+          }
+        },
+        "query_pair_roc_auc": 0.8922461610555191,
+        "query_pair_ap": 0.7743727537094746,
+        "query_top5_covered_positive_pairs": 1838,
+        "all_positive_query_pairs": 3195,
+        "calibrated_slope": 1.721768455009252
+      },
+      "DINOv2+Mega-T": {
+        "retrieval": {
+          "known": {
+            "queries": 329,
+            "top1": 0.5106382978723404,
+            "top5": 0.6808510638297872,
+            "top50": 0.9665653495440729,
+            "positive_gallery_pairs": 658,
+            "positive_pair_coverage_top5": 0.5075987841945289
+          }
+        },
+        "query_pair_roc_auc": 0.6316340298362301,
+        "query_pair_ap": 0.3997481786616107,
+        "query_top5_covered_positive_pairs": 973,
+        "all_positive_query_pairs": 3195,
+        "calibrated_slope": 0.48002016889629623
+      },
+      "DINOv2+Mega-L": {
+        "retrieval": {
+          "known": {
+            "queries": 329,
+            "top1": 0.7811550151975684,
+            "top5": 0.851063829787234,
+            "top50": 0.9665653495440729,
+            "positive_gallery_pairs": 658,
+            "positive_pair_coverage_top5": 0.743161094224924
+          }
+        },
+        "query_pair_roc_auc": 0.7834056582294988,
+        "query_pair_ap": 0.709307312609196,
+        "query_top5_covered_positive_pairs": 1740,
+        "all_positive_query_pairs": 3195,
+        "calibrated_slope": 1.4645829180526218
+      }
+    }
+  },
+  "scope": "Calib only, raw cosine before fitted probability",
+  "round1_sha256": "34b2cfc3cef04eeb1b45a3190c1ffec4f20ee2245c77368f6c0a31253f7f6ba2"
+}

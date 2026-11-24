@@ -1,0 +1,95 @@
+{
+  "seed": 61423,
+  "assignments_sha256": "bf2f7853ae6e6bc7e6637ce33e34c24202ce541a8a5517ea10c82e320d99eecc",
+  "dataset_sha256": "66aa432f47472d4fc2cf01cf8c93b9cf446c580df7756c3c3d854e78831175f1",
+  "near_duplicate_candidates_sha256": "3d41a402bb62ca5126dbd3daf4c6746b5fe7268009a37c5ff49e82873560fad9",
+  "historical_assignment_sha256": {
+    "seed_7": "08a75e059964b57e49ff3d4988998f282a33b798868532e3f3b008f0a897e480",
+    "seed_42": "a2ba516b836e2916ac91ea41d2f31df0d0b731dfc3c62d2f3acb3024612b3cb6",
+    "seed_2026": "63a972dc8eeba0e001998d7c5eacd76ae953c7214317db0129ee4394a513fa0d"
+  },
+  "protected": "Confirm is not scored during round 1 and contains no historical Holdout identities. Prefer identities never in historical Calib. These identities may have been used by historical Fit or encoder pretraining. This is a fresh evaluation for newly fitted Phase 6 scorers.",
+  "duplicate_policy": "join exact SHA-256 and Phase 2 suspect pHash-linked identities within species",
+  "training_duplicate_candidate_pairs": 200,
+  "cross_identity_duplicate_candidate_pairs": 31,
+  "species": {
+    "LynxID2025": {
+      "calib": {
+        "images": 170,
+        "identities": 11,
+        "multi_image_identities": 10,
+        "components": 11,
+        "historical_calib_identity_overlap": 8,
+        "historical_holdout_identity_overlap": 0
+      },
+      "confirm": {
+        "images": 143,
+        "identities": 11,
+        "multi_image_identities": 9,
+        "components": 11,
+        "historical_calib_identity_overlap": 0,
+        "historical_holdout_identity_overlap": 0
+      },
+      "fit": {
+        "images": 2644,
+        "identities": 55,
+        "multi_image_identities": 52,
+        "components": 33,
+        "historical_calib_identity_overlap": 21,
+        "historical_holdout_identity_overlap": 26
+      }
+    },
+    "SalamanderID2025": {
+      "calib": {
+        "images": 265,
+        "identities": 117,
+        "multi_image_identities": 55,
+        "components": 117,
+        "historical_calib_identity_overlap": 52,
+        "historical_holdout_identity_overlap": 21
+      },
+      "confirm": {
+        "images": 310,
+        "identities": 117,
+        "multi_image_identities": 57,
+        "components": 117,
+        "historical_calib_identity_overlap": 0,
+        "historical_holdout_identity_overlap": 0
+      },
+      "fit": {
+        "images": 813,
+        "identities": 353,
+        "multi_image_identities": 165,
+        "components": 353,
+        "historical_calib_identity_overlap": 170,
+        "historical_holdout_identity_overlap": 67
+      }
+    },
+    "SeaTurtleID2022": {
+      "calib": {
+        "images": 1617,
+        "identities": 88,
+        "multi_image_identities": 88,
+        "components": 87,
+        "historical_calib_identity_overlap": 43,
+        "historical_holdout_identity_overlap": 14
+      },
+      "confirm": {
+        "images": 1802,
+        "identities": 87,
+        "multi_image_identities": 87,
+        "components": 87,
+        "historical_calib_identity_overlap": 0,
+        "historical_holdout_identity_overlap": 0
+      },
+      "fit": {
+        "images": 5310,
+        "identities": 263,
+        "multi_image_identities": 262,
+        "components": 262,
+        "historical_calib_identity_overlap": 118,
+        "historical_holdout_identity_overlap": 52
+      }
+    }
+  }
+}

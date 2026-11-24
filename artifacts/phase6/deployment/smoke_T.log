@@ -1,0 +1,2 @@
+{'batch': 1, 'shape': [1, 768], 'fp32': True, 'finite': True, 'median_forward_ms': 11.877849698066711, 'peak_allocated_mib': 133.17626953125}
+{'batch': 32, 'shape': [32, 768], 'fp32': True, 'finite': True, 'median_forward_ms': 93.56016665697098, 'peak_allocated_mib': 594.48193359375}

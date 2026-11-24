@@ -1,0 +1,384 @@
+{
+  "model": {
+    "repo": "BVRA/MegaDescriptor-L-384",
+    "revision": "33b3c6f4ee0c386a4126cc3dcd23843920613fa1",
+    "weights": "pytorch_model.bin",
+    "sha256": "ccfe757f50f7984a115ffe00921cd4c09e260e645215463b23814586040227a3",
+    "bytes": 1935177938,
+    "architecture": "swin_large_patch4_window12_384",
+    "size": 384,
+    "dimension": 1536,
+    "batch": 8,
+    "license": "CC-BY-NC-4.0",
+    "url": "https://huggingface.co/BVRA/MegaDescriptor-L-384/resolve/33b3c6f4ee0c386a4126cc3dcd23843920613fa1/pytorch_model.bin",
+    "source_sha256": {
+      "model_config": "b87c0cfd20ee040f1e8ddcdf4feeac201c160354e47b80c9d55cc2faf4775d03",
+      "publisher_card": "95258ecfd8496f71919bab246d67d51e881a0c401eb323661cef124142a55073",
+      "timm_swin": "769d1c4761a4a71f837c0f49f5af070a1ba1e7ec8a7c632ca8ef2b19223c061a"
+    },
+    "remote_code": false,
+    "loader": "local timm Swin; strict torch weights_only ZIP state",
+    "preprocess": {
+      "color": "RGB",
+      "resize": [
+        384,
+        384
+      ],
+      "interpolation": "bilinear",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "precision": "fp32",
+    "parameters": 195198516,
+    "dependencies": {
+      "torch": "2.5.1+cu121",
+      "torchvision": "0.20.1+cu121",
+      "timm": "1.0.31",
+      "Pillow": "12.3.0",
+      "numpy": "1.26.4"
+    },
+    "gpu": "NVIDIA TITAN X (Pascal)",
+    "compute_capability": [
+      6,
+      1
+    ],
+    "cuda_runtime": "12.1"
+  },
+  "rows": 13074,
+  "dimension": 1536,
+  "scope": "official labeled train only",
+  "image_rows_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+  "peak_allocated_mib": 1756.3798828125,
+  "sum_worker_seconds": 761.2041490636766,
+  "slowest_worker_seconds": 152.60077112913132,
+  "merged_files": {
+    "rows.csv": "d6e799d9f309623c37191f9b3fd2c903003b67b60fb8ce816b8aa44cc490af4f",
+    "embeddings.npy": "db8eb0f7292a13664a47c1452bb86f9d2ee3780fb51437abd3dd6b294752ac43",
+    "embeddings_l2.npy": "8a42d3dc433221480c22d197edcfa36fa5f62c295d9ecc54fdeb57a23fd36063"
+  },
+  "shards": [
+    {
+      "model": {
+        "repo": "BVRA/MegaDescriptor-L-384",
+        "revision": "33b3c6f4ee0c386a4126cc3dcd23843920613fa1",
+        "weights": "pytorch_model.bin",
+        "sha256": "ccfe757f50f7984a115ffe00921cd4c09e260e645215463b23814586040227a3",
+        "bytes": 1935177938,
+        "architecture": "swin_large_patch4_window12_384",
+        "size": 384,
+        "dimension": 1536,
+        "batch": 8,
+        "license": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/BVRA/MegaDescriptor-L-384/resolve/33b3c6f4ee0c386a4126cc3dcd23843920613fa1/pytorch_model.bin",
+        "source_sha256": {
+          "model_config": "b87c0cfd20ee040f1e8ddcdf4feeac201c160354e47b80c9d55cc2faf4775d03",
+          "publisher_card": "95258ecfd8496f71919bab246d67d51e881a0c401eb323661cef124142a55073",
+          "timm_swin": "769d1c4761a4a71f837c0f49f5af070a1ba1e7ec8a7c632ca8ef2b19223c061a"
+        },
+        "remote_code": false,
+        "loader": "local timm Swin; strict torch weights_only ZIP state",
+        "preprocess": {
+          "color": "RGB",
+          "resize": [
+            384,
+            384
+          ],
+          "interpolation": "bilinear",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "precision": "fp32",
+        "parameters": 195198516,
+        "dependencies": {
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "timm": "1.0.31",
+          "Pillow": "12.3.0",
+          "numpy": "1.26.4"
+        },
+        "gpu": "NVIDIA TITAN X (Pascal)",
+        "compute_capability": [
+          6,
+          1
+        ],
+        "cuda_runtime": "12.1"
+      },
+      "rows": 2615,
+      "parts": 5,
+      "part": 0,
+      "image_rows_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+      "sha256": "83b87576dcf5e2747010367bd9d1d11c848f4ddc065a5745cb879492dc10f2b3",
+      "wall_seconds": 152.10497462004423,
+      "inference_seconds": 151.35733027756214,
+      "peak_allocated_mib": 1756.3798828125
+    },
+    {
+      "model": {
+        "repo": "BVRA/MegaDescriptor-L-384",
+        "revision": "33b3c6f4ee0c386a4126cc3dcd23843920613fa1",
+        "weights": "pytorch_model.bin",
+        "sha256": "ccfe757f50f7984a115ffe00921cd4c09e260e645215463b23814586040227a3",
+        "bytes": 1935177938,
+        "architecture": "swin_large_patch4_window12_384",
+        "size": 384,
+        "dimension": 1536,
+        "batch": 8,
+        "license": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/BVRA/MegaDescriptor-L-384/resolve/33b3c6f4ee0c386a4126cc3dcd23843920613fa1/pytorch_model.bin",
+        "source_sha256": {
+          "model_config": "b87c0cfd20ee040f1e8ddcdf4feeac201c160354e47b80c9d55cc2faf4775d03",
+          "publisher_card": "95258ecfd8496f71919bab246d67d51e881a0c401eb323661cef124142a55073",
+          "timm_swin": "769d1c4761a4a71f837c0f49f5af070a1ba1e7ec8a7c632ca8ef2b19223c061a"
+        },
+        "remote_code": false,
+        "loader": "local timm Swin; strict torch weights_only ZIP state",
+        "preprocess": {
+          "color": "RGB",
+          "resize": [
+            384,
+            384
+          ],
+          "interpolation": "bilinear",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "precision": "fp32",
+        "parameters": 195198516,
+        "dependencies": {
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "timm": "1.0.31",
+          "Pillow": "12.3.0",
+          "numpy": "1.26.4"
+        },
+        "gpu": "NVIDIA TITAN X (Pascal)",
+        "compute_capability": [
+          6,
+          1
+        ],
+        "cuda_runtime": "12.1"
+      },
+      "rows": 2615,
+      "parts": 5,
+      "part": 1,
+      "image_rows_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+      "sha256": "a805e4de6812b3e9726b2fe5752ed46ee5cb8d739e5b1ded8ee4513123f0063b",
+      "wall_seconds": 152.60077112913132,
+      "inference_seconds": 151.92753359302878,
+      "peak_allocated_mib": 1756.3798828125
+    },
+    {
+      "model": {
+        "repo": "BVRA/MegaDescriptor-L-384",
+        "revision": "33b3c6f4ee0c386a4126cc3dcd23843920613fa1",
+        "weights": "pytorch_model.bin",
+        "sha256": "ccfe757f50f7984a115ffe00921cd4c09e260e645215463b23814586040227a3",
+        "bytes": 1935177938,
+        "architecture": "swin_large_patch4_window12_384",
+        "size": 384,
+        "dimension": 1536,
+        "batch": 8,
+        "license": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/BVRA/MegaDescriptor-L-384/resolve/33b3c6f4ee0c386a4126cc3dcd23843920613fa1/pytorch_model.bin",
+        "source_sha256": {
+          "model_config": "b87c0cfd20ee040f1e8ddcdf4feeac201c160354e47b80c9d55cc2faf4775d03",
+          "publisher_card": "95258ecfd8496f71919bab246d67d51e881a0c401eb323661cef124142a55073",
+          "timm_swin": "769d1c4761a4a71f837c0f49f5af070a1ba1e7ec8a7c632ca8ef2b19223c061a"
+        },
+        "remote_code": false,
+        "loader": "local timm Swin; strict torch weights_only ZIP state",
+        "preprocess": {
+          "color": "RGB",
+          "resize": [
+            384,
+            384
+          ],
+          "interpolation": "bilinear",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "precision": "fp32",
+        "parameters": 195198516,
+        "dependencies": {
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "timm": "1.0.31",
+          "Pillow": "12.3.0",
+          "numpy": "1.26.4"
+        },
+        "gpu": "NVIDIA TITAN X (Pascal)",
+        "compute_capability": [
+          6,
+          1
+        ],
+        "cuda_runtime": "12.1"
+      },
+      "rows": 2615,
+      "parts": 5,
+      "part": 2,
+      "image_rows_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+      "sha256": "9cef87e3b721aa0f279d42aa2efbf020011f0a4bcf4de9eb2f09910df06e8651",
+      "wall_seconds": 151.98239750415087,
+      "inference_seconds": 151.2095105610788,
+      "peak_allocated_mib": 1756.3798828125
+    },
+    {
+      "model": {
+        "repo": "BVRA/MegaDescriptor-L-384",
+        "revision": "33b3c6f4ee0c386a4126cc3dcd23843920613fa1",
+        "weights": "pytorch_model.bin",
+        "sha256": "ccfe757f50f7984a115ffe00921cd4c09e260e645215463b23814586040227a3",
+        "bytes": 1935177938,
+        "architecture": "swin_large_patch4_window12_384",
+        "size": 384,
+        "dimension": 1536,
+        "batch": 8,
+        "license": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/BVRA/MegaDescriptor-L-384/resolve/33b3c6f4ee0c386a4126cc3dcd23843920613fa1/pytorch_model.bin",
+        "source_sha256": {
+          "model_config": "b87c0cfd20ee040f1e8ddcdf4feeac201c160354e47b80c9d55cc2faf4775d03",
+          "publisher_card": "95258ecfd8496f71919bab246d67d51e881a0c401eb323661cef124142a55073",
+          "timm_swin": "769d1c4761a4a71f837c0f49f5af070a1ba1e7ec8a7c632ca8ef2b19223c061a"
+        },
+        "remote_code": false,
+        "loader": "local timm Swin; strict torch weights_only ZIP state",
+        "preprocess": {
+          "color": "RGB",
+          "resize": [
+            384,
+            384
+          ],
+          "interpolation": "bilinear",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "precision": "fp32",
+        "parameters": 195198516,
+        "dependencies": {
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "timm": "1.0.31",
+          "Pillow": "12.3.0",
+          "numpy": "1.26.4"
+        },
+        "gpu": "NVIDIA TITAN X (Pascal)",
+        "compute_capability": [
+          6,
+          1
+        ],
+        "cuda_runtime": "12.1"
+      },
+      "rows": 2615,
+      "parts": 5,
+      "part": 3,
+      "image_rows_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+      "sha256": "59c8d61741114d51d4338eda369e9f7e003e745b1e8e0a504de2290034e066fe",
+      "wall_seconds": 152.22933457046747,
+      "inference_seconds": 151.19594306498766,
+      "peak_allocated_mib": 1756.3798828125
+    },
+    {
+      "model": {
+        "repo": "BVRA/MegaDescriptor-L-384",
+        "revision": "33b3c6f4ee0c386a4126cc3dcd23843920613fa1",
+        "weights": "pytorch_model.bin",
+        "sha256": "ccfe757f50f7984a115ffe00921cd4c09e260e645215463b23814586040227a3",
+        "bytes": 1935177938,
+        "architecture": "swin_large_patch4_window12_384",
+        "size": 384,
+        "dimension": 1536,
+        "batch": 8,
+        "license": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/BVRA/MegaDescriptor-L-384/resolve/33b3c6f4ee0c386a4126cc3dcd23843920613fa1/pytorch_model.bin",
+        "source_sha256": {
+          "model_config": "b87c0cfd20ee040f1e8ddcdf4feeac201c160354e47b80c9d55cc2faf4775d03",
+          "publisher_card": "95258ecfd8496f71919bab246d67d51e881a0c401eb323661cef124142a55073",
+          "timm_swin": "769d1c4761a4a71f837c0f49f5af070a1ba1e7ec8a7c632ca8ef2b19223c061a"
+        },
+        "remote_code": false,
+        "loader": "local timm Swin; strict torch weights_only ZIP state",
+        "preprocess": {
+          "color": "RGB",
+          "resize": [
+            384,
+            384
+          ],
+          "interpolation": "bilinear",
+          "mean": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "std": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "precision": "fp32",
+        "parameters": 195198516,
+        "dependencies": {
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "timm": "1.0.31",
+          "Pillow": "12.3.0",
+          "numpy": "1.26.4"
+        },
+        "gpu": "NVIDIA TITAN X (Pascal)",
+        "compute_capability": [
+          6,
+          1
+        ],
+        "cuda_runtime": "12.1"
+      },
+      "rows": 2614,
+      "parts": 5,
+      "part": 4,
+      "image_rows_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+      "sha256": "ae839b1104957d0f278fdbf4a11dc1977391ff113f45dc63580f4ca26e2a3553",
+      "wall_seconds": 152.2866712398827,
+      "inference_seconds": 151.68634098395705,
+      "peak_allocated_mib": 1756.3798828125
+    }
+  ]
+}
