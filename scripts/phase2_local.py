@@ -158,20 +158,21 @@ def open_feature_cache(path, count, dimension, settings):
     return file
 
 
-def extract_needed(options, frame, image_indices, method, dataset, variant):
+def extract_needed(options, frame, image_indices, method, dataset, variant, *,
+                   output_path=None, checkpoint_root=None, use_phase1=True):
     torch = cuda()
     from lightglue import ALIKED, DISK
     from test_lightglue import open_superpoint
 
-    revision, weights = initialize_weights(method)
+    revision, weights = initialize_weights(method, checkpoint_root)
     edge = options["local_max_edge"]
-    path = local_root(options)/dataset/variant/f"{method}.h5"
+    path = output_path if output_path is not None else local_root(options)/dataset/variant/f"{method}.h5"
     specification = {
         "method": method, "code": revision, "weights": weights, "variant": variant, "transform_version": 1,
         "input_edge": edge, "max_points": 1024, "fp32": True,
         "metadata_sha256": sha256_file(Path(options["dataset_root"]) / options["metadata"]),
     }
-    legacy = reused_phase1(method, frame, variant, edge)
+    legacy = reused_phase1(method, frame, variant, edge) if use_phase1 else {}
     options_by_method = {
         "aliked": lambda: ALIKED(max_num_keypoints=1024, detection_threshold=0.0),
         "disk": lambda: DISK(max_num_keypoints=1024),
@@ -300,7 +301,7 @@ def texas_pairs(frame):
 
 
 def match_pairs(options, frame, pairs, method, dataset, variant, part, parts, caps, output_scope=None,
-                *, descriptor_cache=None, output_directory=None, checkpoint_root=None):
+                *, descriptor_cache=None, output_directory=None, checkpoint_root=None, overlay_cache=None):
     torch = cuda()
     from lightglue import LightGlue
 
@@ -335,25 +336,29 @@ def match_pairs(options, frame, pairs, method, dataset, variant, part, parts, ca
     print(f"{dataset}/{variant}/{method} part {part}/{parts}: {len(selected)} pairs x {caps}", flush=True)
     with ExitStack() as stack:
         cache = stack.enter_context(h5py.File(cache_path, "r"))
+        overlay = stack.enter_context(h5py.File(overlay_cache, "r")) if overlay_cache is not None else None
         workers = stack.enter_context(concurrent.futures.ThreadPoolExecutor(max_workers=2))
         needed = np.unique(selected)
-        if not cache["done"][needed].all():
+        done = cache["done"][:]
+        available = done if overlay is None else done | overlay["done"][:]
+        if not available[needed].all():
             raise ValueError(f"Some image features are missing: {cache_path}")
         phase1_flags = cache["phase1"][:]
         original = {}
-        if phase1_flags.any() and 512 in caps:
+        if phase1_flags[needed].any() and 512 in caps:
             manifest = load_json(PHASE.parent/"phase1"/"benchmarks"/"inputs.json")
-            sources = dict(zip(frame.image_id, frame.image_index))
+            sources = dict(zip(frame.image_id.astype(str), frame.image_index))
             with np.load(PHASE.parent/"phase1"/"lightglue"/f"{method}_fp32_512.npz", allow_pickle=False) as arrays:
                 for index, image_id in enumerate(manifest["local_pair_ids"]):
-                    row = sources[image_id]
+                    row = sources[str(image_id)]
                     if phase1_flags[row]:
                         original[row] = tuple(arrays[f"{key}_{index}"] for key in ["keypoints", "descriptors"])
 
         @lru_cache(maxsize=384)
         def read_image(index):
-            n = int(cache["counts"][index])
-            return cache["coords"][index, :n], cache["descriptors"][index, :n], cache["sizes"][index]
+            descriptor = cache if done[index] else overlay
+            n = int(descriptor["counts"][index])
+            return descriptor["coords"][index, :n], descriptor["descriptors"][index, :n], descriptor["sizes"][index]
 
         @lru_cache(maxsize=64)
         def on_device(index, cap):

@@ -1,0 +1,24 @@
+{
+  "seed": 2026,
+  "precision": "fp32",
+  "miewid": "disabled",
+  "cross_view_top_k": [2, 5],
+  "turtle_top_k": [5, 10],
+  "gallery_top_k": 5,
+  "acceptance": {
+    "min_mixed_ari_gain": 0.005,
+    "max_subgroup_ari_loss": 0.02,
+    "max_extra_false_merges": 2
+  },
+  "lynx": {
+    "min_fit_negatives_per_group": 10,
+    "min_calib_cross_top1_gain": 0.02,
+    "iqr_floor": 0.03,
+    "max_scale_ratio": 2.0
+  },
+  "inference": {
+    "reference_per_identity": 2,
+    "local_max_edge": 640,
+    "match_shards": 4
+  }
+}

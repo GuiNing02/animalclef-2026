@@ -68,3 +68,26 @@ Top-50 中缺失的图对，使用已有 ALIKED/DISK 描述子和 Pascal GPU。�
 ```bash
 PYTHONPATH=scripts "$project/.venv-phase1/bin/python" -B -m unittest discover -s tests -v
 ```
+
+## Phase 4 候选实验与官方推理
+
+`configs/phase4/official_only.json` 固定阈值、候选策略和 Calib 保留标准。
+使用原有 Python 环境、Phase 2 完整本地缓存、Phase 3 冻结配置及匹配补算结果。
+阶段完成后保留原产物。需要复跑时指定新的 `--run` 名称。
+
+```bash
+project=/home/ngui/cv-proj1
+python="$project/.venv-phase1/bin/python"
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
+for stage in calib holdout inference report; do
+  "$python" -Bu scripts/phase4_benchmark.py --project "$project" --stage "$stage" \
+    --gpus 0 1 2 3 4 || break
+done
+PYTHONPATH=scripts "$python" -B -m unittest discover -s tests -v
+```
+
+将 `--gpus` 改为可用 Pascal 设备。官方推理使用训练图库和未标注 Query，只提取候选图对需要的缺失描述子，
+并在 `artifacts/phase4/official_only_v1/inference/` 产生预测、匹配分片和资源摘要。
+每个 GPU worker 有独立日志。超时或中断后，用相同配置重跑尚未完成的阶段可继续已保存分片。
+先阅读 `phase4_report.md` 对照实验，再通过 `frozen_config.json` 核对最终参数。
