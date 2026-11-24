@@ -69,7 +69,7 @@ def official_nodes(cache, species, masks, options):
     return selected.sort_values("image_index").reset_index(drop=True)
 
 
-def official_plan(run, frozen, folder, phase2_options):
+def official_plan(run, frozen, folder, phase2_options, *, read_only=False):
     cache = run.cache
     settings = run.options
     plans = {}
@@ -96,11 +96,14 @@ def official_plan(run, frozen, folder, phase2_options):
             indices = np.unique(need.to_numpy())
             missing = indices[~mask[indices]]
             directory = folder / "work" / species / method
-            directory.mkdir(parents=True, exist_ok=True)
+            if not read_only:
+                directory.mkdir(parents=True, exist_ok=True)
             pair_plan = directory / "pair_plan.csv"
             if pair_plan.exists():
                 if not need.reset_index(drop=True).equals(pd.read_csv(pair_plan)):
                     raise ValueError(f"Official pair plan changed: {pair_plan}")
+            elif read_only:
+                raise FileNotFoundError(pair_plan)
             else:
                 need.to_csv(pair_plan, index=False)
             manifest = directory / "job.json"
@@ -116,6 +119,8 @@ def official_plan(run, frozen, folder, phase2_options):
             if manifest.exists() and load_json(manifest) != job:
                 raise ValueError(f"Official worker inputs changed: {manifest}")
             if not manifest.exists():
+                if read_only:
+                    raise FileNotFoundError(manifest)
                 store_json(manifest, job)
             jobs.append((manifest, job))
             plans[species][-1].append((manifest, job, covered[covered.matches.notna()].copy()))
@@ -186,7 +191,7 @@ def schedule(jobs, gpus):
             future.result()
 
 
-def official_assignments(cache, species, plan):
+def official_graph(cache, species, plan):
     images, edges, choices, case, jobs = plan
     pairs = pair_frame(images, edges)
     problem = phase2.world(images, pairs, cache.unit)
@@ -223,6 +228,12 @@ def official_assignments(cache, species, plan):
         raise ValueError(f"Non-finite official affinity for {species}")
     scores = phase2.anchor_references(matrix, problem)
     groups = phase2.cluster_predictions(scores, case["clustering"], case["threshold"])
+    return problem, scores, groups, resources
+
+
+def official_assignments(cache, species, plan, *, graph=None):
+    images, edges, _, _, _ = plan
+    problem, scores, groups, resources = official_graph(cache, species, plan) if graph is None else graph
     labels = phase2.anchored_labels(groups, problem, scores)
     query = images.loc[problem["query"], ["image_id", "dataset", "image_index"]].copy()
     query["group"] = labels[problem["query"]]

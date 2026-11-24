@@ -1,0 +1,13 @@
+{
+  "expected_queries": {
+    "LynxID2025": 946,
+    "SalamanderID2025": 689,
+    "SeaTurtleID2022": 500,
+    "TexasHornedLizards": 274
+  },
+  "official_sample_sha256": "129c4c160049bac1b14c2cf71067d86d859de72ffa16c9db37dbd5a44a60da8b",
+  "largest_clusters_per_species": 3,
+  "singleton_pairs_per_species": 6,
+  "lynx_failed_cross_pairs_per_method": 4,
+  "thumbnail_side": 230
+}

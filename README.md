@@ -2,6 +2,12 @@
 
 AnimalCLEF 2026 的全局特征、局部匹配和身份聚类基准。已在 NVIDIA TITAN X Pascal 上验证，默认使用 FP32。
 
+## 课程项目交付
+
+- [最终报告](artifacts/phase5/final_report.md)、[数据完整性](artifacts/phase5/data_integrity.md)、
+  [官方格式验证](artifacts/phase5/submission_format.md)和 [Gallery 审计](artifacts/phase5/gallery_audit.md)
+- [Phase 4 实验与官方推理报告](artifacts/phase4/official_only_v1/phase4_report.md)
+- [Phase 3 图聚类与重排报告](artifacts/phase3/official_only_v1/phase3_report.md)
 - [Phase 1 模型部署报告](artifacts/phase1/reports/phase1_report.txt)
 - [Phase 2 实验报告](artifacts/phase2/reports/official_only/phase2_report.txt)
 - [Phase 2 结构化结果](artifacts/phase2/reports/official_only/phase2_summary.json)
@@ -91,3 +97,47 @@ PYTHONPATH=scripts "$python" -B -m unittest discover -s tests -v
 并在 `artifacts/phase4/official_only_v1/inference/` 产生预测、匹配分片和资源摘要。
 每个 GPU worker 有独立日志。超时或中断后，用相同配置重跑尚未完成的阶段可继续已保存分片。
 先阅读 `phase4_report.md` 对照实验，再通过 `frozen_config.json` 核对最终参数。
+
+
+## Phase 5 课程交付与离线验收
+
+原始四列预测位于本地 `artifacts/phase4/official_only_v1/inference/final_predictions.csv`。
+提交版是独立的两列 CSV，按官方数据包内的 `sample_submission.csv` 确定列和行序。
+Phase 5 只在 CPU 上回放已保存的预测和 Gallery 图，不需要重新提取特征。
+若要另外执行 GPU 环境检查，请选用已验证的 Pascal 设备。
+
+在包含 Phase 5 代码的检出中执行，`project` 指向已运行 Phase 1–4 的本地项目，
+`raw` 内保留官方 ZIP、原始解压的元数据、样例和图像。
+每次复跑用新的 `out`。建议通过 Bash 执行，并启用 `pipefail` 保留错误状态。
+
+```bash
+set -euo pipefail
+project=/home/ngui/cv-proj1
+raw=/home/ngui/cv-proj/data/raw
+out="$project/artifacts/phase5_replay"
+python="$project/.venv-phase1/bin/python"
+mkdir -p "$out"
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+
+"$python" -B scripts/phase5_submission.py --raw "$raw" \
+  --predictions "$project/artifacts/phase4/official_only_v1/inference/final_predictions.csv" \
+  --output "$out/submission"
+"$python" -B scripts/phase5_audit.py --project "$project" --raw "$raw" --output "$out"
+PYTHONPATH=scripts "$python" -B -m unittest discover -s tests -v 2>&1 | tee "$out/unit_tests.log"
+"$python" -B -m pip check 2>&1 | tee "$out/pip_check.log"
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 "$python" -B scripts/test_environment.py \
+  2>&1 | tee "$out/environment_check.log"
+"$python" -B scripts/phase5_report.py --project "$project" --output "$out"
+```
+
+检查 `submission/submission.csv`、`submission_format.md`、`audit/review.html` 和 `final_report.md`。
+正式验收结果放在本地 `artifacts/phase5/`。可用以下命令备份该次验收，
+压缩包包含两份预测、审核报告、日志和固定提交的源码。
+
+```bash
+"$python" -B scripts/phase5_package.py --project "$project" \
+  --archive /home/ngui/animalclef-2026-backups/animalclef-coursework-backup.zip
+```
+
+开发分支保留可复现代码和小型报告。权重、数据集、大型缓存、逐图预测和图像审核页保存在本地。
+竞赛线上接受情况与官方隐藏身份的准确性没有在本工程中验证。
