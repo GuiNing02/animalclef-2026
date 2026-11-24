@@ -1,0 +1,20 @@
+PyTorch: 2.5.1+cu121
+Torchvision: 0.20.1+cu121
+CUDA Runtime: 12.1
+NumPy: 1.26.4
+CUDA available: True
+GPU: NVIDIA TITAN X (Pascal)
+GPU memory: 11.90 GiB
+Compute Capability: (6, 1)
+CUDA architectures: ['sm_50', 'sm_60', 'sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90']
+cuDNN: 90100
+FP32 CUDA matrix multiplication: PASS
+FP16 AMP forward, backward, and optimizer updates: PASS
+FP32 training: 20.76 ms/step, 807.17 MiB peak allocated
+FP16 AMP training: 25.35 ms/step, 846.59 MiB peak allocated
+Maximum relative loss difference (FP16 AMP vs. FP32): 0.0077%
+Torchvision CUDA NMS: PASS, kept [0, 2]
+Small batch, AMP gradient accumulation, checkpointing, and HDF5 cache: PASS
+Base dependency imports: PASS
+Overall peak GPU memory allocated by PyTorch: 846.59 MiB
+ALL TESTS PASSED

@@ -1,0 +1,23 @@
+test_missing_comparisons_are_explicit (test_phase3_graph.MetricsTests) ... ok
+test_query_pair_errors_and_profiles (test_phase3_graph.MetricsTests) ... ok
+test_restore_calibration_without_labels (test_phase3_graph.MetricsTests) ... ok
+test_gallery_constraints_do_not_use_neighbor_capacity (test_phase3_graph.MutualKnnTests) ... ok
+test_prunes_one_sided_edges_and_preserves_original_values (test_phase3_graph.MutualKnnTests) ... ok
+test_ranking_ignores_zero_and_rejects_nonfinite_scores (test_phase3_graph.MutualKnnTests) ... ok
+test_tie_break_is_independent_of_dataframe_row_order (test_phase3_graph.MutualKnnTests) ... ok
+test_cross_search_uses_view_and_excludes_known_gallery_pairs (test_phase4.CandidateTests) ... ok
+test_extensions_leave_existing_graph_and_pair_frame_unchanged (test_phase4.CandidateTests) ... ok
+test_guard_rejects_extra_merges_despite_ari_gain (test_phase4.CandidateTests) ... ok
+test_gallery_ignores_official_queries_and_prefers_cached_distinct_pose (test_phase4.ReferenceAndViewTests) ... ok
+test_view_adjustment_changes_only_cross_candidate_scores (test_phase4.ReferenceAndViewTests) ... ok
+test_mixed_raw_cluster_separated_and_weak_anchor_counted (test_phase5.AnchorTests) ... ok
+test_archive_format_and_no_overwrite_on_real_entrypoint (test_phase5.SubmissionTests) ... ok
+test_coverage_duplicate_empty_and_unknown_anchor_are_rejected (test_phase5.SubmissionTests) ... ok
+test_stable_bijective_relabel_uses_sample_order (test_phase5.SubmissionTests) ... ok
+test_validator_rejects_partitions_with_splits_or_merges (test_phase5.SubmissionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.099s
+
+OK
+Validated 4 rows and 3 unique cluster labels
