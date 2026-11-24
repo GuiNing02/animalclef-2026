@@ -1,0 +1,19 @@
+{
+  "package": "lightgbm==3.3.5",
+  "wheel": "lightgbm-3.3.5-py3-none-manylinux1_x86_64.whl",
+  "wheel_url": "https://files.pythonhosted.org/packages/38/5c/d9773cf0ea7938f3b777eaacc6f9d58f69ca76a667771364ffefed9095b4/lightgbm-3.3.5-py3-none-manylinux1_x86_64.whl",
+  "wheel_sha256": "044f65664c1a32c98cb619bafa97d8cd9d93c2c2d5053376aadfe509a3a3e7fa",
+  "rounds": 100,
+  "parameters": {
+    "objective": "binary",
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_data_in_leaf": 20,
+    "lambda_l2": 1.0,
+    "num_threads": 4,
+    "seed": 61423,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  }
+}

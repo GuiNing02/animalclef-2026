@@ -141,3 +141,49 @@ CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 "$python" -B scripts/test_en
 
 开发分支保留可复现代码和小型报告。权重、数据集、大型缓存、逐图预测和图像审核页保存在本地。
 竞赛线上接受情况与官方隐藏身份的准确性没有在本工程中验证。
+
+## Phase 6 首轮性能实验
+
+`phase6-performance` 基于已保存的 Phase 5 文件树。首轮只对官方有标签图片提取 MegaDescriptor，
+并在新建身份隔离 Fit 和 Calib 中比较全局编码器、单与多特征配对评分、缺失局部证据处理。
+Confirm 留给配置冻结后的评估，历史 Kaggle ARI 仅用于对照。海龟的 MegaDescriptor 数值需
+结合 SeaTurtleIDHeads 的预训练重叠风险解读。
+
+复跑使用已有 Phase 2–5 本地缓存和 `.venv-phase1`。在新输出项目根目录准备
+`artifacts/phase6/checkpoints/<模型名>/`，从 `configs/phase6/official_only.json`
+中的 Hugging Face revision 下载同一版本的 `config.json`、`README.md` 和
+`pytorch_model.bin`。加载器会检查权重长度、SHA-256、模型配置和许可标记。
+下例以 Pascal 设备 0 单卡复跑，正式运行可以把 extract 分成 5 个互斥分片。
+
+```bash
+set -euo pipefail
+project=/home/ngui/cv-proj1
+raw=/home/ngui/cv-proj/data/raw
+python="$project/.venv-phase1/bin/python"
+phase="$project/artifacts/phase6"
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
+
+"$python" -B scripts/phase6_split.py --project "$project" \
+  --historical-splits /home/ngui/cv-proj/data/processed/splits_global_v5
+for model in T L; do
+  for stage in smoke extract merge; do
+    "$python" -B scripts/phase6_megadescriptor.py "$stage" "$model" --project "$project" --raw "$raw"
+  done
+done
+"$python" -B scripts/phase6_benchmark.py --project "$project"
+"$python" -B scripts/phase6_benchmark.py --project "$project" --raw-review
+```
+
+配对实验使用 `configs/phase6/pair_classifier.json` 中锁定的 LightGBM CPU wheel。
+下载并核对 SHA-256 后，将 wheel 安装到 Phase 6 专用目录。
+
+```bash
+"$python" -B -m pip install --no-index --no-deps --target "$phase/deps" \
+  "$phase/deployment/lightgbm-3.3.5-py3-none-manylinux1_x86_64.whl"
+PYTHONPATH="$phase/deps" "$python" -B scripts/phase6_pairs.py --project "$project"
+PYTHONPATH=scripts "$python" -B -m unittest discover -s tests -v
+```
+
+查看本地 `artifacts/phase6/phase6_round1_report.md`、`round1/summary.json` 和
+`pair_round1/` 中的配对报告。已完成的输出目录采用单独保存，复跑请使用新的本地输出根。
