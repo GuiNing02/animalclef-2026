@@ -9,7 +9,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | [技术报告 PDF](artifacts/coursework/report.pdf) | 数据分析、方法、实验结果和局限 |
-| [可编辑 PPT](artifacts/coursework/presentation.pptx) | 12 页中文汇报及讲稿 |
+| [可编辑 PPT](artifacts/coursework/presentation.pptx) | 10 页中文汇报及讲稿 |
 | [报告源文件](coursework/paper/) · [PPT 源文件](coursework/slides/) | LaTeX、图表和演示稿生成入口 |
 | [验收记录](artifacts/coursework/verification/acceptance.md) · [交付清单](artifacts/coursework/verification/delivery_manifest.json) | 结果核对、文件清单与哈希 |
 

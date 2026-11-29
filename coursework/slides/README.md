@@ -1,7 +1,7 @@
 # Editable course talk
 
 Open `presentation.pptx` in PowerPoint or LibreOffice Impress and fill the
-blank cover fields. The 12 slides include Chinese speaker notes. The data tables, diagrams and charts
+blank cover fields. The 10 slides follow the identification pipeline and include Chinese speaker notes. The diagrams and charts
 use editable PowerPoint objects. The photo panels and Kaggle screenshot are
 embedded images.
 

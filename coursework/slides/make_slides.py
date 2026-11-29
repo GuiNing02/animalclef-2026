@@ -13,7 +13,7 @@ from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
 
 NAVY, TEAL, GOLD, GRAY, RED = "183153", "007E80", "D89C3B", "56687C", "A84746"
-WHITE, CLOUD, ICE, WARM, LINE = "FFFFFF", "F2F5FA", "E5F5F2", "FCF3E4", "D9E2ED"
+WHITE, CLOUD, ICE, LINE = "FFFFFF", "F2F5FA", "E5F5F2", "D9E2ED"
 FONT = "Noto Sans CJK SC"
 WIDTH, HEIGHT = 13.333, 7.5
 
@@ -67,66 +67,80 @@ def image(slide, path, x, y, w, h):
                                     Inches(draw_w), Inches(draw_h))
 
 
-def new_slide(deck, notes, background=WHITE):
+def new_slide(deck, notes):
     slide = deck.slides.add_slide(deck.slide_layouts[6])
     slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = color(background)
+    slide.background.fill.fore_color.rgb = color(WHITE)
     slide.notes_slide.notes_text_frame.text = notes
+    text(slide, 11.84, 7.03, .68, .23, f"{len(deck.slides):02d}", 11, GRAY, align=PP_ALIGN.RIGHT)
     return slide
 
 
 def base(deck, section, title, notes):
     slide = new_slide(deck, notes)
-    text(slide, .76, .38, 11.8, .28, section, 13, TEAL, bold=True)
-    text(slide, .74, .82, 11.9, .75, title, 32, bold=True)
+    text(slide, .76, .37, 11.8, .27, section, 13, TEAL, bold=True)
+    text(slide, .74, .80, 11.87, .75, title, 30, bold=True)
     return slide
 
 
-def table(slide, widths, rows, *, x=.75, y=1.92, height=.65, size=16):
-    for index, row in enumerate(rows):
-        at = x
-        bg = NAVY if index == 0 else (WHITE if index % 2 == 0 else CLOUD)
-        rect(slide, x, y, sum(widths), height, bg)
-        for col, (value, width) in enumerate(zip(row, widths)):
-            text(slide, at+.15, y, width-.30, height, str(value), size, WHITE if not index else NAVY,
-                 bold=index == 0 or col == 0,
-                 align=PP_ALIGN.LEFT if col < 2 else PP_ALIGN.CENTER)
-            at += width
-        y += height
+def arrow(slide, x, y, down=False):
+    shape = MSO_SHAPE.DOWN_ARROW if down else MSO_SHAPE.RIGHT_ARROW
+    item = slide.shapes.add_shape(shape, Inches(x), Inches(y), Inches(.23), Inches(.21))
+    item.fill.solid()
+    item.fill.fore_color.rgb = color(TEAL)
+    item.line.fill.background()
+    item._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
 
 
-def callout(slide, message, y=6.31, bg=ICE):
-    rect(slide, .75, y, 11.83, .62, bg)
-    text(slide, .99, y, 11.36, .62, message, 16, bold=True)
+def flow(slide, labels, y):
+    """An editable left-to-right flow with native arrow shapes."""
+    widths = (2.02, 2.02, 2.04, 2.04, 2.24)
+    x = .76
+    for i, (label, width) in enumerate(zip(labels, widths)):
+        rect(slide, x, y, width, .66, ICE if i in (0, 4) else CLOUD)
+        text(slide, x+.09, y, width-.18, .66, label, 14, bold=True, align=PP_ALIGN.CENTER)
+        if i < len(labels)-1:
+            arrow(slide, x+width+.07, y+.225)
+        x += width+.36
 
 
-def group_bars(slide, xywh, values, categories, legends, colors):
-    """Editable data bars, labels, legend and grid."""
-    x,y,w,h = xywh
-    left=x+.66
-    across=w-.90
-    top=y+.42
-    baseline=y+h-.51
-    scale=baseline-top
+def key(slide, x, y, label, ink, width=1.75):
+    rect(slide, x, y+.052, .135, .135, ink)
+    text(slide, x+.20, y, width-.20, .24, label, 12, GRAY)
+
+
+def retrieval_chart(slide, values):
+    left, right, top, bottom = 1.33, 8.22, 3.01, 5.97
     for j in range(5):
-        val=j/4
-        yy=baseline-val*scale
-        rect(slide,left,yy,across,.011,LINE)
-        text(slide,x,yy-.10,.52,.21,f"{val:.0%}",10,GRAY,align=PP_ALIGN.RIGHT)
-    step=across/len(categories)
-    bw=step*.66/len(legends)
-    for i, (cat, group) in enumerate(zip(categories, values)):
-        center=left+step*(i+.5)
-        text(slide,center-step*.49,baseline+.12,step*.98,.29,cat,12,GRAY,align=PP_ALIGN.CENTER)
-        for j,(val,ink) in enumerate(zip(group,colors)):
-            bx=center+(j-len(legends)/2)*bw
-            by=baseline-val*scale
-            rect(slide,bx,by,bw*.9,val*scale,ink)
-            text(slide,bx-.18,by-.27,bw*.9+.36,.23,f"{val:.1%}",11,NAVY,bold=True,align=PP_ALIGN.CENTER)
-    for j, (label, ink) in enumerate(zip(legends,colors)):
-        xx=left+j*min(2.02,across/len(legends))
-        rect(slide,xx,y+.02,.17,.17,ink)
-        text(slide,xx+.24,y-.04,1.77,.29,label,11,GRAY)
+        level = j/4
+        y = bottom - level*(bottom-top)
+        rect(slide, left, y, right-left, .010, LINE)
+        text(slide, .77, y-.10, .46, .20, f"{level:.0%}", 10.5, GRAY, align=PP_ALIGN.RIGHT)
+    colors = (GRAY, TEAL, GOLD)
+    for i, (label, ink) in enumerate(zip(("DINOv2", "Mega-T", "Mega-L"), colors)):
+        key(slide, 1.37+i*1.54, 2.67, label, ink, 1.49)
+    group = (right-left)/3
+    for i, (species, scores) in enumerate(zip(("猞猁", "蝾螈", "海龟"), values)):
+        center = left+group*(i+.5)
+        text(slide, center-.57, bottom+.12, 1.14, .30, species, 14, bold=True, align=PP_ALIGN.CENTER)
+        for j, (value, ink) in enumerate(zip(scores, colors)):
+            x = center+(j-1)*.64-.245
+            h = value*(bottom-top)
+            rect(slide, x, bottom-h, .49, h, ink)
+            text(slide, x-.125, bottom-h-.28, .74, .23,
+                 f"{value:.2%}", 11.5, bold=True, align=PP_ALIGN.CENTER)
+
+
+def example_images(slide, figures, data, examples, y):
+    for i, (heading, case_number, ink) in enumerate(examples):
+        x = .76+i*5.99
+        text(slide, x, y, 5.75, .41, heading, 20, ink, bold=True)
+        rect(slide, x, y+.51, 5.75, 2.45, CLOUD)
+        image(slide, figures/f"case_{case_number}.png", x+.05, y+.55, 5.65, 2.37)
+        record = data["qualitative"][case_number-1]
+        count = record["cached_matches"]
+        inliers = record["cached_affine_inliers"]
+        text(slide, x, y+3.09, 5.75, .35, f"{count} 个匹配   ·   {inliers} 个仿射内点", 17, ink, bold=True)
 
 
 def main():
@@ -140,156 +154,190 @@ def main():
     deck.slide_width, deck.slide_height = Inches(WIDTH), Inches(HEIGHT)
     deck.core_properties.title = "多物种动物个体重识别"
     deck.core_properties.author = ""
-    species = ("欧亚猞猁", "火蝾螈", "赤蠵龟", "德州角蜥")
 
-    s = new_slide(deck, "介绍课程项目的研究问题。拿到一张动物照片，既可能要找回图库中已登记的个体，也可能要和其他观测一起识别为新个体。下面按数据、方法、结果和风险展开。")
+    s = new_slide(deck, "给我一张野外拍到的照片，我想回答两个问题：这只动物以前拍到过吗？如果没有，它和今天拍到的哪些照片属于同一只？这是个体识别，下面看看四种动物为什么需要不同的辨识线索。")
     rect(s, .76, .69, .68, .065, TEAL)
     text(s, .76, .91, 11.8, .34, "AnimalCLEF 2026  ·  计算机视觉课程项目", 16, TEAL, bold=True)
     text(s, .71, 1.45, 11.94, .87, "多物种动物个体重识别", 46, bold=True)
-    text(s, .76, 2.53, 11.8, .44, "从自然观测照片中找回已知个体，并发现图库之外的新个体", 20, GRAY)
+    text(s, .76, 2.53, 11.8, .44, "从自然观测照片中找回已知个体，并发现图库之外的新个体。", 20, GRAY)
     image(s, figures/"overview.png", .70, 3.20, 11.92, 2.65)
     rect(s, .76, 6.23, 11.79, .015, LINE)
     text(s, .76, 6.46, 11.79, .35, "姓名 ____________　　学号 ____________　　学校 ____________　　课程 ____________", 15, GRAY)
 
-    s = base(deck, "数据分析", "四种动物，三种有标注图库",
-             "图片数来自官方 metadata.csv。三种动物提供已登记个体的照片，查询可以对应已知或新个体。角蜥没有公开个体标签或参考图库，只能在查询中发现个体簇。")
-    rows = [("物种", "有标签照片", "有标签个体", "官方查询照片")]
-    rows.extend((name, f'{r["train"]:,}', f'{r["identities"]:,}', f'{r["test"]:,}')
-                for name, r in zip(species, data["dataset"]))
-    rows.append(("合计", "13,074", "1,102", "2,409"))
-    table(s, (2.78, 2.95, 2.95, 3.15), rows, height=.59, size=18)
-    callout(s, "任务输出   每张查询图像对应一个已知或新发现的个体身份", 5.96)
-
-    s = base(deck, "数据分析", "蝾螈个体的重复观测最少",
-             "以身份为统计单位。蝾螈 587 个个体中 310 个只有一张标注照片，无法组成自己的正样本图对。猞猁的另一种不均衡是少数高频个体，照片最多的 10 个个体占 58.7%。误拆分和误合并的计数也会受到个体观测频率影响。")
-    text(s, .76, 1.87, 7.25, .39, "仅有一张照片的个体占比", 20, bold=True)
-    for i, (name, row) in enumerate(zip(species, data["dataset"][:3])):
-        y = 2.80+i*.88
-        rate = row["singletons"]/row["identities"]
-        text(s, .78, y-.15, 1.56, .45, name, 16, bold=True)
-        rect(s, 2.39, y, 4.02, .19, CLOUD)
-        rect(s, 2.39, y, (rate/.60)*4.02, .19, TEAL if i == 1 else GRAY)
-        text(s, 6.58, y-.15, 1.33, .46, f"{rate:.1%}", 19, bold=True)
-    rect(s, 8.30, 2.50, .021, 3.04, LINE)
-    text(s, 8.64, 2.58, 3.88, .57, "17 / 1 / 13", 37, TEAL, bold=True)
-    text(s, 8.67, 3.36, 3.87, .87, "猞猁、蝾螈和海龟\n每个个体的照片数中位数", 16, GRAY)
-    text(s, 8.67, 4.58, 3.87, .65, "猞猁照片最多的 10 个个体\n占全部标注照片的 58.7%", 15, GRAY)
-    callout(s, "310 个蝾螈个体只有一张标注照片，无法提供同个体配对", 6.19)
-
-    s = base(deck, "数据分析", "俯视与侧视的同个体配对很难进入候选",
-             "用 265 张蝾螈校准照片构成 34980 个无序图对，其中 390 对同身份，179 对为俯视与侧视。用三个全局编码器合成的 Top-50 候选图，候选选入 14 个跨视角正对。真实身份只用于事后统计候选覆盖率。这是独立的覆盖诊断，实际提交使用 DINOv2 和专门的跨视角候选。")
-    plan = data["salamander_coverage"]["blend_50"]
-    covered, total = plan["covered_top_side_positives"], plan["total_top_side_positives"]
-    text(s, .77, 2.03, 6.3, .95, f"{covered} / {total}", 59, TEAL, bold=True)
-    text(s, .83, 3.15, 5.62, .80, "被 Top-50 候选覆盖的\n同个体俯视–侧视图对", 21, bold=True)
-    rect(s, 7.14, 2.10, 5.20, .52, CLOUD)
-    rect(s, 7.14, 2.10, 5.20*covered/total, .52, TEAL)
-    text(s, 7.14, 2.92, 5.26, .68, f"覆盖率 {covered/total:.1%}   ·   诊断样本 265 张", 19, bold=True)
-    text(s, 7.18, 4.07, 5.21, 1.17, "官方蝾螈查询中有 391 张俯视、\n298 张侧视。不同视角显示的\n斑点区域可能只有部分重叠。", 17, GRAY)
-    callout(s, "局部匹配只能核验被选中的图对，候选召回形成第一道瓶颈。", 6.20)
-
-    s = base(deck, "方法", "全局缩小搜索范围，局部核验纹理",
-             "DINOv2 和 MegaDescriptor 比较整张图的表征，决定哪些图对值得进一步处理。ALIKED 或 DISK 找局部关键点，LightGlue 匹配并通过几何模型检验。把全局相似度、局部证据和缺失标记用于配对，按物种分群并关联图库。未计算和计算后零匹配作为不同状态输入。")
-    stages = [
-        ("全局检索", "DINOv2 / MegaDescriptor\n按余弦相似度选候选"),
-        ("局部核验", "ALIKED / DISK + LightGlue\n统计对应点、内点和覆盖率"),
-        ("配对评分", "固定融合 / Logistic / LightGBM\n结合分数和证据可用性"),
-        ("身份分簇", "Average / Chinese Whispers\n簇内关联图库身份"),
-    ]
-    for i, (head, body) in enumerate(stages):
-        x = .75+i*3.01
-        rect(s, x, 2.22, 2.80, 2.25, ICE if i in (0, 1) else CLOUD)
-        text(s, x+.16, 2.50, 2.49, .41, head, 22, bold=True)
-        text(s, x+.16, 3.11, 2.51, .78, body, 12.6, GRAY)
-        if i < 3:
-            text(s, x+2.80, 3.12, .22, .38, "›", 16, TEAL, bold=True, align=PP_ALIGN.CENTER)
-    text(s, .78, 5.05, 11.60, .45, "区分局部证据状态", 19, bold=True)
-    text(s, .78, 5.68, 11.60, .45, "未计算    /    已计算但零匹配    /    有匹配但未通过几何验证    /    有几何支持", 17, GRAY)
-
-    s = base(deck, "方法", "不同物种使用不同的身份线索",
-             "猞猁用多维 Logistic 融合三个编码器与 ALIKED。蝾螈的全局输入用原图，局部对黄色斑点区域提取 ALIKED 并按固定权重融合。海龟的检索使用三个全局编码器，LightGBM 评分只使用 Mega-L 的全局分数和两种局部证据。角蜥对全部 37401 对图像比较，用固定几何规则。")
-    table(s, (1.86, 5.17, 2.25, 2.55), [
-        ("物种", "配对依据", "评分", "聚类"),
-        ("猞猁", "DINOv2、Mega-T/L + ALIKED", "Logistic", "Average"),
-        ("蝾螈", "DINOv2 + 黄色斑点 ALIKED", "固定权重", "Chinese Whispers"),
-        ("海龟", "Mega-L + ALIKED、DISK", "LightGBM", "Chinese Whispers"),
-        ("角蜥", "ALIKED 对全部 37,401 对图像做核验", "置信度 × 内点支持", "Average"),
-    ], y=2.02, height=.70, size=15)
-    text(s, .80, 6.08, 11.75, .66, "有图库参考的簇按簇内最强参考关联身份；无参考的簇分配新身份。", 18, GRAY)
-
-    s = base(deck, "方法与实例", "局部匹配利用可重复出现的空间图案",
-             "左图是遮罩后的蝾螈黄色斑点，右图是海龟头部纹理。连线为真实 LightGlue 匹配，数字来自完整对应点统计。仿射内点由同一个局部几何变换解释。在另一组蝾螈验证中，原图和斑点 ALIKED 方案的 ARI 分别是 0.4249 和 0.5105；校准和几何配置也有变化，不能把差值只归因于裁剪。")
-    for i, (head, case) in enumerate((("蝾螈  ·  黄色斑点", 2), ("海龟  ·  头部纹理", 3))):
-        x = .76+i*6.02
-        text(s, x, 1.96, 5.77, .42, head, 22, bold=True)
-        rect(s, x, 2.58, 5.77, 2.54, CLOUD)
-        image(s, figures/f"case_{case}.png", x+.05, 2.62, 5.67, 2.46)
-        example = data["qualitative"][case-1]
-        text(s, x, 5.29, 5.77, .45,
-             f'{example["cached_matches"]} 个匹配点对   ·   {example["cached_affine_inliers"]} 个仿射内点',
-             17, TEAL, bold=True)
-    text(s, .77, 6.40, 11.8, .35, "连线展示部分实际匹配。内点表示满足局部几何一致性的对应关系。", 14, GRAY)
-
-    s = base(deck, "结果  /  检索", "Mega-L 擅长检索猞猁和海龟",
-             "在每个物种内，三个编码器使用完全相同的已知图库和查询。样本数分别是 25、55 和 329 张。这里衡量首个结果是否同身份，只反映已知身份检索。蝾螈三个编码器都低，因此用斑点图案提供额外证据。海龟结果要结合预训练重叠风险阅读。")
-    group_bars(s, (.76, 1.93, 9.38, 4.57), data["retrieval"],
-               ("猞猁", "蝾螈", "海龟"), ("DINOv2", "Mega-T", "Mega-L"),
-               (GRAY, TEAL, GOLD))
-    rect(s, 10.38, 2.61, .021, 2.64, LINE)
-    text(s, 10.71, 2.68, 1.79, .88, "14.5%", 31, TEAL, bold=True)
-    text(s, 10.73, 3.72, 1.83, 1.00, "蝾螈的最高\n已知身份 Top-1", 15, GRAY)
-    text(s, .79, 6.69, 11.72, .32, "已知身份 Top-1  ·  猞猁 25 张，蝾螈 55 张，海龟 329 张", 14, GRAY)
-
-    s = base(deck, "结果  /  聚类", "多特征评分在猞猁和海龟验证集上表现更好",
-             "Fit 估计参数，Calib 选配置，Confirm 在冻结后只评一次。表中两种配方按相同的物种内 Query 和图库划分比较，固定融合也只用 Fit 拟合。猞猁和海龟的粒度按最终选定的方法展示。两种配方可能同时改变评分或候选，无法把差值归于一个分类器。蝾螈 LightGBM 精确率更高但召回率降低，提交使用固定斑点融合。")
-    table(s, (1.45, 3.90, 1.78, 1.90, 2.80), [
-        ("物种", "多特征评分方案", "固定融合 ARI", "多特征 ARI", "查询 / 个体"),
-        ("猞猁", "Logistic 与全局、局部特征", f'{data["confirm"][0][0]["ari"]:.5f}',
-         f'{data["confirm"][0][1]["ari"]:.5f}', "135 张 / 11 个体"),
-        ("蝾螈", "LightGBM 与斑点特征", f'{data["confirm"][1][0]["ari"]:.5f}',
-         f'{data["confirm"][1][1]["ari"]:.5f}', "259 张 / 117 个体"),
-        ("海龟", "LightGBM 与 Mega-L、局部特征", f'{data["confirm"][2][0]["ari"]:.5f}',
-         f'{data["confirm"][2][1]["ari"]:.5f}', "1,715 张 / 87 个体"),
-    ], y=2.06, height=.69, size=14.5)
-    text(s, .79, 5.20, 11.75, .48, "蝾螈采用固定斑点融合。验证中的 LightGBM 漏掉更多同个体图对。", 17, TEAL, bold=True)
-    text(s, .79, 6.13, 11.77, .75, "ARI 衡量身份分簇与标注的一致性。个体数含图库，指标仅基于查询。", 15, GRAY)
-
-    s = base(deck, "结果  /  官方测试", "四物种提交的 Private ARI 为 0.57086",
-             "截图原样来自 Kaggle。提交包含四种动物的 2409 张官方查询。Public 为 0.51987，Private 为 0.57086，均是总体得分。显示赛后评分，不代表比赛排名。官方测试身份未公开，无法把总分分解为单物种 ARI。")
-    vals = [(f'{float(data["score"]["private"]):.5f}', "Private ARI", TEAL),
-            (f'{float(data["score"]["public"]):.5f}', "Public ARI", NAVY),
-            ("2,409", "官方查询照片", NAVY)]
-    for i, (value, caption, color_value) in enumerate(vals):
-        x = .78+i*4.04
-        text(s, x, 2.00, 3.56, .83, value, 50, color_value, bold=True)
-        text(s, x+.05, 2.96, 3.32, .39, caption, 17, GRAY)
-    rect(s, .74, 4.02, 11.86, 1.81, CLOUD)
-    image(s, figures/"kaggle_actual.png", .96, 4.14, 11.42, 1.56)
-    text(s, .78, 6.21, 11.76, .47, "Kaggle 赛后评分   ·   四物种汇总   ·   官方测试未发布单物种 ARI", 16, GRAY)
-
-    s = base(deck, "误差分析", "图对证据弱时，猞猁可能误合并或误拆分",
-             "左图是两个不同个体进入同一预测簇，展示的图对只有 5 个仿射内点，不能据此确认为单一致因。右图是同一个体被拆到不同簇，只有一对点匹配且无仿射支持。这两张是真实的独立验证样例，用来说明误差类型，不能推断频率。")
-    for i, (head, case, detail) in enumerate([
-        ("误合并", 5, "不同个体被归为一簇，31 个匹配中有 5 个内点。"),
-        ("误拆分", 6, "同一个体被拆到不同簇，仅有 1 个匹配，无内点。"),
-    ]):
-        x = .76+i*5.99
-        text(s, x, 2.06, 5.81, .45, head, 22, RED if not i else TEAL, bold=True)
-        rect(s, x, 2.70, 5.76, 2.55, CLOUD)
-        image(s, figures/f"case_{case}.png", x+.07, 2.77, 5.62, 2.41)
-        text(s, x, 5.49, 5.68, .81, detail, 16, GRAY)
-    text(s, .77, 6.57, 11.81, .34, "示例来自有标签的独立验证集，供核查误差类型。", 13.5, GRAY)
-
-    s = base(deck, "局限与风险", "这些结果适用于当前数据和评估范围",
-             "海龟预训练数据集与竞赛海龟数据有已知来源重叠，权重缺少逐图清单，无法划清模型见过哪些照片。猞猁验证 11 个个体，样本波动会影响结论。蝾螈面临候选覆盖和样本不足。角蜥无公开标签，因此只报告 216 个预测簇。结束时总结结合全局和局部对部分物种有用，可靠泛化仍需更多跨视角的独立数据。")
-    risks = (
-        ("猞猁", "独立验证仅 11 个个体。少数高频个体可能较大幅度影响结果。"),
-        ("蝾螈", "俯视–侧视候选覆盖不足，斑点几何证据难以到达被遗漏的图对。"),
-        ("海龟", "MegaDescriptor 预训练数据存在重叠风险，缺少逐图训练清单。"),
-        ("角蜥", f'无公开身份真值。{data["official_clusters"]["TexasHornedLizards"]} 个预测簇只能描述输出结构。'),
+    s = base(deck, "数据", "四种动物具有不同的个体辨识难点",
+             "右边的图用两种方式看样本不均衡。猞猁的照片集中在少数个体，蝾螈则有一半以上的个体只有一张照片，根本凑不出同一只的配对。左右侧或俯仰变化又会遮住斑纹。海龟有较多标注可供检索，角蜥只能依据图像线索发现可能的分组。")
+    dataset = data["dataset"]
+    totals = (
+        (len(dataset), "种动物"),
+        (sum(r["train"] for r in dataset), "张有标签照片"),
+        (sum(r["identities"] for r in dataset), "个已知个体"),
+        (sum(r["test"] for r in dataset), "张官方查询照片"),
     )
-    table(s, (2.06, 9.77), [("物种", "解读结果时应考虑"), *risks], y=1.98, height=.70, size=17)
-    callout(s, "进一步检验泛化性能需要有身份标签、覆盖多视角且独立采集的数据。", 6.22)
+    for i, (count, label) in enumerate(totals):
+        x = .77+i*3.01
+        text(s, x, 1.72, 2.79, .45, f"{count:,}", 26, TEAL, bold=True)
+        text(s, x, 2.19, 2.79, .25, label, 13, GRAY)
+    rect(s, .76, 2.63, 11.78, .015, LINE)
+    species = (
+        ("欧亚猞猁", "照片集中在高频个体，左右侧斑纹不同"),
+        ("火蝾螈", f'{dataset[1]["singletons"]}/{dataset[1]["identities"]} 个体仅一张标注照片，跨视角可见斑纹变化'),
+        ("赤蠵龟", f'{dataset[2]["train"]:,} 张标注照片，依赖头部纹理，预训练数据可能重叠'),
+        ("德州角蜥", f'{dataset[3]["test"]} 张查询照片，缺少公开身份标签'),
+    )
+    for i, (name, observation) in enumerate(species):
+        y = 2.91+i*.85
+        text(s, .77, y, 5.94, .33, name, 17, bold=True)
+        text(s, .77, y+.36, 5.94, .36, observation, 14.5, GRAY)
+    rect(s, 6.85, 2.92, .015, 3.69, LINE)
+    text(s, 7.15, 2.87, 5.28, .35, "仅一张标注照片的个体占比", 17, bold=True)
+    for i, (name, row) in enumerate(zip(("猞猁", "蝾螈", "海龟"), dataset[:3])):
+        y = 3.50+i*.46
+        share = row["singletons"]/row["identities"]
+        text(s, 7.15, y-.11, .67, .31, name, 13)
+        rect(s, 7.91, y, 3.59, .14, CLOUD)
+        rect(s, 7.91, y, 3.59*share, .14, TEAL if i == 1 else GRAY)
+        text(s, 11.58, y-.105, .79, .30, f"{share:.1%}", 13, align=PP_ALIGN.RIGHT)
+    top_ten = dataset[0]["top_ten_images"]/dataset[0]["train"]
+    text(s, 7.15, 5.12, 5.31, .35, "猞猁标注照片的分布", 17, bold=True)
+    rect(s, 7.15, 5.67, 5.22, .26, CLOUD)
+    rect(s, 7.15, 5.67, 5.22*top_ten, .26, GOLD)
+    text(s, 7.15, 6.02, 5.22, .38, f"照片最多的 10 个个体占 {top_ten:.1%}", 14.5, bold=True)
+
+    s = base(deck, "方法概览", "全局检索与局部验证相结合的个体识别框架",
+             "Gallery 是带身份的参考图库，Query 是要辨认的照片。一开始用整张照片筛出可能相关的图对，只有入选的才做局部匹配。图对评分回答两张照片有多像同一只，聚类再综合多张照片的关系，形成个体分组。之后才给分组关联图库身份，或分配新的编号。")
+    text(s, .83, 1.76, 11.73, .35, "输入    Gallery 参考图库 + Query 查询照片", 17, bold=True)
+    arrow(s, 1.94, 2.28, down=True)
+    stages = (
+        ("全局检索", "DINOv2 / MegaDescriptor\n余弦相似度 → Top-K 候选"),
+        ("局部验证", "ALIKED / DISK\nLightGlue → RANSAC\n只核验候选图对"),
+        ("图对评分", "固定权重融合\nLogistic Regression / LightGBM"),
+        ("身份聚类", "Average Linkage\nChinese Whispers"),
+    )
+    for i, (head, detail) in enumerate(stages):
+        x = .76+i*3.0
+        rect(s, x, 2.72, 2.68, 1.80, ICE if i in (0, 3) else CLOUD)
+        text(s, x+.13, 2.92, 2.42, .38, head, 20, bold=True)
+        text(s, x+.13, 3.40, 2.42, .95, detail, 13.5, GRAY)
+        if i < 3:
+            arrow(s, x+2.73, 3.53)
+    arrow(s, 10.96, 4.70, down=True)
+    text(s, 5.21, 5.08, 7.22, .40, "图库身份锚定 → 已知 Gallery 身份或新个体 ID", 18, TEAL, bold=True, align=PP_ALIGN.RIGHT)
+    rect(s, .78, 5.76, 11.76, .015, LINE)
+    text(s, .80, 5.91, 11.72, .75,
+         "全局特征缩小搜索范围，局部纹理和几何关系补充细节。系统综合两类证据评估图对，\n再把相互支持的照片聚为同一个体。", 16, GRAY)
+
+    s = base(deck, "方法  /  检索", "全局特征提取与候选检索",
+             "一张照片被编码成一个向量，也就是 Embedding。余弦相似度比较向量方向，靠前的图对才做局部核验。检索图库时限制每个身份的参考图数，给其他可能的身份留出位置。图里看的是已知身份的第一名是否找对，右下角则单独诊断候选能覆盖多少蝾螈跨视角图对。")
+    flow(s, ("动物图片", "DINOv2 / MegaDescriptor", "Embedding", "余弦相似度矩阵", "Top-K 候选"), 1.71)
+    text(s, .78, 2.61, .56, .30, "Top-1", 11, bold=True)
+    retrieval_chart(s, data["retrieval"])
+    text(s, .78, 6.55, 7.48, .31, "已知身份 Query 样本量    猞猁 25 张 / 蝾螈 55 张 / 海龟 329 张", 12.5, GRAY)
+    rect(s, 8.43, 2.62, .014, 4.26, LINE)
+    text(s, 8.68, 2.60, 3.80, .34, "官方候选策略", 17, bold=True)
+    text(s, 8.68, 3.00, 3.87, .87, "猞猁、海龟    Query Top-50\n蝾螈    DINOv2 Top-5 + 跨视角 Top-2\n角蜥    274 张照片两两比较", 12.8)
+    text(s, 8.68, 4.00, 3.87, .75, "猞猁和海龟检索图库时，最多覆盖 5 个身份，每个身份最多 2 张参考图。", 12.8, GRAY)
+    rect(s, 8.69, 5.02, 3.78, .015, LINE)
+    plan = data["salamander_coverage"]["blend_50"]
+    hit, total = plan["covered_top_side_positives"], plan["total_top_side_positives"]
+    text(s, 8.68, 5.16, 3.81, .43, f"{hit}/{total}（{hit/total:.1%}）", 22, TEAL, bold=True)
+    text(s, 8.68, 5.69, 3.84, .89, "蝾螈俯视–侧视正图对的覆盖率\n采用三模型 Top-50 诊断，\n官方候选配置见上方。", 12.8, GRAY)
+
+    s = base(deck, "方法  /  验证", "局部纹理匹配与几何一致性验证",
+             "这两组是真实图对。连线把一张图的点连到另一张图，蝾螈主要看黄色斑点，海龟主要看头部纹理。RANSAC 会检验哪些连线能用同一次几何变换解释，符合的叫内点，其余是外点。内点多少、置信度和分布范围会作为下一页的评分依据。")
+    text(s, .77, 1.65, 5.76, .34, "匹配", 17, TEAL, bold=True)
+    text(s, .77, 2.00, 5.76, .61, "ALIKED / DISK 提取关键点与描述子，\nLightGlue 建立两张照片之间的对应。", 14.5, GRAY)
+    text(s, 6.75, 1.65, 5.76, .34, "几何验证", 17, TEAL, bold=True)
+    text(s, 6.75, 2.00, 5.76, .61, "RANSAC 区分内点与外点，\n按内点数、置信度和空间覆盖衡量证据。", 14.5, GRAY)
+    example_images(s, figures, data, (("蝾螈黄色斑点", 2, NAVY), ("海龟头部纹理", 3, NAVY)), 2.70)
+    text(s, .78, 6.39, 11.76, .38, "几何验证可排除不一致的匹配。判断身份仍需结合全局与其他图对证据。", 15.5, GRAY)
+
+    s = base(deck, "方法  /  分组", "综合匹配证据，形成动物个体身份",
+             "图对评分把不同类型的证据压成一个分数，说明两张照片有多像同一只。比如猞猁学线性权重，海龟让树模型学习组合，蝾螈更依赖经校准的斑点证据。聚类把多张照片之间的关系综合起来，再根据簇内参考图关联图库。角蜥没有公开身份标签可用来训练监督分类器，所以用固定几何评分做无监督分组。")
+    flow(s, ("全局相似度 +\n局部匹配统计", "图对评分", "同一动物的评分", "身份聚类", "图库锚定 / 新身份"), 1.70)
+    text(s, .77, 2.57, 6.20, .33, "如何评分", 16, TEAL, bold=True)
+    text(s, .77, 2.95, 6.20, .83,
+         "Logistic Regression 学习各特征权重\nLightGBM 通过决策树学习特征组合\n固定权重融合对校准后的两类证据加权", 13.6, GRAY)
+    text(s, 7.14, 2.57, 5.35, .33, "如何分组", 16, TEAL, bold=True)
+    text(s, 7.14, 2.95, 5.36, .68,
+         "Average Linkage 根据簇间平均距离合并\nChinese Whispers 沿图中加权连接传播标签", 13.6, GRAY)
+    rows = (
+        ("物种", "主要身份线索", "图对评分", "聚类"),
+        ("猞猁", "DINOv2、Mega-T/L、ALIKED", "多特征 Logistic", "Average Linkage"),
+        ("蝾螈", "DINOv2、黄色斑点 ALIKED", "固定权重融合", "Chinese Whispers"),
+        ("海龟", "Mega-L、ALIKED、DISK", "LightGBM", "Chinese Whispers"),
+        ("角蜥", "ALIKED、几何支持", "固定几何评分", "Average Linkage"),
+    )
+    for i, row in enumerate(rows):
+        y = 4.02+i*.414
+        rect(s, .76, y, 11.78, .012, TEAL if i == 0 else LINE)
+        for x, width, value in zip((.80, 2.06, 6.85, 9.52), (1.20, 4.61, 2.51, 2.96), row):
+            text(s, x, y+.015, width, .382, value, 14, NAVY, bold=i == 0)
+    text(s, .78, 6.34, 11.77, .53,
+         "蝾螈    0.25 全局 + 0.75 局部       角蜥    无公开身份标签，无法训练监督分类器", 14.5, TEAL, bold=True)
+
+    s = base(deck, "结果  /  独立验证", "独立验证表明，不同物种需要不同的识别策略",
+             "这里用独立身份划分的 Confirm 比较两套方案。ARI 衡量我们分出的身份簇跟真实身份有多一致。猞猁和海龟采用表现更好的方案，蝾螈的 LightGBM 在这组数据里得分较低，所以提交仍用固定斑点融合。候选和聚类配置也可能改变，这里比较的是完整方案。")
+    key(s, 2.68, 1.76, "固定融合基准 ARI", GRAY, 2.37)
+    key(s, 5.00, 1.76, "实验候选 ARI", TEAL, 2.05)
+    text(s, 8.92, 1.74, 3.50, .30, "最终决定", 15, bold=True)
+    start, span = 2.68, 4.74
+    for j in range(5):
+        x = start+span*j/4
+        rect(s, x, 2.25, .010, 3.57, LINE)
+        text(s, x-.22, 5.94, .44, .23, f"{j/4:g}", 10.5, GRAY, align=PP_ALIGN.CENTER)
+    decisions = ("采用多特征 Logistic", "保留固定斑点融合", "采用 Mega-L + LightGBM")
+    for i, (name, scores, ids, decision) in enumerate(
+            zip(("猞猁", "蝾螈", "海龟"), data["confirm"], (11, 117, 87), decisions)):
+        y = 2.48+i*1.05
+        text(s, .79, y-.09, 1.74, .32, name, 17, bold=True)
+        text(s, .79, y+.36, 1.77, .42, f'{scores[0]["images"]:,} 张 Query\n{ids} 个身份', 12, GRAY)
+        for j, (score, ink) in enumerate(zip(scores, (GRAY, TEAL))):
+            value = score["ari"]
+            dy = y+j*.33
+            rect(s, start, dy, value*span, .19, ink)
+            text(s, start+value*span+.10, dy-.06, .86, .31, f"{value:.5f}", 12, bold=True)
+        text(s, 8.92, y+.04, 3.58, .36, decision, 16, bold=True)
+        if i == 1:
+            text(s, 8.92, y+.40, 3.48, .30, "0.31762 来自测试的 LightGBM", 12.8, GRAY)
+    text(s, .79, 6.38, 11.76, .44,
+         "ARI 仅针对查询计算，身份数含图库。候选和聚类也可能不同，差值反映整套方案。", 14.4, GRAY)
+
+    private, public = data["score"]["private"], data["score"]["public"]
+    s = base(deck, "结果  /  官方测试", f"四物种提交取得 {private} Private ARI",
+             "这一页是实际提交在 Kaggle 得到的分数，截图保留了赛后完成的标记。两个分数都是四个物种一起算的。官方没有发布逐物种的测试真值，不能从这个页面拆出每种动物的 ARI，也不能把它当作正式排名。")
+    for i, (value, caption, ink) in enumerate(
+            ((private, "Private ARI", TEAL), (public, "Public ARI", NAVY), (f'{totals[-1][0]:,}', "张官方查询照片", NAVY))):
+        x = .79+i*4.02
+        text(s, x, 1.96, 3.64, .87, value, 49, ink, bold=True)
+        text(s, x+.03, 2.95, 3.53, .40, caption, 17, GRAY)
+    rect(s, .75, 3.88, 11.82, 1.89, CLOUD)
+    image(s, figures/"kaggle_actual.png", .93, 4.01, 11.46, 1.63)
+    text(s, .80, 6.04, 11.72, .32, "Kaggle 赛后评估 · 四物种汇总", 16, TEAL, bold=True)
+    text(s, .80, 6.47, 11.72, .33, "无法计算单物种线上 ARI，赛后结果不代表正式比赛排名。", 15, GRAY)
+
+    s = base(deck, "讨论  /  错误案例", "局部证据不足时，系统仍可能产生错误分组",
+             "左边两张照片来自不同的猞猁，最终却进了同一个簇。右边恰好相反，同一只被拆到了两个簇。这些图里有的连线看起来很有说服力，但通过几何检查的并不多。它们是独立验证中的真实案例，用于理解两类错误，错误有多常见要看总体统计。")
+    example_images(s, figures, data, (("False Merge  误合并", 5, RED), ("False Split  误拆分", 6, TEAL)), 1.95)
+    text(s, .77, 5.49, 5.73, .44, "不同个体被错误归为同一身份。", 16, GRAY)
+    text(s, 6.76, 5.49, 5.71, .44, "同一个体被拆分为多个身份。", 16, GRAY)
+    text(s, .79, 6.38, 11.74, .42, "真实独立验证案例，用于说明错误类型，无法推断整体错误率。", 15, GRAY)
+
+    s = base(deck, "讨论  /  局限", "当前方法的局限与进一步改进方向",
+             "对猞猁，应该增加验证身份数量。蝾螈还需要找回现在遗漏的跨视角图对。对海龟，能追溯预训练数据，或使用独立采集的测试集，才更容易判断泛化。角蜥需要人工抽查或补充标签，这是检验无监督分组准确性的前提。")
+    issues = (
+        ("猞猁", "独立验证仅 11 个身份，个体样本较少使结果可能波动。"),
+        ("蝾螈", "跨视角候选覆盖不足，同一个体可见的斑点区域随视角变化。"),
+        ("海龟", "MegaDescriptor 预训练数据存在潜在重叠，缺少逐图训练清单。"),
+        ("角蜥", "缺少公开身份真值，无法验证聚类准确率。"),
+    )
+    for i, (species, issue) in enumerate(issues):
+        y = 1.84+i*.84
+        rect(s, .77, y, 11.76, .012, LINE)
+        text(s, .81, y+.13, 1.10, .54, species, 19, TEAL, bold=True)
+        text(s, 2.10, y+.13, 10.32, .54, issue, 17, NAVY)
+    rect(s, .76, 5.53, 11.78, 1.18, ICE)
+    text(s, 1.01, 5.67, 11.29, .89,
+         "全局特征与局部几何证据的结合能改善部分物种的个体识别，\n跨视角泛化、预训练数据独立性和无标签识别准确性仍需进一步研究。", 18, bold=True)
 
     deck.save(args.output)
 
