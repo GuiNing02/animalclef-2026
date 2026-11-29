@@ -17,7 +17,7 @@ Download the competition data archive from the [official Kaggle task](https://ww
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/phase9_infer.py verify --raw "$RAW" --csv submission.csv
+python scripts/replay_submission.py verify --raw "$RAW" --csv submission.csv
 PYTHONPATH=scripts python -B -m unittest discover -s tests -v
 ```
 
@@ -34,7 +34,7 @@ Unzip `AnimalCLEF2026_FinalModels.zip`. Verify the contents inside the extracted
 Set `CACHED_PROJECT` to the root of a workspace with the previously produced feature and match caches. The exact replay runs on CPU once the caches exist. It reconstructs all four species partitions, including the two retained routes, and runs the original CSV exporter.
 
 ```bash
-OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 python scripts/phase9_infer.py replay \
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 python scripts/replay_submission.py replay \
   --raw "$RAW" --project "$CACHED_PROJECT" --models ./final_models --out ./replayed
 cmp submission.csv replayed/submission/submission.csv
 ```
@@ -43,13 +43,13 @@ Input caches and their SHA-256 values appear in `final_models/registry.json`. Th
 
 | Required data | Producer and cache directory |
 | --- | --- |
-| Official DINOv2 row map and normalized embeddings | `phase2_features.py extract/merge`, `artifacts/phase2/dinov2/official_only/` |
-| MegaDescriptor-T/L train rows and normalized vectors | `phase6_megadescriptor.py extract/merge`, `artifacts/phase6/features/{T,L}/` |
-| MegaDescriptor-T/L official query shards | `phase8_release.py official`, `artifacts/phase8/official/global/{Mega-T,Mega-L}/` |
-| Earlier salamander and Texas ALIKED match caches | `phase2_local.py extract/match` and `phase4_inference.py`, under `artifacts/phase2/pair_benchmark/official_only/` and `artifacts/phase4/official_only_v1/inference/work/` |
-| Frozen lynx and turtle official local match tables | `phase8_release.py official`, `artifacts/phase8/official/matches/` |
+| Official DINOv2 row map and normalized embeddings | `global_embeddings.py extract/merge`, `artifacts/identity_benchmark/dinov2/official_only/` |
+| MegaDescriptor-T/L train rows and normalized vectors | `extract_megadescriptor.py extract/merge`, `artifacts/embedding_benchmark/features/{T,L}/` |
+| MegaDescriptor-T/L official query shards | `release_pipeline.py official`, `artifacts/release_evaluation/official/global/{Mega-T,Mega-L}/` |
+| Earlier salamander and Texas ALIKED match caches | `local_matching.py extract/match` and `infer_baseline.py`, under `artifacts/identity_benchmark/pair_benchmark/official_only/` and `artifacts/candidate_ablation/official_only_v1/inference/work/` |
+| Frozen lynx and turtle official local match tables | `release_pipeline.py official`, `artifacts/release_evaluation/official/matches/` |
 
-For cache generation, install the pinned GPU dependencies from `requirements-gpu.txt`, place the publisher weight files in the engine's expected `checkpoints/` locations, and set the local dataset, split and project paths in the existing configs. Place the DINOv2 source under `third_party/dinov2` and the pinned LightGlue source under `third_party/LightGlue`. Install LightGlue with `python -m pip install --no-deps -e third_party/LightGlue`. The recorded environment used five TITAN X Pascal devices with CUDA 12.1 and FP32. Follow the Phase 2, 4, 6 and 8 commands in the [archived engineering README](https://github.com/GuiNing02/animalclef-2026/blob/9aa2d5cde7e819a93478e5c0350c94e36ecc42ac/README.md) for the original cache-generating workflow. That workflow includes prior Fit/Calib steps. If a new GPU, different library build or rerun changes the generated feature bytes, keep it separate from the archived byte-exact replay. The delivered CSV can be verified independently of caches and weights.
+For cache generation, install the pinned GPU dependencies from `requirements-gpu.txt`, place the publisher weight files in the engine's expected `checkpoints/` locations, and set the local dataset, split and project paths in the existing configs. Place the DINOv2 source under `third_party/dinov2` and the pinned LightGlue source under `third_party/LightGlue`. Install LightGlue with `python -m pip install --no-deps -e third_party/LightGlue`. The recorded environment used five TITAN X Pascal devices with CUDA 12.1 and FP32. Follow the identity benchmark, candidate ablation, embedding benchmark, and release instructions in the [repository experiment guide](https://github.com/GuiNing02/animalclef-2026/blob/main/docs/experiments.md) to generate the caches. The compatibility manifest included with the code also resolves the archived directory and field names. That workflow includes prior Fit/Calib steps. If a new GPU, different library build or rerun changes the generated feature bytes, keep it separate from the archived byte-exact replay. The delivered CSV can be verified independently of caches and weights.
 
 ## Model and benchmark sources
 

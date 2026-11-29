@@ -1,0 +1,89 @@
+{
+  "directories": {
+    "gpu_validation": "phase1",
+    "identity_benchmark": "phase2",
+    "graph_ablation": "phase3",
+    "candidate_ablation": "phase4",
+    "baseline_submission": "phase5",
+    "embedding_benchmark": "phase6",
+    "species_benchmark": "phase7",
+    "release_evaluation": "phase8",
+    "coursework": "phase9"
+  },
+  "filenames": {
+    "gpu_validation_report.txt": "phase1_report.txt",
+    "identity_benchmark_report.txt": "phase2_report.txt",
+    "identity_benchmark_summary.json": "phase2_summary.json",
+    "graph_ablation_report.md": "phase3_report.md",
+    "graph_ablation.log": "phase3.log",
+    "candidate_ablation_report.md": "phase4_report.md",
+    "candidate_ablation.log": "phase4.log",
+    "embedding_benchmark_report.md": "phase6_round1_report.md",
+    "species_benchmark_report.md": "phase7_report.md",
+    "release_report.md": "phase8_report.md"
+  },
+  "fields": {
+    "smoke_test_cache": "phase1",
+    "smoke_test_reused": "phase1_reused",
+    "benchmark_selected": "phase2_selected",
+    "graph_baseline": "phase3",
+    "graph_config_sha256": "phase3_frozen_sha256",
+    "baseline_commit": "phase5_commit",
+    "baseline_remote_commit": "phase5_remote_commit",
+    "baseline_tree": "phase5_tree",
+    "baseline_graph_config": "phase5_graph_config",
+    "baseline_predictions_sha256": "phase5_predictions_sha256",
+    "baseline_submission_sha256": "phase5_submission_sha256",
+    "baseline_local_fusion": "phase5_local_fusion",
+    "baseline_scores": "phase5_scores",
+    "baseline_clusters": "phase5_clusters",
+    "retain_baseline": "retain_phase5",
+    "retained_baseline": "retained_phase5",
+    "embedding_remote_commit": "phase6_remote_commit",
+    "embedding_tree": "phase6_tree",
+    "embedding_commit": "phase6_commit",
+    "embedding_dir": "phase6",
+    "embedding_round_sha256": "phase6_round1_sha256",
+    "embedding_run_artifacts": "phase6_first_round_artifacts",
+    "development_partition_seed": "phase6_partition_seed",
+    "species_partition_seed": "phase7_partition_seed",
+    "embedding_reference_replayed": "phase6_reference_replayed",
+    "classifier_baseline_replayed": "phase6_baseline_replayed",
+    "release_freeze_sha256": "phase8_freeze_sha256",
+    "release_clusters": "phase8_clusters"
+  },
+  "labels": {
+    "graph_components": "phase3_components",
+    "keep_baseline": "keep_phase5",
+    "development_lightgbm": "phase6_lightgbm",
+    "release_candidates": "phase8",
+    "baseline_historical": "phase5_historical",
+    "baseline_historical_full": "phase5_historical_full",
+    "baseline_refit_sparse": "phase5_refit_sparse",
+    "baseline_refit_calib_complete": "phase5_refit_calib_complete",
+    "baseline_refit_full": "phase5_refit_full",
+    "deduplicated_confirm": "all_phase6_confirm_exact_dedup"
+  },
+  "label_suffixes": {
+    " + baseline-local": " + phase5-local"
+  },
+  "virtualenv": ".venv-phase1",
+  "config_digests": {
+    "release_policy.json": {
+      "current": "83983aeead59d89a94e4b28502cb48c6177e736a488454698e4d8a08df83f9b0",
+      "legacy": "c128473b7dce3ed7625ad7d518a9bd418046888f839525e20c2b68d19dc29d3c"
+    },
+    "release_evidence.json": {
+      "current": "739073b9c631849a29d59327edb8b724803d6c9892ced3badc56b1e06837994b",
+      "legacy": "972467cd68fc713292b8ea4afba748f490636f35512f084f5d74bdce5cb3f51c"
+    },
+    "species_benchmark.json": {
+      "current": "fbd7dcc4827d929ee7599ebf2cc3a6ab6120fe8995ddd574d9050d28f6f54ed0",
+      "legacy": "5fb78d803ad569ddd3c6f1496cb02298ee2583b18847a3739ee430703c7821f9"
+    },
+    "embedding_benchmark.json": {
+      "current": "0df847766272dbe8e5ea0f828fcd7dec8183146391b62e8ad1ff9f128d32805e",
+      "legacy": "7cb503f01461f95589dde1dae413207b7fda63cb8993bc207a562b806b6fd14c"
+    }
+  }
+}

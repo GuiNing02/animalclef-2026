@@ -1,0 +1,122 @@
+{
+  "config": {
+    "seed": 2026,
+    "precision": "fp32",
+    "miewid": "disabled",
+    "cross_view_top_k": [
+      2,
+      5
+    ],
+    "turtle_top_k": [
+      5,
+      10
+    ],
+    "gallery_top_k": 5,
+    "acceptance": {
+      "min_mixed_ari_gain": 0.005,
+      "max_subgroup_ari_loss": 0.02,
+      "max_extra_false_merges": 2
+    },
+    "lynx": {
+      "min_fit_negatives_per_group": 10,
+      "min_calib_cross_top1_gain": 0.02,
+      "iqr_floor": 0.03,
+      "max_scale_ratio": 2.0
+    },
+    "inference": {
+      "reference_per_identity": 2,
+      "local_max_edge": 640,
+      "match_shards": 4
+    }
+  },
+  "graph_config_sha256": "dceea3d8ec711bc42fc90b319f588bb5b6c205ae59ef05a1e044013046e70f27",
+  "species": {
+    "SalamanderID2025": {
+      "extend_candidates": false,
+      "graph_case": {
+        "model": "best_fusion",
+        "k": null,
+        "clustering": "chinese_whispers",
+        "threshold": 0.8
+      }
+    },
+    "SeaTurtleID2022": {
+      "extend_candidates": false,
+      "graph_case": {
+        "model": "best_ensemble",
+        "k": null,
+        "clustering": "average",
+        "threshold": 0.7
+      }
+    },
+    "LynxID2025": {
+      "extend_candidates": false,
+      "graph_case": {
+        "model": "best_fusion",
+        "k": null,
+        "clustering": "average",
+        "threshold": 0.55
+      },
+      "rerank": {
+        "aliked": {
+          "weight": 0.25,
+          "adjustment": null
+        },
+        "disk": {
+          "weight": 0.5,
+          "adjustment": null
+        }
+      }
+    }
+  },
+  "selection_partition": "calib",
+  "calib_inputs": {
+    "dinov2/official_only/rows.csv": "c6ce1490ad131847a1f1cd99e7b9cf106c28c22ae4c0fca9b7fd06e791bfa336",
+    "dataset_audit/official_only/images.csv": "66aa432f47472d4fc2cf01cf8c93b9cf446c580df7756c3c3d854e78831175f1",
+    "dinov2/official_only/summary.json": "879a92cc531500fe91e93b9a60f397df7b3b412d5617d1d0b63605d16f231056",
+    "dinov2/official_only/embeddings_l2.npy": "57125e31ac170dbcb0c84bc9dc15a423ca15e906850a392eeed270c67f547041",
+    "splits/official_only/summary.json": "5df14daf4fd5399c571cc4944ce358ba391265b5579276dda8809f5c1344068b",
+    "clustering/official_only/full/seed_2026/SalamanderID2025/metrics.json": "c91bc4e1d257a733e5b064675609e95d6317745346e639d1e689aaecfa7ca032",
+    "splits/official_only/seed_2026/SalamanderID2025/calib/images.csv": "3e4f2469404abbe0745c67d8df11bf91d0a97d05c67620200509eb8a0d32456c",
+    "splits/official_only/seed_2026/SalamanderID2025/calib/pairs.csv": "ae3825cfd1e716bb1658c15d770d48ba1969cd0d65398bbf12a5b4af08d583ed",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_00_of_02_kp512-1024.csv.gz": "ef5ea8a3eafc66111e7de6df11e1ec3c1764e80d23e92b9347a8660e8f0e9865",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_00_of_02_kp512-1024.csv.json": "18be70c4814c7df214430363fdeb2a0469349a940cf01719a554447620541530",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_01_of_02_kp512-1024.csv.gz": "535d70eb5681bd5e894a6f9e699d5ed2e3c2cbf8fdb69aed89a79b34955ada09",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_01_of_02_kp512-1024.csv.json": "6921073fe995ab435dfefa94d754232241b73b936d47675d96849c298a9ef6ab",
+    "local_features/official_only/SalamanderID2025/salamander_spots/aliked.json": "ebf389e9bf7b4c5ec1056453ee5fb6d3f839cd087cddfaf29d1b73091750c114",
+    "splits/official_only/seed_2026/SalamanderID2025/fit/images.csv": "041abe7a4f06def5f1126363cfa68a83959607e4b33513fbdfa0451680a16b15",
+    "splits/official_only/seed_2026/SalamanderID2025/fit/pairs.csv": "223003f5b43e10956c077f973040143a813ad5a9797426f6ed6ff4997c268a6b",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/disk/part_00_of_02_kp512-1024.csv.gz": "86934572293960bcafa47b4a2cb7d731342f998e075b0229f6c9ceadab3df661",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/disk/part_00_of_02_kp512-1024.csv.json": "c133a00804c659690e05beece835848390b833f2cacfabf24659c992f42c1720",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/disk/part_01_of_02_kp512-1024.csv.gz": "ea42e9c47b73d50463a9cb178093626bd7647f2ee29d5a2df8f14bb6e37c14a0",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/disk/part_01_of_02_kp512-1024.csv.json": "65498b7fe920ceaedbf3496308eff349b944fe4d0025932ec3eb1139276311ed",
+    "local_features/official_only/SalamanderID2025/salamander_spots/disk.json": "168ad0ef22036be4aaa3e9e19b7852e0d6b0ab9ab4ac638f55a8420a82263a0a",
+    "clustering/official_only/full/seed_2026/SeaTurtleID2022/metrics.json": "1e6521d2a248c878a003d902bfecaa80ed9cc6d6d153fae2dbb98ca5385728af",
+    "splits/official_only/seed_2026/SeaTurtleID2022/calib/images.csv": "1a7964c48dcb324dd64aec7ecc384df58ef7cdfe1ac082c5c5c3ecf5f2be4249",
+    "splits/official_only/seed_2026/SeaTurtleID2022/calib/pairs.csv": "f8c6dcbf4f07bc26023c75215da6e15689bc7bd0984ae98fd95334cba58076ad",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_00_of_02_kp512-1024.csv.gz": "fb4c51193a72c96a6eaa71cb1d64371a98c02ed53c89fc4f43311f604129396f",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_00_of_02_kp512-1024.csv.json": "68795f074dd00afbaf141094d477c007044f25a36cdd012a79cc53795eb0d33d",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_01_of_02_kp512-1024.csv.gz": "56dc6e2dd60ffe7cc0ce473321c5288fef95dc77fe18239cf972d2e56977d852",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_01_of_02_kp512-1024.csv.json": "f9b6aeb374d26c22575fed57cdbce261e5f4b759f91f027561cef796a3c90dc1",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_00_of_02_kp512-1024.csv.gz": "52e7423720fd0b957f6ca2341473b0ed2e9c066e4482b23f96f2c1e1028cbf03",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_00_of_02_kp512-1024.csv.json": "76cdc9e8879aa2f62ebd9929187df23130ea796c27a5ddfa489c46151e064917",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_01_of_02_kp512-1024.csv.gz": "48f1be74704f1724e53c576947896f978eece904c10bea0773592bcb27b05bf8",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_01_of_02_kp512-1024.csv.json": "aaed4933b65b3198b4ca0b8669adc1d8aff43b20fc20d820c30dc27ca3bcf420",
+    "local_features/official_only/SeaTurtleID2022/raw/aliked.json": "2055945a5eb5cef62ce591333a1e8f8cc7a3dc097db118c3d3e2d6a5083e9af7",
+    "local_features/official_only/SeaTurtleID2022/raw/disk.json": "80d0a1bb6a8f542cc4988c5ab3df1eae7ef6b645ab864c4daa72c99d613c8fc7",
+    "clustering/official_only/raw/seed_2026/LynxID2025/metrics.json": "b629816531b368f3aed495280d102185310396c335c5cc371a71e0b61906e053",
+    "splits/official_only/seed_2026/LynxID2025/fit/images.csv": "261d68fa1b4bf039c27726d472377155b7fa7149bdb24bb50c06c8240abb1914",
+    "splits/official_only/seed_2026/LynxID2025/fit/pairs.csv": "1a80983b394188d2e67bef9665e6613f549e43923307190f9002c873265f8355",
+    "splits/official_only/seed_2026/LynxID2025/calib/images.csv": "c09d525d086f5e19f530dcdf3fcaba0a27a762630148c254b95f82abf56228ed",
+    "splits/official_only/seed_2026/LynxID2025/calib/pairs.csv": "b40c470b97f42dcbfb968a94bb8eda2b5fc0fa1c12cbc00bbc6186575c907760",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_00_of_02_kp512-1024.csv.gz": "6a6a0a23dbc1a44832db82441c6ddf3d83c79ee154b6e1e636f6271887539ef3",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_00_of_02_kp512-1024.csv.json": "b9b0b0eda41fe655271918832ea58b6bb3762469b7b6d033cff3de2c892cfd1b",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_01_of_02_kp512-1024.csv.gz": "d866f1b3f287fa549cbcbee8add65f746a4beb979ddf5526736eb2d5dd08e1c9",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_01_of_02_kp512-1024.csv.json": "d1d8b21eabc6deafca094d4f6d9424703b17c0781229414fefeb3e93107ae941",
+    "splits/official_only/seed_2026/LynxID2025/calib/retrieval_top50.csv": "9e5a9f1521a169a1151df175fa2ec133eda5d4668e337d3a63fdb7378a9be43a",
+    "pair_benchmark/official_only/LynxID2025/raw/disk/part_00_of_02_kp512-1024.csv.gz": "d4d397ac46cb016684a15d31e25a02dc0edd2e7a4e1b09aa2e7c53fa38d1826a",
+    "pair_benchmark/official_only/LynxID2025/raw/disk/part_00_of_02_kp512-1024.csv.json": "0ae884719247cc2d442b21d2f9a98cfb392d247af34e60934c73d6726aef25ad",
+    "pair_benchmark/official_only/LynxID2025/raw/disk/part_01_of_02_kp512-1024.csv.gz": "c95fb3844646e179a033f4d079b113f985a0e194aa0b952615afcd5ce2a54115",
+    "pair_benchmark/official_only/LynxID2025/raw/disk/part_01_of_02_kp512-1024.csv.json": "26be6b31960c61daaa5b80e7171fb721141c19dbb4dd97f8a6e079aee1419dbc"
+  }
+}

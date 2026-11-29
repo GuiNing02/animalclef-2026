@@ -1,0 +1,12 @@
+基线提交 prediction and submission SHA-256 matched
+LynxID2025/aliked: 10,940 validated candidate records
+SalamanderID2025/aliked: 48,818 validated candidate records
+SalamanderID2025/disk: 48,818 validated candidate records
+SeaTurtleID2022/aliked: 116,213 validated candidate records
+SeaTurtleID2022/disk: 116,213 validated candidate records
+LynxID2025: 946 predictions, 316 → 160 clusters, 8,388 changed coassignments
+SalamanderID2025: 689 predictions, 643 → 643 clusters, 0 changed coassignments
+SeaTurtleID2022: 500 predictions, 360 → 185 clusters, 620 changed coassignments
+TexasHornedLizards: 274 predictions, 216 → 216 clusters, 0 changed coassignments
+基线提交 format validator rechecked 2409 predictions from the archived Kaggle schema
+Submission SHA-256 3b762d452f604b6da37a3b4d5896fa6c20f84185b2839a4f0f63cf1ddd6ed0b3

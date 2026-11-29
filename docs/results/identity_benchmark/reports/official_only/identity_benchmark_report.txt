@@ -1,0 +1,178 @@
+AnimalCLEF 2026 身份识别基准 基准报告
+2026-11-23T20:08:46+08:00
+
+实验协议
+MiewID disabled。使用 .venv-animalclef 中的 PyTorch 2.5.1+cu121 和 TITAN X Pascal，模型推理为 FP32。
+使用原有 seed_7、seed_42、seed_2026 的身份分区及 fit_allowed 标记，兼容已有本地划分。各分区只从自身身份建立 gallery/query。外层未知身份及外层已知身份均未参与拟合或阈值选择。
+DINOv2 跑三个身份划分。局部复合实验、裁剪与校准比较使用 seed_2026。三个划分共享固定外层身份，因此不是三个独立外层样本。
+每个身份最多选择 5 张用于配对实验。正对按视角与日期跨层抽样，每身份上限 12。难负来自不同身份的高余弦候选，随机负排除已选难负。
+聚类局部边来自每张图 Top-5、图库候选及蝾螈额外跨视角 Top-2。正对采样只用于训练或离线配对指标，不强制补入推理图。
+匹配率为匹配数除以两图较少的关键点数。RANSAC 阈值在长边 640 的坐标中为 3 像素。空间覆盖率为匹配点或内点凸包面积占对应图像面积的比例。
+猞猁与海龟重排在外层预先抽样的查询上实跑每个可用 Top-50 图库候选。另对全部已知外层查询补齐了 Top-50 的 ALIKED/DISK 重排。图库规模不足 50 时使用全部图库。
+Logistic / Isotonic 在 fit 配对拟合，权重、阈值、聚类方式只用 calib 的 query ARI 选择。最终 ARI、AMI、错误合并/拆分在 holdout query 上计算，图库不计分。错误合并/拆分以错误图对数计，Brier 在采样配对分布上测量。
+
+数据核查
+元数据共 15483 张。SHA-256 判定完全重复，63 位 pHash 汉明距离 ≤4 作为近重复候选。
+物种 | 训练图 | 公开身份 | 测试图 | 缺失/无法解码 | 完全重复组 | 近重复候选对
+欧亚猞猁 | 2957 | 77 | 946 | 0 | 0 | 233
+火蝾螈 | 1388 | 587 | 689 | 0 | 0 | 37
+赤蠵龟 | 8729 | 438 | 500 | 0 | 10 | 25
+德州角蜥 | 0 | 0 | 274 | 0 | 0 | 0
+
+DINOv2 与全局特征
+Meta ViT-B/14 commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8。Apache-2.0，checkpoint SHA-256 0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73。
+518×518，15483 张 × 768 维。单图冷启动推理 1.696 秒、显存峰值 646.73 MiB。
+全量 batch 4、四张 Pascal 卡，最长分片 450.6 秒，累计推理 1792.2 GPU 秒、峰值 1565.36 MiB。
+分别保存原始 embedding、L2 embedding、按物种的完整 cosine 矩阵、Top-50 索引和分数。
+
+外层混合 Query ARI（seed_2026）
+物种 | DINOv2 | ALIKED | DISK | SuperPoint Open | 仅用 calib 选择的最终结果
+欧亚猞猁 | 0.0313 | 0.1285 | 0.1456 | 0.0277 | best_fusion 0.1190
+火蝾螈 | 0.1613 | 0.4249 | 0.4295 | 0.1983 | best_fusion 0.5006
+赤蠵龟 | 0.1270 | 0.2479 | 0.2497 | 0.1441 | best_ensemble 0.2383
+德州角蜥 | — | — | — | — | 无公开真值 —
+
+各物种明细
+欧亚猞猁
+局部缓存图片条目 1005，提取累计 92.0 worker 秒，匹配累计 841.3 worker 秒，局部显存峰值 1549.6797 MiB。
+  DINOv2 seed 7 ARI 0.0450，Top-1 / Top-5 0.3667 / 0.7167，已知查询 60。
+  DINOv2 seed 42 ARI 0.0880，Top-1 / Top-5 0.3167 / 0.6000，已知查询 60。
+  DINOv2 seed 2026 ARI 0.0313，Top-1 / Top-5 0.2586 / 0.5690，已知查询 58。
+  全部 58 个外层已知查询的 Top-50 图库重排
+    aliked 评分图对 1392，Top-1 0.2586 → 0.5517，Top-5 0.5690 → 0.6552。
+    disk 评分图对 1392，Top-1 0.2586 → 0.4828，Top-5 0.5690 → 0.7069。
+  验证集选择 best_fusion，权重 {'dinov2': 0.5, 'aliked': 0.5}，聚类 average，阈值 0.55，Known / Unknown ARI 0.2084 / 0.0607。
+  best_fusion 权重 {'dinov2': 0.5, 'aliked': 0.5}，average，阈值 0.55，验证 ARI 0.4166，外层 ARI 0.1190。
+  best_ensemble 权重 {'dinov2': 0.0, 'disk': 0.5, 'superpoint-open': 0.5}，average，阈值 0.25，验证 ARI 0.3456，外层 ARI 0.0953。
+    aliked，cap 1024，affine/logistic，ARI 0.1285，AMI 0.1814，AUC 0.5998，AP 0.5112，P/R 0.3538/0.7610，Brier 0.2046，簇数 59，误合并/拆分 77/218。
+      Top-50 重排 {"dino_same_queries": {"known_queries": 10, "hit_format": "at least one same-identity gallery photo", "top1": 0.5, "top5": 0.8}, "local_rerank": {"known_queries": 10, "hit_format": "at least one same-identity gallery photo", "top1": 0.8, "top5": 0.8}}
+      视角分组 {"same_left_or_right": {"n": 400, "positive_n": 120, "positive_mean_probability": 0.5288937632695982, "roc_auc": 0.7276190476190475}, "cross_left_right": {"n": 250, "positive_n": 97, "positive_mean_probability": 0.2769124157527493, "roc_auc": 0.49838285829795836}}
+    aliked/geometry/none，cap 1024，none/isotonic，ARI 0.1313，AMI 0.1847，AUC 0.5945，AP 0.4882，P/R 0.3697/0.6360，Brier 0.2041，簇数 60，误合并/拆分 72/218。
+    aliked/geometry/affine，cap 1024，affine/logistic，ARI 0.1285，AMI 0.1814，AUC 0.5998，AP 0.5112，P/R 0.3538/0.7610，Brier 0.2046，簇数 59，误合并/拆分 77/218。
+    aliked/geometry/homography，cap 1024，homography/isotonic，ARI 0.1309，AMI 0.2059，AUC 0.5991，AP 0.4835，P/R 0.7375/0.2169，Brier 0.2021，簇数 78，误合并/拆分 63/219。
+    aliked/cap/512，cap 512，affine/logistic，ARI 0.0995，AMI 0.1520，AUC 0.5806，AP 0.5128，P/R 0.3468/0.7243，Brier 0.2055，簇数 65，误合并/拆分 69/224。
+    aliked/cap/1024，cap 1024，affine/logistic，ARI 0.1285，AMI 0.1814，AUC 0.5998，AP 0.5112，P/R 0.3538/0.7610，Brier 0.2046，簇数 59，误合并/拆分 77/218。
+    aliked/calibrator/logistic，cap 1024，affine/logistic，ARI 0.1285，AMI 0.1814，AUC 0.5998，AP 0.5112，P/R 0.3538/0.7610，Brier 0.2046，簇数 59，误合并/拆分 77/218。
+    aliked/calibrator/isotonic，cap 1024，none/isotonic，ARI 0.1313，AMI 0.1847，AUC 0.5945，AP 0.4882，P/R 0.3697/0.6360，Brier 0.2041，簇数 60，误合并/拆分 72/218。
+    disk，cap 1024，none/isotonic，ARI 0.1456，AMI 0.2012，AUC 0.5747，AP 0.4341，P/R 0.3372/0.8603，Brier 0.2078，簇数 62，误合并/拆分 66/216。
+      Top-50 重排 {"dino_same_queries": {"known_queries": 10, "hit_format": "at least one same-identity gallery photo", "top1": 0.5, "top5": 0.8}, "local_rerank": {"known_queries": 10, "hit_format": "at least one same-identity gallery photo", "top1": 0.7, "top5": 0.8}}
+      视角分组 {"same_left_or_right": {"n": 400, "positive_n": 120, "positive_mean_probability": 0.5479542231591139, "roc_auc": 0.6665178571428572}, "cross_left_right": {"n": 250, "positive_n": 97, "positive_mean_probability": 0.27968475587419545, "roc_auc": 0.5147901084832558}}
+    disk/geometry/none，cap 1024，none/isotonic，ARI 0.1456，AMI 0.2012，AUC 0.5747，AP 0.4341，P/R 0.3372/0.8603，Brier 0.2078，簇数 62，误合并/拆分 66/216。
+    disk/geometry/affine，cap 512，affine/logistic，ARI 0.1286，AMI 0.1861，AUC 0.5901，AP 0.5084，P/R 0.3562/0.7243，Brier 0.2084，簇数 63，误合并/拆分 67/219。
+    disk/geometry/homography，cap 512，homography/isotonic，ARI 0.1408，AMI 0.2118，AUC 0.5713，AP 0.4292，P/R 0.6623/0.1875，Brier 0.2100，簇数 83，误合并/拆分 65/217。
+    disk/cap/512，cap 512，none/isotonic，ARI 0.1347，AMI 0.1875，AUC 0.5604，AP 0.4302，P/R 0.3333/1.0000，Brier 0.2083，簇数 60，误合并/拆分 66/218。
+    disk/cap/1024，cap 1024，none/isotonic，ARI 0.1456，AMI 0.2012，AUC 0.5747，AP 0.4341，P/R 0.3372/0.8603，Brier 0.2078，簇数 62，误合并/拆分 66/216。
+    disk/calibrator/logistic，cap 512，none/logistic，ARI 0.0916，AMI 0.1388，AUC 0.5950，AP 0.4898，P/R 0.3645/0.8015，Brier 0.2084，簇数 61，误合并/拆分 74/225。
+    disk/calibrator/isotonic，cap 1024，none/isotonic，ARI 0.1456，AMI 0.2012，AUC 0.5747，AP 0.4341，P/R 0.3372/0.8603，Brier 0.2078，簇数 62，误合并/拆分 66/216。
+    superpoint-open，cap 512，homography/logistic，ARI 0.0277，AMI 0.0433，AUC 0.5007，AP 0.3244，P/R 0.3333/1.0000，Brier 0.2333，簇数 63，误合并/拆分 74/236。
+      视角分组 {"same_left_or_right": {"n": 400, "positive_n": 120, "positive_mean_probability": 0.3329450471840628, "roc_auc": 0.4672916666666667}, "cross_left_right": {"n": 250, "positive_n": 97, "positive_mean_probability": 0.31283699656781067, "roc_auc": 0.4894211980324776}}
+    superpoint-open/geometry/none，cap 1024，none/logistic，ARI 0.0343，AMI 0.0506，AUC 0.4946，AP 0.3224，P/R 0.3439/0.7610，Brier 0.2336，簇数 66，误合并/拆分 92/234。
+    superpoint-open/geometry/affine，cap 1024，affine/logistic，ARI 0.0411，AMI 0.0607，AUC 0.4885，AP 0.3181，P/R 0.3439/0.7610，Brier 0.2370，簇数 64，误合并/拆分 88/233。
+    superpoint-open/geometry/homography，cap 512，homography/logistic，ARI 0.0277，AMI 0.0433，AUC 0.5007，AP 0.3244，P/R 0.3333/1.0000，Brier 0.2333，簇数 63，误合并/拆分 74/236。
+    superpoint-open/cap/512，cap 512，homography/logistic，ARI 0.0277，AMI 0.0433，AUC 0.5007，AP 0.3244，P/R 0.3333/1.0000，Brier 0.2333，簇数 63，误合并/拆分 74/236。
+    superpoint-open/cap/1024，cap 1024，none/logistic，ARI 0.0343，AMI 0.0506，AUC 0.4946，AP 0.3224，P/R 0.3439/0.7610，Brier 0.2336，簇数 66，误合并/拆分 92/234。
+    superpoint-open/calibrator/logistic，cap 512，homography/logistic，ARI 0.0277，AMI 0.0433，AUC 0.5007，AP 0.3244，P/R 0.3333/1.0000，Brier 0.2333，簇数 63，误合并/拆分 74/236。
+    superpoint-open/calibrator/isotonic，cap 1024，none/isotonic，ARI 0.0182，AMI 0.0297，AUC 0.4952，AP 0.3239，P/R 0.3449/0.7647，Brier 0.2299，簇数 66，误合并/拆分 88/237。
+
+火蝾螈
+局部缓存图片条目 7692，提取累计 887.4 worker 秒，匹配累计 2982.0 worker 秒，局部显存峰值 748.0918 MiB。
+  DINOv2 seed 7 ARI 0.2103，Top-1 / Top-5 0.3333 / 0.4722，已知查询 36。
+  DINOv2 seed 42 ARI 0.1186，Top-1 / Top-5 0.1739 / 0.3913，已知查询 46。
+  DINOv2 seed 2026 ARI 0.1613，Top-1 / Top-5 0.2000 / 0.4889，已知查询 45。
+  验证集选择 best_fusion，权重 {'dinov2': 0.25, 'aliked': 0.75}，聚类 chinese_whispers，阈值 0.8，Known / Unknown ARI 0.4720 / 0.5155。
+  best_fusion 权重 {'dinov2': 0.25, 'aliked': 0.75}，chinese_whispers，阈值 0.8，验证 ARI 0.3223，外层 ARI 0.5006。
+  best_ensemble 权重 {'dinov2': 0.0, 'aliked': 0.5, 'disk': 0.5}，chinese_whispers，阈值 0.7，验证 ARI 0.3004，外层 ARI 0.4249。
+    aliked，cap 512，affine/isotonic，ARI 0.4249，AMI 0.4862，AUC 0.6394，AP 0.5725，P/R 0.9804/0.3125，Brier 0.1781，簇数 123，误合并/拆分 2/81。
+      视角分组 {"top_top": {"n": 222, "positive_n": 53, "positive_mean_probability": 0.6666468483821567, "roc_auc": 0.8493357150831751}, "side_side": {"n": 122, "positive_n": 36, "positive_mean_probability": 0.6494420417449954, "roc_auc": 0.694767441860465}, "top_side": {"n": 136, "positive_n": 71, "positive_mean_probability": 0.2382497709160182, "roc_auc": 0.515059588299025}}
+    aliked/geometry/none，cap 1024，none/isotonic，ARI 0.4906，AMI 0.5585，AUC 0.6595，AP 0.5570，P/R 1.0000/0.3250，Brier 0.1701，簇数 120，误合并/拆分 1/75。
+    aliked/geometry/affine，cap 512，affine/isotonic，ARI 0.4249，AMI 0.4862，AUC 0.6394，AP 0.5725，P/R 0.9804/0.3125，Brier 0.1781，簇数 123，误合并/拆分 2/81。
+    aliked/geometry/homography，cap 1024，homography/isotonic，ARI 0.4599，AMI 0.5256，AUC 0.6477，AP 0.5670，P/R 0.9811/0.3250，Brier 0.1716，簇数 122，误合并/拆分 1/78。
+    aliked/cap/512，cap 512，affine/isotonic，ARI 0.4249，AMI 0.4862，AUC 0.6394，AP 0.5725，P/R 0.9804/0.3125，Brier 0.1781，簇数 123，误合并/拆分 2/81。
+    aliked/cap/1024，cap 1024，affine/isotonic，ARI 0.4839，AMI 0.5501，AUC 0.6606，AP 0.5621，P/R 1.0000/0.3187，Brier 0.1704，簇数 122，误合并/拆分 0/76。
+    aliked/calibrator/logistic，cap 1024，none/logistic，ARI 0.4107，AMI 0.4677，AUC 0.6385，AP 0.6259，P/R 0.9310/0.3375，Brier 0.1804，簇数 112，误合并/拆分 18/78。
+    aliked/calibrator/isotonic，cap 512，affine/isotonic，ARI 0.4249，AMI 0.4862，AUC 0.6394，AP 0.5725，P/R 0.9804/0.3125，Brier 0.1781，簇数 123，误合并/拆分 2/81。
+    aliked/region/salamander_body，cap 1024，none/isotonic，ARI 0.4703，AMI 0.5396，AUC 0.6476，AP 0.5696，P/R 1.0000/0.3125，Brier 0.1736，簇数 121，误合并/拆分 1/77。
+    aliked/region/salamander_aligned，cap 1024，homography/isotonic，ARI 0.3571，AMI 0.4351，AUC 0.6561，AP 0.5640，P/R 1.0000/0.2687，Brier 0.1843，簇数 125，误合并/拆分 2/87。
+    aliked/region/salamander_spots，cap 512，affine/isotonic，ARI 0.5105，AMI 0.5851，AUC 0.6442，AP 0.5971，P/R 1.0000/0.3250，Brier 0.1702，簇数 118，误合并/拆分 1/73。
+    disk，cap 1024，homography/isotonic，ARI 0.4295，AMI 0.4911，AUC 0.6769，AP 0.5751，P/R 0.9636/0.3312，Brier 0.1680，簇数 120，误合并/拆分 4/80。
+      视角分组 {"top_top": {"n": 222, "positive_n": 53, "positive_mean_probability": 0.7111557498076483, "roc_auc": 0.8631238137769343}, "side_side": {"n": 122, "positive_n": 36, "positive_mean_probability": 0.6085215876185052, "roc_auc": 0.7693798449612403}, "top_side": {"n": 136, "positive_n": 71, "positive_mean_probability": 0.2348178137651822, "roc_auc": 0.5}}
+    disk/geometry/none，cap 512，none/isotonic，ARI 0.4567，AMI 0.5235，AUC 0.6390，AP 0.5490，P/R 0.9608/0.3063，Brier 0.1749，簇数 122，误合并/拆分 2/78。
+    disk/geometry/affine，cap 1024，affine/isotonic，ARI 0.4151，AMI 0.4646，AUC 0.6850，AP 0.5741，P/R 0.8824/0.3750，Brier 0.1688，簇数 106，误合并/拆分 20/77。
+    disk/geometry/homography，cap 1024，homography/isotonic，ARI 0.4295，AMI 0.4911，AUC 0.6769，AP 0.5751，P/R 0.9636/0.3312，Brier 0.1680，簇数 120，误合并/拆分 4/80。
+    disk/cap/512，cap 512，affine/isotonic，ARI 0.4384，AMI 0.4943，AUC 0.6631，AP 0.5409，P/R 0.9245/0.3063，Brier 0.1750，簇数 116，误合并/拆分 8/78。
+    disk/cap/1024，cap 1024，homography/isotonic，ARI 0.4295，AMI 0.4911，AUC 0.6769，AP 0.5751，P/R 0.9636/0.3312，Brier 0.1680，簇数 120，误合并/拆分 4/80。
+    disk/calibrator/logistic，cap 1024，affine/logistic，ARI 0.3941，AMI 0.4483，AUC 0.7419，AP 0.6852，P/R 0.9800/0.3063，Brier 0.1688，簇数 120，误合并/拆分 9/82。
+    disk/calibrator/isotonic，cap 1024，homography/isotonic，ARI 0.4295，AMI 0.4911，AUC 0.6769，AP 0.5751，P/R 0.9636/0.3312，Brier 0.1680，簇数 120，误合并/拆分 4/80。
+    disk/region/salamander_body，cap 1024，affine/isotonic，ARI 0.4736，AMI 0.5449，AUC 0.6574，AP 0.5778，P/R 1.0000/0.3375，Brier 0.1702，簇数 122，误合并/拆分 0/77。
+    disk/region/salamander_aligned，cap 1024，homography/isotonic，ARI 0.2984，AMI 0.3672，AUC 0.6186，AP 0.5440，P/R 0.9767/0.2625，Brier 0.1910，簇数 130，误合并/拆分 1/92。
+    disk/region/salamander_spots，cap 1024，none/isotonic，ARI 0.4703，AMI 0.5396，AUC 0.6784，AP 0.5955，P/R 1.0000/0.3563，Brier 0.1633，簇数 121，误合并/拆分 1/77。
+    superpoint-open，cap 1024，affine/logistic，ARI 0.1983，AMI 0.2188，AUC 0.5680，AP 0.4801，P/R 0.3434/0.8500，Brier 0.2039，簇数 74，误合并/拆分 71/91。
+      视角分组 {"top_top": {"n": 222, "positive_n": 53, "positive_mean_probability": 0.4794766148757611, "roc_auc": 0.6557999330132857}, "side_side": {"n": 122, "positive_n": 36, "positive_mean_probability": 0.4288959951031923, "roc_auc": 0.5339147286821705}, "top_side": {"n": 136, "positive_n": 71, "positive_mean_probability": 0.29090143873828195, "roc_auc": 0.5098591549295775}}
+    superpoint-open/geometry/none，cap 1024，none/isotonic，ARI 0.2704，AMI 0.2922，AUC 0.5537，AP 0.4556，P/R 0.5763/0.2125，Brier 0.2019，簇数 116，误合并/拆分 20/91。
+    superpoint-open/geometry/affine，cap 1024，affine/logistic，ARI 0.1983，AMI 0.2188，AUC 0.5680，AP 0.4801，P/R 0.3434/0.8500，Brier 0.2039，簇数 74，误合并/拆分 71/91。
+    superpoint-open/geometry/homography，cap 1024，homography/logistic，ARI 0.2530，AMI 0.2894，AUC 0.5829，AP 0.4794，P/R 0.6000/0.2062，Brier 0.2069，簇数 118，误合并/拆分 17/93。
+    superpoint-open/cap/512，cap 512，affine/logistic，ARI 0.2896，AMI 0.3269，AUC 0.6270，AP 0.5180，P/R 0.7209/0.1938，Brier 0.1977，簇数 122，误合并/拆分 16/90。
+    superpoint-open/cap/1024，cap 1024，affine/logistic，ARI 0.1983，AMI 0.2188，AUC 0.5680，AP 0.4801，P/R 0.3434/0.8500，Brier 0.2039，簇数 74，误合并/拆分 71/91。
+    superpoint-open/calibrator/logistic，cap 1024，affine/logistic，ARI 0.1983，AMI 0.2188，AUC 0.5680，AP 0.4801，P/R 0.3434/0.8500，Brier 0.2039，簇数 74，误合并/拆分 71/91。
+    superpoint-open/calibrator/isotonic，cap 1024，homography/isotonic，ARI 0.2476，AMI 0.2795，AUC 0.5624，AP 0.4317，P/R 0.5574/0.2125，Brier 0.2113，簇数 114，误合并/拆分 20/93。
+    superpoint-open/region/salamander_body，cap 512，affine/logistic，ARI 0.2157，AMI 0.2371，AUC 0.5881，AP 0.5167，P/R 0.3402/0.8313，Brier 0.1989，簇数 70，误合并/拆分 94/86。
+    superpoint-open/region/salamander_aligned，cap 1024，none/isotonic，ARI 0.1960，AMI 0.2361，AUC 0.5633，AP 0.4382，P/R 0.9524/0.1250，Brier 0.2092，簇数 132，误合并/拆分 6/99。
+    superpoint-open/region/salamander_spots，cap 512，affine/logistic，ARI 0.2887，AMI 0.3220，AUC 0.5163，AP 0.4866，P/R 0.8684/0.2062，Brier 0.2038，簇数 115，误合并/拆分 22/89。
+
+赤蠵龟
+局部缓存图片条目 5568，提取累计 292.2 worker 秒，匹配累计 2444.2 worker 秒，局部显存峰值 645.8760 MiB。
+  DINOv2 seed 7 ARI 0.0955，Top-1 / Top-5 0.3828 / 0.6094，已知查询 128。
+  DINOv2 seed 42 ARI 0.1165，Top-1 / Top-5 0.2667 / 0.4667，已知查询 135。
+  DINOv2 seed 2026 ARI 0.1270，Top-1 / Top-5 0.3145 / 0.5000，已知查询 124。
+  全部 124 个外层已知查询的 Top-50 图库重排
+    aliked 评分图对 6200，Top-1 0.3145 → 0.3790，Top-5 0.5000 → 0.5565。
+    disk 评分图对 6200，Top-1 0.3145 → 0.4032，Top-5 0.5000 → 0.5484。
+  验证集选择 best_ensemble，权重 {'dinov2': 0.5, 'aliked': 0.25, 'disk': 0.25}，聚类 average，阈值 0.7，Known / Unknown ARI 0.2117 / 0.2532。
+  best_fusion 权重 {'dinov2': 0.75, 'aliked': 0.25}，average，阈值 0.8，验证 ARI 0.2382，外层 ARI 0.2225。
+  best_ensemble 权重 {'dinov2': 0.5, 'aliked': 0.25, 'disk': 0.25}，average，阈值 0.7，验证 ARI 0.2427，外层 ARI 0.2383。
+    aliked，cap 1024，none/logistic，ARI 0.2479，AMI 0.3423，AUC 0.6337，AP 0.5641，P/R 0.9701/0.2142，Brier 0.1907，簇数 217，误合并/拆分 3/428。
+      Top-50 重排 {"dino_same_queries": {"known_queries": 6, "hit_format": "at least one same-identity gallery photo", "top1": 0.3333333333333333, "top5": 0.5}, "local_rerank": {"known_queries": 6, "hit_format": "at least one same-identity gallery photo", "top1": 0.3333333333333333, "top5": 0.3333333333333333}}
+    aliked/geometry/none，cap 1024，none/logistic，ARI 0.2479，AMI 0.3423，AUC 0.6337，AP 0.5641，P/R 0.9701/0.2142，Brier 0.1907，簇数 217，误合并/拆分 3/428。
+    aliked/geometry/affine，cap 1024，affine/logistic，ARI 0.2361，AMI 0.3244，AUC 0.6664，AP 0.5821，P/R 0.9695/0.2092，Brier 0.1873，簇数 221，误合并/拆分 2/432。
+    aliked/geometry/homography，cap 1024，homography/logistic，ARI 0.2539，AMI 0.3485，AUC 0.6608，AP 0.5883，P/R 0.9648/0.2257，Brier 0.1870，簇数 216，误合并/拆分 3/426。
+    aliked/cap/512，cap 512，none/logistic，ARI 0.2222，AMI 0.3013，AUC 0.6428，AP 0.5658，P/R 0.3651/0.8451，Brier 0.1934，簇数 142，误合并/拆分 100/423。
+    aliked/cap/1024，cap 1024，none/logistic，ARI 0.2479，AMI 0.3423，AUC 0.6337，AP 0.5641，P/R 0.9701/0.2142，Brier 0.1907，簇数 217，误合并/拆分 3/428。
+    aliked/calibrator/logistic，cap 1024，none/logistic，ARI 0.2479，AMI 0.3423，AUC 0.6337，AP 0.5641，P/R 0.9701/0.2142，Brier 0.1907，簇数 217，误合并/拆分 3/428。
+    aliked/calibrator/isotonic，cap 1024，homography/isotonic，ARI 0.2481，AMI 0.3423，AUC 0.6014，AP 0.5319，P/R 0.9753/0.2603，Brier 0.1839，簇数 208，误合并/拆分 22/425。
+    aliked/region/turtle_head，cap 1024，homography/logistic，ARI 0.2504，AMI 0.3458，AUC 0.6189，AP 0.5685，P/R 0.9855/0.2241，Brier 0.1904，簇数 215，误合并/拆分 4/427。
+    disk，cap 1024，none/isotonic，ARI 0.2497，AMI 0.3448，AUC 0.6146，AP 0.4969，P/R 0.9146/0.2471，Brier 0.1882，簇数 210，误合并/拆分 12/426。
+      Top-50 重排 {"dino_same_queries": {"known_queries": 6, "hit_format": "at least one same-identity gallery photo", "top1": 0.3333333333333333, "top5": 0.5}, "local_rerank": {"known_queries": 6, "hit_format": "at least one same-identity gallery photo", "top1": 0.3333333333333333, "top5": 0.5}}
+    disk/geometry/none，cap 1024，none/isotonic，ARI 0.2497，AMI 0.3448，AUC 0.6146，AP 0.4969，P/R 0.9146/0.2471，Brier 0.1882，簇数 210，误合并/拆分 12/426。
+    disk/geometry/affine，cap 1024，affine/isotonic，ARI 0.2677，AMI 0.3665，AUC 0.5968，AP 0.4996，P/R 0.9073/0.2257，Brier 0.1942，簇数 199，误合并/拆分 29/417。
+    disk/geometry/homography，cap 1024，homography/isotonic，ARI 0.2460，AMI 0.3417，AUC 0.5977，AP 0.4979，P/R 0.8051/0.2586，Brier 0.1919，簇数 204，误合并/拆分 20/426。
+    disk/cap/512，cap 512，homography/isotonic，ARI 0.2419，AMI 0.3349，AUC 0.5918，AP 0.4837，P/R 0.8011/0.2389，Brier 0.1974，簇数 207，误合并/拆分 16/428。
+    disk/cap/1024，cap 1024，none/isotonic，ARI 0.2497，AMI 0.3448，AUC 0.6146，AP 0.4969，P/R 0.9146/0.2471，Brier 0.1882，簇数 210，误合并/拆分 12/426。
+    disk/calibrator/logistic，cap 1024，homography/logistic，ARI 0.2337，AMI 0.3207，AUC 0.6254，AP 0.5734，P/R 0.5620/0.3657，Brier 0.1957，簇数 192，误合并/拆分 28/429。
+    disk/calibrator/isotonic，cap 1024，none/isotonic，ARI 0.2497，AMI 0.3448，AUC 0.6146，AP 0.4969，P/R 0.9146/0.2471，Brier 0.1882，簇数 210，误合并/拆分 12/426。
+    disk/region/turtle_head，cap 1024，homography/logistic，ARI 0.2568，AMI 0.3517，AUC 0.6148，AP 0.5637，P/R 0.9398/0.2059，Brier 0.1993，簇数 205，误合并/拆分 22/422。
+    superpoint-open，cap 1024，none/logistic，ARI 0.1441，AMI 0.2034，AUC 0.5299，AP 0.3626，P/R 0.3333/1.0000，Brier 0.2201，簇数 132，误合并/拆分 140/448。
+    superpoint-open/geometry/none，cap 1024，none/logistic，ARI 0.1441，AMI 0.2034，AUC 0.5299，AP 0.3626，P/R 0.3333/1.0000，Brier 0.2201，簇数 132，误合并/拆分 140/448。
+    superpoint-open/geometry/affine，cap 1024，affine/logistic，ARI 0.1441，AMI 0.2034，AUC 0.5299，AP 0.3626，P/R 0.3333/1.0000，Brier 0.2201，簇数 132，误合并/拆分 140/448。
+    superpoint-open/geometry/homography，cap 1024，homography/logistic，ARI 0.1441，AMI 0.2034，AUC 0.5299，AP 0.3626，P/R 0.3333/1.0000，Brier 0.2201，簇数 132，误合并/拆分 140/448。
+    superpoint-open/cap/512，cap 512，none/logistic，ARI 0.1379，AMI 0.1814，AUC 0.5251，AP 0.3658，P/R 0.3333/1.0000，Brier 0.2203，簇数 128，误合并/拆分 155/449。
+    superpoint-open/cap/1024，cap 1024，none/logistic，ARI 0.1441，AMI 0.2034，AUC 0.5299，AP 0.3626，P/R 0.3333/1.0000，Brier 0.2201，簇数 132，误合并/拆分 140/448。
+    superpoint-open/calibrator/logistic，cap 1024，none/logistic，ARI 0.1441，AMI 0.2034，AUC 0.5299，AP 0.3626，P/R 0.3333/1.0000，Brier 0.2201，簇数 132，误合并/拆分 140/448。
+    superpoint-open/calibrator/isotonic，cap 1024，none/isotonic，ARI 0.1347，AMI 0.1915，AUC 0.5294，AP 0.3526，P/R 0.3333/1.0000，Brier 0.2241，簇数 129，误合并/拆分 146/451。
+    superpoint-open/region/turtle_head，cap 1024，none/isotonic，ARI 0.1231，AMI 0.1570，AUC 0.5206，AP 0.3466，P/R 0.3333/1.0000，Brier 0.2213，簇数 130，误合并/拆分 150/455。
+
+德州角蜥
+局部缓存图片条目 548，提取累计 52.8 worker 秒，匹配累计 3670.5 worker 秒，局部显存峰值 628.8667 MiB。
+  官方图像缺少身份标签，ARI、校准、最佳融合和最优阈值均不可评估。
+  raw cap 512 完成 37401/37401 图对，平均匹配 39.0059，仿射/单应非零分数图对 37353/37293。
+  raw cap 1024 完成 37401/37401 图对，平均匹配 53.5458，仿射/单应非零分数图对 37367/37322。
+  lizard_ventral cap 512 完成 37401/37401 图对，平均匹配 28.2929，仿射/单应非零分数图对 37196/36961。
+  lizard_ventral cap 1024 完成 37401/37401 图对，平均匹配 42.8682，仿射/单应非零分数图对 37332/37225。
+
+区域与可比性
+蝾螈 body/aligned/spots 使用黄色区域启发式。aligned 归一化身体主轴，头尾 180° 尚未标准化。海龟原图以头部为主，head 对比采用宽松中心裁剪。当前缺少已验证的眼周检测框。角蜥 ventral 为保留宽边的腹部提议，以官方原图比较并保留原图的手部和环境。
+SuperPoint Open 使用 MIT 权重与 Apache-2.0 LightGlue，后者在 Magic Leap 版描述子上训练。两种 SuperPoint 变体的结果不可视为同一实验。
+with_external 保留单独配置。未引入无法确认图像许可或与角蜥官方隐藏测试独立性的 TCU 数据。
+
+复跑入口
+.venv-animalclef/bin/python -B scripts/benchmark_identity.py
+阶段日志、配置、checkpoint 来源、fit 参数、阈值试验、每对匹配统计和本地外层结果均保存在 身份识别基准 目录。

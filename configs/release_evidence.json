@@ -1,0 +1,30 @@
+{
+  "baseline_commit": "3bf699ec439f013c973d769997e16ab76d54cde0",
+  "baseline_tree": "7adbd5029322ec2ccc3e10c8bae0978a3e6bbe72",
+  "development_partition_seed": 61423,
+  "seed": 81423,
+  "precision": "fp32",
+  "miewid": "disabled",
+  "devices": [0, 1, 2, 3, 4],
+  "calib_neighbors": [5, 20, 50],
+  "fit_neighbors": 20,
+  "gallery_id_budget": 5,
+  "max_references_per_id": 2,
+  "salamander_cross_neighbors": 2,
+  "candidate_rankers": {
+    "LynxID2025": ["blend"],
+    "SalamanderID2025": ["blend"],
+    "SeaTurtleID2022": ["blend", "dino"]
+  },
+  "blend_weights": {"DINOv2": 0.3333333333333333, "Mega-T": 0.3333333333333333, "Mega-L": 0.3333333333333333},
+  "shards_per_branch": 5,
+  "threads_per_worker": 2,
+  "selection": {
+    "minimum_calib_gain": 0.02,
+    "minimum_confirm_gain": 0.01,
+    "max_pair_precision_drop": {"LynxID2025": 0.08, "SalamanderID2025": 0.05, "SeaTurtleID2022": 0.05},
+    "max_relative_extra_false_merges": 0.15,
+    "max_false_merge_fraction_of_positive_pairs": {"LynxID2025": 0.025, "SalamanderID2025": 0.02, "SeaTurtleID2022": 0.01},
+    "max_subgroup_ari_loss": 0.07
+  }
+}

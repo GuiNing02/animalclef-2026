@@ -1,0 +1,22 @@
+{
+  "baseline_remote_commit": "b7b553eaff7e5b26cd7703ffc96b020ef6a0acaf",
+  "baseline_tree": "e411bda82d48cbdfd7db1620c9181338ef123785",
+  "historical_kaggle": {
+    "private": "0.39656",
+    "public": "0.35700"
+  },
+  "baseline_predictions_sha256": "7b0e1b333e176274be5d1f977ebb87b653b2f145fa5ca7fadb25d27671de5070",
+  "baseline_submission_sha256": "a3f0883c75de3595f9afa61d55f7734ef072e5882635a58c6a170b61b91774fa",
+  "embedding_run_artifacts": {
+    "deployment/smoke_T.log": "37868c19721b9cbeaa0f0adf227bfb8e024630c51c9df55aa12ef071609c88a2",
+    "deployment/smoke_L.log": "fe13a788e6c7381ec69c05955c2bcdde85c6d819d50c275d5c929d321e889de5",
+    "splits/manifest.json": "e3bd8019cb27dda068c1facc76fcbf10a88c93ea648c20fd625b7db4bdeedc42",
+    "round1/summary.json": "34b2cfc3cef04eeb1b45a3190c1ffec4f20ee2245c77368f6c0a31253f7f6ba2",
+    "round1/raw_cosine_review.json": "d9684355323358ab3d3317ab474de8378afa30b94e918e81066f0f5feb54ca87",
+    "pair_round1/classifier_summary.json": "65b3e9afbc61f9df6c7dbf7c5d4ed51d4ae6d64c82625cc2ba127bfdeca3e3d7",
+    "pair_round1/missing_evidence_summary.json": "134b75fdcf517366b0789d6aa57063c9b66dc23b48c158d55f9024413f321ece"
+  },
+  "official_test_processed": false,
+  "confirm_scored": false,
+  "kaggle_submitted": false
+}

@@ -1,0 +1,15 @@
+{
+  "name": "with_external",
+  "extends": "benchmark_official.json",
+  "miewid": "disabled",
+  "external_sources": [],
+  "external_source_reviews": [
+    {
+      "dataset": "Texas Christian University ventral photographs",
+      "source": "https://doi.org/10.18776/tcu/data/66887",
+      "identity_labels": "PIT tags and genotypes, per Biffi et al. 2025",
+      "license": null,
+      "status": "candidate, not admitted; official-test overlap and image terms must be checked"
+    }
+  ]
+}

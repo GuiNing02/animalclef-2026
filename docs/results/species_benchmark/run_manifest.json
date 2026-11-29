@@ -1,0 +1,25 @@
+{
+  "embedding_commit": "db776ab2bdb11893ccaf1b8c44c75d8f16531939",
+  "baseline_submission_sha256": "a3f0883c75de3595f9afa61d55f7734ef072e5882635a58c6a170b61b91774fa",
+  "assignment_sha256": "bf2f7853ae6e6bc7e6637ce33e34c24202ce541a8a5517ea10c82e320d99eecc",
+  "config_sha256": {
+    "clustering_ablation.json": "764f6f2d033213d608687e7156911594e3fd4f5feea499f794a08cd471f59e38",
+    "submission_format.json": "5fb78d803ad569ddd3c6f1496cb02298ee2583b18847a3739ee430703c7821f9",
+    "species_pair_scoring.json": "ee6c19dec13179ef391ad22a11a59e7ce8a42878379aa7279a13d034b8a78c1b",
+    "baseline_release_decision.json": "92b6142de42dce8c8946279a3b52ae9bd8eabe7f8acc57d54cef2a9bd4566841"
+  },
+  "evaluation_sha256": {
+    "lynx_supcon_v1/evaluation.json": "76b3b8a85fdcc745c6d7666cf9b583d9eeb330ec8056882b6106800027b7aee3",
+    "salamander_pairs_v1/evaluation.json": "aa90b41061231fb20919f9753f4c32e66bacff9b9020b9d9dff402353dc2f858",
+    "turtle_pairs_v1/evaluation.json": "c64ef21a517cbdc6eafaaa8555814f814f78bc76f2ca8d143546d9054b824d4f",
+    "graph_ablation_v1/evaluation.json": "db876ff33a8332d40ed1c5768fecabfff01b41d7f37781bf0b37275a57ce3bd7"
+  },
+  "tools": {
+    "tests": 28,
+    "environment": "PyTorch 2.5.1+cu121, LightGBM 3.3.5"
+  },
+  "release": "keep_baseline",
+  "confirm_scored": false,
+  "official_inference": false,
+  "kaggle_submitted": false
+}

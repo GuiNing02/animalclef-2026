@@ -1,0 +1,863 @@
+{
+  "images": 2409,
+  "species": {
+    "LynxID2025": {
+      "queries": 946,
+      "gallery_images": 148,
+      "gallery_identities": 77,
+      "gallery_assigned": 78,
+      "clusters": 316,
+      "singletons": 81,
+      "largest_cluster": 14,
+      "candidates": 8411,
+      "resources": [
+        {
+          "method": "aliked",
+          "new_descriptor_images": 953,
+          "cached_descriptor_images": 141,
+          "cached_pairs": 0,
+          "new_pairs": 8411,
+          "feature_resources": {
+            "method": "aliked",
+            "code": "5a650c444718caffc2669dc0094cde908f42dd73",
+            "weights": [
+              {
+                "filename": "aliked-n16.pth",
+                "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                "asset_id": null,
+                "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                "bytes": 2738091
+              },
+              {
+                "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                "revision": "v0.1_arxiv",
+                "asset_id": 131252166,
+                "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                "bytes": 47632827
+              }
+            ],
+            "variant": "raw",
+            "transform_version": 1,
+            "input_edge": 640,
+            "max_points": 1024,
+            "fp32": true,
+            "metadata_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+            "cached_count": 953,
+            "smoke_test_reused": 0,
+            "identical_raw_fallbacks_reused": 0,
+            "incremental_seconds": 40.95957611501217,
+            "peak_allocated_mib": 1132.59521484375
+          },
+          "match_shards": [
+            {
+              "file": "inference/work/LynxID2025/aliked/part_00_of_04_kp1024.csv.gz",
+              "sha256": "c96ddd260d5bac40e9d8185412ad0e12099501525001eeddc18251b02e5b9dae",
+              "dataset": "LynxID2025",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "805652df62f420b85db0097e11f019c80510e6a52db03817f9b2e175b8051564",
+              "completed": 2103,
+              "wall_seconds": 60.118186473846436,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.10986328125,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/LynxID2025/aliked/part_01_of_04_kp1024.csv.gz",
+              "sha256": "5edaa9153f5a9aa60e3df16e8dd7b68fcd9619b554ba157a734434616be067a8",
+              "dataset": "LynxID2025",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "020ea4637d95d7935a44a65fc0a03461fb3cfb3fd4bf6602400456d9228db986",
+              "completed": 2103,
+              "wall_seconds": 59.403968665748835,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.11083984375,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/LynxID2025/aliked/part_02_of_04_kp1024.csv.gz",
+              "sha256": "cc950cb1295ecb7c546c8cd6f85fdc844a38c9ecf57b81b865072bed064fe801",
+              "dataset": "LynxID2025",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "40b67cf278b0f624fc5f2bdb9693dc82be3ac98a8d34500a284cda319f3eff26",
+              "completed": 2103,
+              "wall_seconds": 66.24125034362078,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.111328125,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/LynxID2025/aliked/part_03_of_04_kp1024.csv.gz",
+              "sha256": "07a9056eb7fb3a258c0aeaef1a5d3e5e4ee13b84260a6b44d65f366eac84a24e",
+              "dataset": "LynxID2025",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "ce34d47c51f16027b222ee63861f514d2b6b9a2f77a4e515d70b5a978af72c8d",
+              "completed": 2102,
+              "wall_seconds": 63.073633059859276,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.11083984375,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            }
+          ]
+        }
+      ],
+      "supervised_metrics": null
+    },
+    "SalamanderID2025": {
+      "queries": 689,
+      "gallery_images": 864,
+      "gallery_identities": 587,
+      "gallery_assigned": 145,
+      "clusters": 643,
+      "singletons": 609,
+      "largest_cluster": 4,
+      "candidates": 7841,
+      "resources": [
+        {
+          "method": "aliked",
+          "new_descriptor_images": 1050,
+          "cached_descriptor_images": 498,
+          "cached_pairs": 0,
+          "new_pairs": 7841,
+          "feature_resources": {
+            "method": "aliked",
+            "code": "5a650c444718caffc2669dc0094cde908f42dd73",
+            "weights": [
+              {
+                "filename": "aliked-n16.pth",
+                "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                "asset_id": null,
+                "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                "bytes": 2738091
+              },
+              {
+                "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                "revision": "v0.1_arxiv",
+                "asset_id": 131252166,
+                "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                "bytes": 47632827
+              }
+            ],
+            "variant": "salamander_spots",
+            "transform_version": 1,
+            "input_edge": 640,
+            "max_points": 1024,
+            "fp32": true,
+            "metadata_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+            "cached_count": 1050,
+            "smoke_test_reused": 0,
+            "identical_raw_fallbacks_reused": 0,
+            "incremental_seconds": 115.47857485711575,
+            "peak_allocated_mib": 675.6259765625
+          },
+          "match_shards": [
+            {
+              "file": "inference/work/SalamanderID2025/aliked/part_00_of_04_kp512.csv.gz",
+              "sha256": "82cd10706d4f1469c2bdeacef844c8acca0a8fab62b0f8e13a049b539a1c110f",
+              "dataset": "SalamanderID2025",
+              "variant": "salamander_spots",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                512
+              ],
+              "plan_sha256": "2b1b7053991ea30b4ecd2cf4d99f668cef3712f0ca7c52f53bc753acb05cec6d",
+              "completed": 1961,
+              "wall_seconds": 44.82402013614774,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 91.30712890625,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SalamanderID2025/aliked/part_01_of_04_kp512.csv.gz",
+              "sha256": "30f4d7378c306c39dfa662427451ee824ad594f90b3adf2afc70c9d0b66c1817",
+              "dataset": "SalamanderID2025",
+              "variant": "salamander_spots",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                512
+              ],
+              "plan_sha256": "3ffe75e3c649f21cc926f44fd09f0bceb94e2275166775f8ac56789cca4c108f",
+              "completed": 1960,
+              "wall_seconds": 47.67669714987278,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 91.30712890625,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SalamanderID2025/aliked/part_02_of_04_kp512.csv.gz",
+              "sha256": "18189a125f1bbaa1ae04a1dd6fb8e859847a4ec78aae0904382b8fac999418f7",
+              "dataset": "SalamanderID2025",
+              "variant": "salamander_spots",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                512
+              ],
+              "plan_sha256": "5765400099d86b292475735ad4cfd4f7548933594354d8cd02f338b9f87304e8",
+              "completed": 1960,
+              "wall_seconds": 45.0905499830842,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 91.30712890625,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SalamanderID2025/aliked/part_03_of_04_kp512.csv.gz",
+              "sha256": "7e2833bd3e7b745340c8998beb344eca1b6ebc4c5e6daed99c5e419f28789feb",
+              "dataset": "SalamanderID2025",
+              "variant": "salamander_spots",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                512
+              ],
+              "plan_sha256": "cd3eaf7941ac54384e56a7afc09244838a814e3bda5b304df358d0a9181096bd",
+              "completed": 1960,
+              "wall_seconds": 44.11912424117327,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 91.30712890625,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            }
+          ]
+        }
+      ],
+      "supervised_metrics": null
+    },
+    "SeaTurtleID2022": {
+      "queries": 500,
+      "gallery_images": 875,
+      "gallery_identities": 438,
+      "gallery_assigned": 1,
+      "clusters": 360,
+      "singletons": 252,
+      "largest_cluster": 4,
+      "candidates": 4252,
+      "resources": [
+        {
+          "method": "aliked",
+          "new_descriptor_images": 812,
+          "cached_descriptor_images": 339,
+          "cached_pairs": 0,
+          "new_pairs": 4252,
+          "feature_resources": {
+            "method": "aliked",
+            "code": "5a650c444718caffc2669dc0094cde908f42dd73",
+            "weights": [
+              {
+                "filename": "aliked-n16.pth",
+                "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                "asset_id": null,
+                "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                "bytes": 2738091
+              },
+              {
+                "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                "revision": "v0.1_arxiv",
+                "asset_id": 131252166,
+                "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                "bytes": 47632827
+              }
+            ],
+            "variant": "raw",
+            "transform_version": 1,
+            "input_edge": 640,
+            "max_points": 1024,
+            "fp32": true,
+            "metadata_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+            "cached_count": 812,
+            "smoke_test_reused": 0,
+            "identical_raw_fallbacks_reused": 0,
+            "incremental_seconds": 21.610571138560772,
+            "peak_allocated_mib": 691.1337890625
+          },
+          "match_shards": [
+            {
+              "file": "inference/work/SeaTurtleID2022/aliked/part_00_of_04_kp1024.csv.gz",
+              "sha256": "cd488e7208f3cdb97575b1df27e2e2b8b45875d1a419e0ad78bccd0e585901f3",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "3b23cf9368c92a94a0a802f81d34ef9618732b0d379ba95b05a0f8bace7c99a7",
+              "completed": 1063,
+              "wall_seconds": 26.700989343225956,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.109375,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SeaTurtleID2022/aliked/part_01_of_04_kp1024.csv.gz",
+              "sha256": "593b7d4359c06b50e0519651eb3f89de51d2c457b377417b1b352ed3e1354708",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "07a00189d7a5e0d58545409f1501cedfece8fb54b88ca8eca1a5b8602af2c1e7",
+              "completed": 1063,
+              "wall_seconds": 27.21203411743045,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.109375,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SeaTurtleID2022/aliked/part_02_of_04_kp1024.csv.gz",
+              "sha256": "8fa98e81505197a6cc412d80cd51d0000fcf3f0d248d353b3d0b48aeb2a0e9ea",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "571abfa2d4bebba0d6287baa14eff516e36b931a03d650021660d59dfb414244",
+              "completed": 1063,
+              "wall_seconds": 27.45843705162406,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.10986328125,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SeaTurtleID2022/aliked/part_03_of_04_kp1024.csv.gz",
+              "sha256": "6db1c628b6fb02f116cfe4a5f871cadfce422b89455210e25cd22087eb87d49b",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "aliked",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "aliked-n16.pth",
+                  "url": "https://raw.githubusercontent.com/Shiaoming/ALIKED/683d7c65197395c0b3f01ebe76e1084a27e73a65/models/aliked-n16.pth",
+                  "revision": "683d7c65197395c0b3f01ebe76e1084a27e73a65",
+                  "asset_id": null,
+                  "sha256": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+                  "bytes": 2738091
+                },
+                {
+                  "filename": "aliked_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/aliked_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 131252166,
+                  "sha256": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503",
+                  "bytes": 47632827
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "d2ca2b9b6a048793b886128f5f78ab47a425d8a54cb90c03d120f825bb925d21",
+              "completed": 1063,
+              "wall_seconds": 28.490924578160048,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.1083984375,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            }
+          ]
+        },
+        {
+          "method": "disk",
+          "new_descriptor_images": 812,
+          "cached_descriptor_images": 339,
+          "cached_pairs": 0,
+          "new_pairs": 4252,
+          "feature_resources": {
+            "method": "disk",
+            "code": "5a650c444718caffc2669dc0094cde908f42dd73",
+            "weights": [
+              {
+                "filename": "depth-save.pth",
+                "url": "https://raw.githubusercontent.com/cvlab-epfl/disk/8dc6d4d65b47210f629e21ad1fbfb56944b11696/depth-save.pth",
+                "revision": "8dc6d4d65b47210f629e21ad1fbfb56944b11696",
+                "asset_id": null,
+                "sha256": "9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe",
+                "bytes": 4375832
+              },
+              {
+                "filename": "disk_lightglue_v0-1_arxiv.pth",
+                "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/disk_lightglue.pth",
+                "revision": "v0.1_arxiv",
+                "asset_id": 114312647,
+                "sha256": "b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335",
+                "bytes": 47631405
+              }
+            ],
+            "variant": "raw",
+            "transform_version": 1,
+            "input_edge": 640,
+            "max_points": 1024,
+            "fp32": true,
+            "metadata_sha256": "cbe9f33542d0ab51605ac32d7b0a22431633fbcbaff1fd047653fde85e03e2bd",
+            "cached_count": 812,
+            "smoke_test_reused": 0,
+            "identical_raw_fallbacks_reused": 0,
+            "incremental_seconds": 40.7530814409256,
+            "peak_allocated_mib": 677.40087890625
+          },
+          "match_shards": [
+            {
+              "file": "inference/work/SeaTurtleID2022/disk/part_00_of_04_kp1024.csv.gz",
+              "sha256": "90ad8e955d281be9cbe18e506ca173246547defdc8c483d952e685595c8f2f5b",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "disk",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "depth-save.pth",
+                  "url": "https://raw.githubusercontent.com/cvlab-epfl/disk/8dc6d4d65b47210f629e21ad1fbfb56944b11696/depth-save.pth",
+                  "revision": "8dc6d4d65b47210f629e21ad1fbfb56944b11696",
+                  "asset_id": null,
+                  "sha256": "9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe",
+                  "bytes": 4375832
+                },
+                {
+                  "filename": "disk_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/disk_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 114312647,
+                  "sha256": "b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335",
+                  "bytes": 47631405
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "3b23cf9368c92a94a0a802f81d34ef9618732b0d379ba95b05a0f8bace7c99a7",
+              "completed": 1063,
+              "wall_seconds": 24.025233134627342,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.10888671875,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SeaTurtleID2022/disk/part_01_of_04_kp1024.csv.gz",
+              "sha256": "64c0ff4914746a95810342a8667c71d9f51a20a2b023c0990c3d79982c69683e",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "disk",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "depth-save.pth",
+                  "url": "https://raw.githubusercontent.com/cvlab-epfl/disk/8dc6d4d65b47210f629e21ad1fbfb56944b11696/depth-save.pth",
+                  "revision": "8dc6d4d65b47210f629e21ad1fbfb56944b11696",
+                  "asset_id": null,
+                  "sha256": "9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe",
+                  "bytes": 4375832
+                },
+                {
+                  "filename": "disk_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/disk_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 114312647,
+                  "sha256": "b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335",
+                  "bytes": 47631405
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "07a00189d7a5e0d58545409f1501cedfece8fb54b88ca8eca1a5b8602af2c1e7",
+              "completed": 1063,
+              "wall_seconds": 24.867644667625427,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.109375,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SeaTurtleID2022/disk/part_02_of_04_kp1024.csv.gz",
+              "sha256": "3a80def0b430fc94434d08abb4ab1b6752d3f09d4d89ba3698446a2a6af1f527",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "disk",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "depth-save.pth",
+                  "url": "https://raw.githubusercontent.com/cvlab-epfl/disk/8dc6d4d65b47210f629e21ad1fbfb56944b11696/depth-save.pth",
+                  "revision": "8dc6d4d65b47210f629e21ad1fbfb56944b11696",
+                  "asset_id": null,
+                  "sha256": "9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe",
+                  "bytes": 4375832
+                },
+                {
+                  "filename": "disk_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/disk_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 114312647,
+                  "sha256": "b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335",
+                  "bytes": 47631405
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "571abfa2d4bebba0d6287baa14eff516e36b931a03d650021660d59dfb414244",
+              "completed": 1063,
+              "wall_seconds": 25.489068564027548,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.10986328125,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            },
+            {
+              "file": "inference/work/SeaTurtleID2022/disk/part_03_of_04_kp1024.csv.gz",
+              "sha256": "5d6e2fa8e8a0377b9f36f128b4126cbe83883f2419b5ef1ed0b4640313953f35",
+              "dataset": "SeaTurtleID2022",
+              "variant": "raw",
+              "method": "disk",
+              "lightglue_commit": "5a650c444718caffc2669dc0094cde908f42dd73",
+              "weights": [
+                {
+                  "filename": "depth-save.pth",
+                  "url": "https://raw.githubusercontent.com/cvlab-epfl/disk/8dc6d4d65b47210f629e21ad1fbfb56944b11696/depth-save.pth",
+                  "revision": "8dc6d4d65b47210f629e21ad1fbfb56944b11696",
+                  "asset_id": null,
+                  "sha256": "9c2ee4ded238892dfa51569941372601e35e4a74aa6f84ea80053d2ab1c07abe",
+                  "bytes": 4375832
+                },
+                {
+                  "filename": "disk_lightglue_v0-1_arxiv.pth",
+                  "url": "https://github.com/cvg/LightGlue/releases/download/v0.1_arxiv/disk_lightglue.pth",
+                  "revision": "v0.1_arxiv",
+                  "asset_id": 114312647,
+                  "sha256": "b5b21d47ea24f2c5e501aec9c91b9716e4c8c3429a4dc1e615c133c4c9378335",
+                  "bytes": 47631405
+                }
+              ],
+              "keypoint_caps": [
+                1024
+              ],
+              "plan_sha256": "d2ca2b9b6a048793b886128f5f78ab47a425d8a54cb90c03d120f825bb925d21",
+              "completed": 1063,
+              "wall_seconds": 25.555617421865463,
+              "geometry_threshold_px_at_640": 3.0,
+              "peak_allocated_mib": 159.1083984375,
+              "flash": false,
+              "mp": false,
+              "precision": "fp32"
+            }
+          ]
+        }
+      ],
+      "supervised_metrics": null
+    },
+    "TexasHornedLizards": {
+      "queries": 274,
+      "clusters": 216,
+      "singletons": 180,
+      "largest_cluster": 7,
+      "gallery_images": 0,
+      "gallery_assigned": 0,
+      "candidates": 37401,
+      "reference": {
+        "case": "aliked/raw/1024/affine",
+        "clustering": "average",
+        "threshold": 0.55,
+        "status": "Predeclared diagnostic entry point; all variants are exported"
+      },
+      "membership_sha256": "35607b707350032a1c726eece9b685cf108bb99fce5d8842a9509159bc528700",
+      "supervised_metrics": null,
+      "resources": []
+    }
+  },
+  "wall_seconds": 300.69597889482975,
+  "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "input_sha256": {
+    "dinov2/official_only/rows.csv": "c6ce1490ad131847a1f1cd99e7b9cf106c28c22ae4c0fca9b7fd06e791bfa336",
+    "dataset_audit/official_only/images.csv": "66aa432f47472d4fc2cf01cf8c93b9cf446c580df7756c3c3d854e78831175f1",
+    "dinov2/official_only/summary.json": "879a92cc531500fe91e93b9a60f397df7b3b412d5617d1d0b63605d16f231056",
+    "dinov2/official_only/embeddings_l2.npy": "57125e31ac170dbcb0c84bc9dc15a423ca15e906850a392eeed270c67f547041",
+    "splits/official_only/summary.json": "5df14daf4fd5399c571cc4944ce358ba391265b5579276dda8809f5c1344068b",
+    "clustering/official_only/raw/seed_2026/LynxID2025/metrics.json": "b629816531b368f3aed495280d102185310396c335c5cc371a71e0b61906e053",
+    "local_features/official_only/LynxID2025/raw/aliked.json": "7c2cd461e76f10a35cf5d41fd72e3e63ac1b384a50133b2876d26c4f90c9910c",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_00_of_02_kp512-1024.csv.gz": "6a6a0a23dbc1a44832db82441c6ddf3d83c79ee154b6e1e636f6271887539ef3",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_00_of_02_kp512-1024.csv.json": "b9b0b0eda41fe655271918832ea58b6bb3762469b7b6d033cff3de2c892cfd1b",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_01_of_02_kp512-1024.csv.gz": "d866f1b3f287fa549cbcbee8add65f746a4beb979ddf5526736eb2d5dd08e1c9",
+    "pair_benchmark/official_only/LynxID2025/raw/aliked/part_01_of_02_kp512-1024.csv.json": "d1d8b21eabc6deafca094d4f6d9424703b17c0781229414fefeb3e93107ae941",
+    "clustering/official_only/full/seed_2026/SalamanderID2025/metrics.json": "c91bc4e1d257a733e5b064675609e95d6317745346e639d1e689aaecfa7ca032",
+    "local_features/official_only/SalamanderID2025/salamander_spots/aliked.json": "ebf389e9bf7b4c5ec1056453ee5fb6d3f839cd087cddfaf29d1b73091750c114",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_00_of_02_kp512-1024.csv.gz": "ef5ea8a3eafc66111e7de6df11e1ec3c1764e80d23e92b9347a8660e8f0e9865",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_00_of_02_kp512-1024.csv.json": "18be70c4814c7df214430363fdeb2a0469349a940cf01719a554447620541530",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_01_of_02_kp512-1024.csv.gz": "535d70eb5681bd5e894a6f9e699d5ed2e3c2cbf8fdb69aed89a79b34955ada09",
+    "pair_benchmark/official_only/SalamanderID2025/salamander_spots/aliked/part_01_of_02_kp512-1024.csv.json": "6921073fe995ab435dfefa94d754232241b73b936d47675d96849c298a9ef6ab",
+    "clustering/official_only/full/seed_2026/SeaTurtleID2022/metrics.json": "1e6521d2a248c878a003d902bfecaa80ed9cc6d6d153fae2dbb98ca5385728af",
+    "local_features/official_only/SeaTurtleID2022/raw/aliked.json": "2055945a5eb5cef62ce591333a1e8f8cc7a3dc097db118c3d3e2d6a5083e9af7",
+    "local_features/official_only/SeaTurtleID2022/raw/disk.json": "80d0a1bb6a8f542cc4988c5ab3df1eae7ef6b645ab864c4daa72c99d613c8fc7",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_00_of_02_kp512-1024.csv.gz": "fb4c51193a72c96a6eaa71cb1d64371a98c02ed53c89fc4f43311f604129396f",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_00_of_02_kp512-1024.csv.json": "68795f074dd00afbaf141094d477c007044f25a36cdd012a79cc53795eb0d33d",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_01_of_02_kp512-1024.csv.gz": "56dc6e2dd60ffe7cc0ce473321c5288fef95dc77fe18239cf972d2e56977d852",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/aliked/part_01_of_02_kp512-1024.csv.json": "f9b6aeb374d26c22575fed57cdbce261e5f4b759f91f027561cef796a3c90dc1",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_00_of_02_kp512-1024.csv.gz": "52e7423720fd0b957f6ca2341473b0ed2e9c066e4482b23f96f2c1e1028cbf03",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_00_of_02_kp512-1024.csv.json": "76cdc9e8879aa2f62ebd9929187df23130ea796c27a5ddfa489c46151e064917",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_01_of_02_kp512-1024.csv.gz": "48f1be74704f1724e53c576947896f978eece904c10bea0773592bcb27b05bf8",
+    "pair_benchmark/official_only/SeaTurtleID2022/raw/disk/part_01_of_02_kp512-1024.csv.json": "aaed4933b65b3198b4ca0b8669adc1d8aff43b20fc20d820c30dc27ca3bcf420"
+  },
+  "evaluation_labels": null,
+  "frozen_sha256": "e50a5a179b5a2d20e1a600fe0525f8922351ffd70a814380055f808f3be9d0eb",
+  "exported_predictions": "final_predictions.csv"
+}

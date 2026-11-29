@@ -1,0 +1,15 @@
+{
+  "decision": "keep_baseline",
+  "baseline_commit": "b7b553eaff7e5b26cd7703ffc96b020ef6a0acaf",
+  "baseline_graph_config": "docs/results/candidate_ablation/official_only_v1/frozen_config.json",
+  "baseline_submission_sha256": "a3f0883c75de3595f9afa61d55f7734ef072e5882635a58c6a170b61b91774fa",
+  "species_partition_seed": 61423,
+  "confirm_scored": false,
+  "official_inference": false,
+  "species": {
+    "LynxID2025": "retain_baseline_supcon_fusion_ari_tied_and_cross_view_regressed",
+    "SalamanderID2025": "retain_baseline_hard_negatives_reduced_one_false_split_on_calib",
+    "SeaTurtleID2022": "retain_baseline_no_mega_route_too_fragmented_and_mega_overlap_unresolved",
+    "TexasHornedLizards": "retain_baseline_no_new_supervised_experiment"
+  }
+}
