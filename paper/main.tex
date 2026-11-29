@@ -1,0 +1,214 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{cvpr}
+\usepackage[T1]{fontenc}
+\input{preamble}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\title{Multi-Species Animal Re-identification with Global Retrieval and Local Geometry}
+\author{Name \underline{\hspace{1.32in}}\hspace{1em} Student ID \underline{\hspace{1.0in}}\\
+Institution \underline{\hspace{1.28in}}\hspace{1em} Course \underline{\hspace{1.17in}}\\
+Computer vision course project\enspace\textbar\enspace Single-author submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study open-set individual identification in 15,483 AnimalCLEF 2026 photographs of Eurasian lynx, fire salamanders, loggerhead turtles and Texas horned lizards. The labeled data differ substantially in how often an individual is photographed. In particular, 310 of 587 labeled salamanders have a single photograph. Our approach retrieves candidate pairs using DINOv2 or MegaDescriptor, verifies local correspondences with ALIKED or DISK and LightGlue, and clusters photographs using species-specific scores. In identity-disjoint validation, multifeature logistic regression reaches 0.55118 adjusted Rand index (ARI) on lynx, and MegaDescriptor-L with local features and LightGBM reaches 0.90144 on turtles. On salamanders, a fixed fusion model outperforms the evaluated LightGBM configuration in the same validation. The submitted four-species partition scores 0.51987 Public ARI and 0.57086 Private ARI on Kaggle after the deadline. Viewpoint changes, small validation cohorts and possible turtle pretraining overlap limit how broadly these results can be interpreted.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{figures/overview.png}
+\caption{Examples from the four AnimalCLEF 2026 subsets. Only the first three subsets provide public gallery identity labels.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Introduction}
+Photographs can support non-invasive wildlife monitoring when repeat sightings can be linked to individual animals. Field images vary in camera angle, lighting, distance and occlusion. A system may merge different animals with similar markings, or split sightings of a single animal into several identities when their appearance changes. These errors affect estimates of abundance and repeat encounters.
+
+AnimalCLEF 2026 tests this problem across four species~\cite{animalclef26}. A query photo may depict a known individual represented in a labeled gallery, or an unknown individual whose other photos must be found among the queries. With an empty gallery, the task is identity discovery. Figure~\ref{fig:overview} shows representative images.
+
+We ask which cues are useful for different species, how many cross-view positives a retrieval shortlist can reach, and whether stronger pair scoring improves the resulting partition on held-out identities. We compare global representations on a common gallery, inspect local correspondences and report both cluster recovery and its failure modes. The results include a held-out labeled evaluation and a separate aggregate score on the official test data.
+
+\section{Data and Task}
+\paragraph{Identity frequency.}
+We audit the official metadata by species, split and identity (Table~\ref{tab:data}). There are 13,074 labeled gallery images of 1,102 individuals and 2,409 queries with withheld identities. A labeled lynx has a median of 17 photographs, but the 10 most photographed individuals account for 1,736 of 2,957 labeled images (58.7\%). Frequent identities thus contribute disproportionately to image-weighted comparisons. A salamander has a median of one photograph. The 310 singleton identities (52.8\%) provide no within-identity image pair in the labeled corpus (Fig.~\ref{fig:singletons}). Turtles have the largest gallery and a median of 13 photos per identity. The horned lizard subset has 274 queries and no public identity labels.
+
+\begin{table}[t]
+\centering\small
+\caption{Official image and identity counts. The median is computed across labeled identities within a species.}
+\label{tab:data}
+\begin{tabular}{lrrrr}
+\toprule
+Species & Labeled & IDs & Median & Test\\
+\midrule
+Lynx & 2,957 & 77 & 17 & 946\\
+Salamander & 1,388 & 587 & 1 & 689\\
+Sea turtle & 8,729 & 438 & 13 & 500\\
+Horned lizard & 0 & 0 & -- & 274\\
+\midrule
+Total & 13,074 & 1,102 & -- & 2,409\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/singleton_distribution.pdf}
+\caption{Individuals represented by a single labeled photograph. The denominator is the number of labeled identities in each species.}
+\label{fig:singletons}
+\end{figure}
+
+\paragraph{Viewpoint.}
+Left and right views account for 858 of 946 official lynx queries. A photograph from the opposite side may expose a different set of coat markings. Salamander queries contain 391 top views and 298 side views. Parts of the spot pattern can disappear as the camera moves from above to the side. Viewpoint metadata is absent for all 500 turtle queries and all 274 lizard queries. Consequently, a turtle scoring model must still operate without recorded orientation. Loggerhead head markings offer geometric cues even when view metadata is unavailable~\cite{turtles}.
+
+\paragraph{Output.}
+Given a query set $Q$ and a gallery $G$, each query receives one identity label. Gallery labels are supplied only for reference images. Queries can inherit a gallery identity or form a novel group. Comparisons are restricted to the same species. For horned lizards, $G$ is empty and all groups are discovered from query images.
+
+\section{Related Work}
+\paragraph{Global and local cues.}
+WildlifeDatasets standardizes several animal identity datasets and introduces the MegaDescriptor encoders~\cite{wildlife}. DINOv2 provides transferable image representations learned through self-supervision~\cite{dino}. Global descriptors rank the full gallery efficiently. ALIKED and DISK detect local features~\cite{aliked,disk}, and LightGlue matches the resulting keypoints~\cite{lightglue}. Geometric verification using RANSAC~\cite{ransac} checks whether a subset of correspondences agrees under one transform.
+
+\paragraph{Open-set clustering.}
+The animal retrieval literature distinguishes recognition of known individuals from discovery of unknown ones~\cite{turtles,wildlife}. Published AnimalCLEF solutions also use combinations of calibrated local and global scores, graph refinement and separate gallery association~\cite{dsgt,mia}. We compare fixed feature fusion, logistic regression, and LightGBM~\cite{lightgbm} for pair scoring, and use average linkage or the Chinese Whispers graph algorithm~\cite{cw} to convert pair evidence into an identity partition.
+
+\section{Method}
+\subsection{Candidate retrieval}
+Let $\hat f_k(x)$ be the unit-normalized descriptor from encoder $k$. Candidate retrieval starts from cosine similarity,
+\begin{equation}
+g_k(i,j)=\hat f_k(x_i)^\top \hat f_k(x_j).
+\end{equation}
+The lynx and turtle candidate graph uses the mean of DINOv2, MegaDescriptor-T (Mega-T) and MegaDescriptor-L (Mega-L) similarities. Query-to-query edges are the union of each query's top 50 choices. Query-to-gallery retrieval first ranks distinct gallery identities, then keeps up to two reference images for up to five identities. This limits how many references of a single identity can occupy the shortlist. The salamander graph uses DINOv2 to rank five general candidates and two additional candidates with a different view, plus up to five gallery references. For the smaller horned lizard subset, we evaluate all $\binom{274}{2}=37{,}401$ query pairs. Query labels are withheld during candidate construction. Figure~\ref{fig:pipeline} summarizes the procedure.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{figures/pipeline.pdf}
+\caption{Global similarity proposes query--query and query--gallery candidates. Local geometry supplies evidence for selected pairs. A species-specific scoring function and clustering rule produce the identity assignments.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Local matching and geometric evidence}
+ALIKED or DISK provides keypoints and descriptors. LightGlue returns a set of correspondences and a confidence for each match. Alongside confidence and match counts, we record the match fraction relative to the smaller keypoint set and spatial coverage, defined by the convex hull area of corresponding points divided by the image area. We test partial affine and homography models with a residual tolerance of three pixels after rescaling to a 640-pixel long edge. Their inlier counts, inlier ratios and reprojection errors describe whether the local evidence is spatially consistent.
+
+For salamanders, bright-yellow connected components in HSV define a spot crop with margins. Pixels outside a dilated spot mask are converted to attenuated grayscale. The full image is used if few plausible spots are detected or the proposed region is too small. DINOv2 operates on the original image.
+
+No computation, zero matches, unverified correspondences and geometrically supported correspondences are separate states. A pair outside the matching budget can still receive a score from global similarity. A pair that was evaluated and returned no matches carries an observed zero. We compute a match record for every pair in the planned experimental branches, including pairs with zero matches. This keeps matching availability distinct from the fraction of true pairs retrieved.
+
+\subsection{Pair scoring by species}
+The lynx classifier estimates the same-identity score with 25 inputs, including cosine similarities, view availability and equality, local statistics and availability flags. Missing numeric inputs are filled with zero while the flags remain explicit. The score is
+\begin{equation}
+s_{\rm lynx}(i,j)=\sigma\!\left(b+\sum_\ell w_\ell\frac{x^{(0)}_{ij,\ell}-\mu_\ell}{\tau_\ell}\right),
+\end{equation}
+where $x^{(0)}$ is the filled vector, $\sigma$ is the sigmoid, and the standardization and logistic weights are fitted on the training identities.
+
+The turtle classifier uses 42 features with Mega-L as the global input and ALIKED and DISK geometry as local inputs. LightGBM keeps missing numeric entries as NaN and learns which branch of each tree to follow in their absence. It uses a binary objective, 100 rounds, learning rate 0.05 and a maximum of 15 leaves per tree.
+
+For the salamander submission, $c_g$ and $c_s$ denote isotonic mappings of DINOv2 cosine similarity and the local affine statistic respectively. The fixed weighted score is
+\begin{align}
+s_{\rm sal}(i,j)&=0.25c_g(g_{\rm DINO})+0.75 I_{ij}c_s(z_{ij}),\\
+z_{ij}&=\frac{\log(1+n_A)\,\bar c\,(0.5+0.5r_A)}{1+\tilde e_A/10}.
+\end{align}
+Here $I_{ij}$ indicates a local candidate, $n_A$ and $r_A$ are the affine inlier count and ratio, $\bar c$ is mean correspondence confidence, and $\tilde e_A$ is the error clipped to $[0,8]$, defaulting to 8 when unavailable. With no identity labels for horned lizards, we use median confidence times $\mathrm{clip}(n_A/24,0,1)$.
+
+\subsection{Clustering and gallery anchoring}
+In the joint graph, gallery-to-gallery scores are one for references of the same labeled identity and zero for different identities. Average linkage uses distance $1-s$ and cuts at $1-t$ for score threshold $t$. Chinese Whispers drops edges below $t$ and repeatedly adopts the neighbor label with the highest total incident weight for up to 12 sweeps. A query in a group with gallery members takes the identity of its strongest in-group reference. A group without references receives a new identity. Table~\ref{tab:final} lists the methods used to form the submitted partition.
+
+\begin{table*}[t]
+\centering\small
+\caption{Methods used for the official submission. Parentheses denote maximum local keypoints per image. The displayed cuts operate on different score functions.}
+\label{tab:final}
+\begin{tabular}{@{}p{.14\textwidth}p{.32\textwidth}p{.29\textwidth}p{.16\textwidth}@{}}
+\toprule
+Species & Pair score & Local candidates & Clustering / cut\\
+\midrule
+Lynx & DINOv2 + Mega-T/L + ALIKED (1024), Logistic & Three encoders Top-50 and gallery & Average / 0.10\\
+Salamander & DINOv2 + spots ALIKED (512), fixed weighted fusion & DINOv2 Top-5, cross-view Top-2 and gallery & Chinese Whispers / 0.80\\
+Sea turtle & Mega-L + ALIKED and DISK (1024), LightGBM & Three encoders Top-50 and gallery & Chinese Whispers / 0.25\\
+Horned lizard & ALIKED (1024), affine support and confidence & All 37,401 query pairs & Average / 0.55\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Evaluation Protocol}
+\paragraph{Identity-disjoint comparison.}
+We split the public labeled identities into Fit, Calib and Confirm (seed 61423). Identities linked by exact image hashes or flagged near-duplicate components are kept in the same partition. Fit is used to estimate scoring functions with candidate pairs, hard negatives and background pairs. Calib selects score features, candidate settings and graph cuts. Confirm is scored after model and threshold selection are frozen. It has 143 lynx photos (11 identities), 310 salamander photos (117 identities) and 1,801 turtle photos (87 identities), including gallery references. Gallery images contribute labels during inference and are excluded from query metrics.
+
+\paragraph{Metrics.}
+Adjusted Rand index (ARI) measures agreement between the inferred and true partitions after correction for chance~\cite{ari}. Adjusted mutual information (AMI) measures information shared by the partitions, also correcting for chance~\cite{ami}. Pair precision measures how often co-clustered queries share a true identity. Pair recall measures how many same-identity query pairs are co-clustered. False merges and false splits count these two types of pair error. Known-query Top-1 tests whether the first gallery retrieval has the right identity. The retrieval evaluation therefore describes known individuals, and mixed-query clustering also includes unknown ones.
+
+\paragraph{Implementation.}
+DINOv2 ViT-B/14 uses $518\times518$ inputs and 768-dimensional embeddings. Mega-T uses $224\times224$ and 768 dimensions. Mega-L uses $384\times384$ and 1,536 dimensions. Local extraction and matching use FP32. Inference used TITAN X Pascal GPUs with PyTorch 2.5.1 and CUDA 12.1. Descriptor and match summaries are cached. Inference and export with cached evidence and saved species predictions took 9.84 minutes. The CSV was verified against the official sample for one row per query, sample row order and identity-partition preservation.
+
+\section{Results}
+\subsection{Global retrieval and local candidate coverage}
+Figure~\ref{fig:retrieval} compares raw cosine rankings on the same known-query cohorts for each animal. Mega-L reaches 80.00\% Top-1 on 25 lynx queries, against 60.00\% for DINOv2. On 329 turtle queries, Mega-L reaches 80.55\% and DINOv2 22.19\%. On 55 salamander queries both reach 14.55\%. Thus global retrieval alone provides weak evidence for identifying salamanders in this cohort.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/retrieval.pdf}\par
+\includegraphics[width=\columnwidth]{figures/local_ablation.pdf}
+\caption{Top: known-query gallery retrieval from raw cosine on identical query and gallery sets per species. Bottom: region comparisons on a separate labeled salamander holdout. Each local configuration has its own choice of calibration and geometry. The lower plot compares complete configurations on that holdout.}
+\label{fig:retrieval}
+\end{figure}
+
+On a separate labeled salamander holdout, ALIKED with the full image scores 0.4249 ARI, and ALIKED with the yellow-spot region scores 0.5105. The corresponding DISK results are 0.4295 and 0.4703. These are comparisons of selected configurations. Region, geometry and calibration may vary together, so this experiment does not isolate the effect of the crop.
+
+An inspection of all 34,980 pairs among 265 labeled salamander Calib photos found 390 positive pairs, including 179 top--side positives. In the three-encoder Top-50 diagnostic candidate graph, 157 of 390 positives (40.3\%) entered the shortlist. Only 14 of 179 top--side positives (7.8\%) did so. Even if every retained pair is matched locally, the local classifier cannot restore the evidence missing for those 165 cross-view pairs. The all-pairs experiment tests this retrieval bottleneck and covers all 179 by construction. The official salamander inference uses the DINOv2 and cross-view plan in Table~\ref{tab:final}.
+
+\subsection{Mixed-query clustering}
+Table~\ref{tab:confirm} compares fitted fixed fusion with the selected classifier-based configurations. Each side uses the same Confirm identities and query/gallery assignments for a species. Both sides fit their scoring parameters using Fit only. Candidate and clustering choices may differ between configurations, so the comparison measures the combined methods.
+
+For lynx, multifeature Logistic attains 0.55118 ARI. Pair recall reaches 0.440 and precision remains above 0.994. For turtles, Mega-L with local geometry and LightGBM reaches 0.90144 ARI, with 465 false merges and 5,361 false splits. On Calib, a DINOv2-based retrieval and LightGBM configuration without MegaDescriptor reaches 0.38490. Raw Mega-L and monotonic calibration of Mega-L reach 0.77046 and 0.78424 respectively. These results motivate the use of Mega-L on this benchmark and raise the pretraining-provenance question discussed below. For salamanders, the tested spot-based LightGBM configuration has higher precision (0.910) and lower recall (0.195) than the fitted fixed-fusion comparator (0.863 and 0.229). Its ARI is also lower. The official salamander score uses the fixed spot-fusion recipe from Table~\ref{tab:final}. The fitted comparator in Table~\ref{tab:confirm} is an evaluation configuration and does not report the ARI of the submitted predictions.
+
+\begin{table*}[t]
+\centering\small
+\caption{Mixed-query Confirm results. $Q$ counts scored queries and IDs counts identities in the partition including its gallery. Error counts refer to query pairs. Fixed fusion is refitted separately for each species. Bold identifies the higher ARI within each controlled comparison.}
+\label{tab:confirm}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Species & Method & $Q$ & IDs & ARI & AMI & Precision & Recall & False merge & False split\\
+\midrule
+Lynx & Fixed fusion & 135 & 11 & .38313 & .590 & .995 & .284 & 3 & 1,377\\
+ & Multifeature Logistic & 135 & 11 & \textbf{.55118} & .671 & .994 & .440 & 5 & 1,077\\
+Salamander & Fixed fusion & 259 & 117 & \textbf{.35833} & .519 & .863 & .229 & 17 & 360\\
+ & Spot-based LightGBM & 259 & 117 & .31762 & .487 & .910 & .195 & 9 & 376\\
+Sea turtle & Fixed fusion & 1,715 & 87 & .61635 & .799 & .916 & .471 & 1,403 & 17,258\\
+ & Mega-L + local features + LightGBM & 1,715 & 87 & \textbf{.90144} & .905 & .983 & .836 & 465 & 5,361\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Qualitative evidence and error types}
+Figure~\ref{fig:matches} shows actual LightGlue correspondences. The same-identity lynx example has 245 affine inliers from 647 matches. Spot correspondences and turtle head-texture correspondences illustrate the cues used by local verification. The illustrative lynx false merge has only five inliers from 31 matches. The false split has one correspondence and zero inliers, even though the identity is the same. These examples illustrate ambiguity from sparse evidence and viewpoint variation. Selected examples do not estimate population error rates. Strong apparent correspondences in the unlabeled lizard pair indicate visual similarity with unknown identity correctness.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{figures/matches.png}
+\caption{Selected held-out pairs (a--c, e--f) and an unlabeled lizard pair (d). Lines show a subset of actual LightGlue matches. The counts below each panel summarize all correspondences and affine inliers.}
+\label{fig:matches}
+\end{figure*}
+
+\subsection{Official test submission}
+The 2,409 official queries produce 160 lynx, 643 salamander, 185 turtle and 216 lizard predicted clusters. The Kaggle screenshot (Fig.~\ref{fig:screenshot}) records \textbf{0.51987 Public ARI} and \textbf{0.57086 Private ARI}. The author confirmed that the validated CSV was uploaded with only the filename changed to \texttt{submission1.csv}. The submission was evaluated after the deadline. The scores are aggregate measurements of the submitted partition. Species-level official test ARI is unavailable, and cluster counts measure output structure rather than recognition quality.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.99\textwidth]{figures/kaggle_actual.png}
+\caption{Original Kaggle score screenshot for the submitted CSV. The status reads \emph{Complete (after deadline)}.}
+\label{fig:screenshot}
+\end{figure*}
+
+\section{Limitations and Risks}
+\paragraph{Viewpoint, sample size and missing labels.}
+Lynx validation has 11 identities, so a small number of frequently photographed individuals can influence the measured gain. Our cross-view audit shows a concrete retrieval limitation for salamanders, even with a relatively large candidate budget. In addition, most labeled salamander individuals provide little evidence about their own appearance across views. Horned lizards lack public identity labels, so neither a high-scoring local pair nor the predicted number of clusters establishes identification accuracy.
+
+\paragraph{Pretraining provenance.}
+SeaTurtleIDHeads and SeaTurtleID2022 have known overlap. MegaDescriptor is associated with the former through its pretrained-data collection~\cite{wildlife,turtles}. We lack a per-image training manifest for the released weights and therefore cannot quantify the overlap with Confirm or the hidden test images. The split separates supervised fitting identities, while exposure during encoder pretraining remains possible. MegaDescriptor is listed by the task organizers and used under the noncommercial model-card terms in this course project. The DINOv2-based comparison provides a reference without that particular encoder.
+
+\paragraph{Error propagation and aggregate interpretation.}
+A weak link can affect membership beyond its endpoints. The official turtle run recorded one intermediate cluster with multiple gallery identities. Query-specific anchoring resolves competing reference IDs by each query's strongest in-cluster edge, though this cannot verify that the identity is correct. Private ARI aggregates all four species. It cannot identify which species or cue contributed to the score. Post-deadline evaluation also cannot establish official competition rank.
+
+\section{Conclusion}
+The data expose two different obstacles to open-set identification: sparse repeated observations and appearance changes across views. Global descriptors help shortlist lynx and turtle matches, while local geometry can support a decision through spatially consistent markings. The held-out experiments favor learned pair scores for lynx and turtles and fixed fusion for the tested salamander configurations. The four-species submission attains 0.57086 Private ARI and 0.51987 Public ARI. The cross-view, sample-size and pretrained-data limitations bound the conclusions from these metrics.
+
+\paragraph{Contribution statement.}
+This is a single-author course project. The sole group member completed data analysis, implementation, experiments, validation, and preparation of the report and presentation.
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\end{document}

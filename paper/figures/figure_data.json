@@ -1,0 +1,261 @@
+{
+  "dataset": [
+    {
+      "train": 2957,
+      "test": 946,
+      "identities": 77,
+      "singletons": 6,
+      "median": 17,
+      "maximum": 353,
+      "top_ten_images": 1736
+    },
+    {
+      "train": 1388,
+      "test": 689,
+      "identities": 587,
+      "singletons": 310,
+      "median": 1,
+      "maximum": 12,
+      "top_ten_images": 101
+    },
+    {
+      "train": 8729,
+      "test": 500,
+      "identities": 438,
+      "singletons": 1,
+      "median": 13,
+      "maximum": 190,
+      "top_ten_images": 1199
+    },
+    {
+      "train": 0,
+      "test": 274,
+      "identities": 0,
+      "singletons": 0,
+      "median": null,
+      "maximum": null,
+      "top_ten_images": 0
+    }
+  ],
+  "retrieval": [
+    [
+      0.6,
+      0.76,
+      0.8
+    ],
+    [
+      0.14545454545454545,
+      0.10909090909090909,
+      0.14545454545454545
+    ],
+    [
+      0.22188449848024316,
+      0.5349544072948328,
+      0.8054711246200608
+    ]
+  ],
+  "confirm": [
+    [
+      {
+        "images": 135,
+        "ari": 0.3831320332985448,
+        "ami": 0.5897537966783007,
+        "clusters": 39,
+        "false_merge_pairs": 3,
+        "false_split_pairs": 1377,
+        "positive_pairs": 1922,
+        "pair_precision": 0.9945255474452555,
+        "pair_recall": 0.28355879292403746
+      },
+      {
+        "images": 135,
+        "ari": 0.5511792065613286,
+        "ami": 0.6711971022146351,
+        "clusters": 33,
+        "false_merge_pairs": 5,
+        "false_split_pairs": 1077,
+        "positive_pairs": 1922,
+        "pair_precision": 0.9941176470588236,
+        "pair_recall": 0.4396462018730489
+      }
+    ],
+    [
+      {
+        "images": 259,
+        "ari": 0.3583345665594418,
+        "ami": 0.5189133942587081,
+        "clusters": 175,
+        "false_merge_pairs": 17,
+        "false_split_pairs": 360,
+        "positive_pairs": 467,
+        "pair_precision": 0.8629032258064516,
+        "pair_recall": 0.2291220556745182
+      },
+      {
+        "images": 259,
+        "ari": 0.3176233248775625,
+        "ami": 0.48700869120017587,
+        "clusters": 191,
+        "false_merge_pairs": 9,
+        "false_split_pairs": 376,
+        "positive_pairs": 467,
+        "pair_precision": 0.91,
+        "pair_recall": 0.1948608137044968
+      }
+    ],
+    [
+      {
+        "images": 1715,
+        "ari": 0.6163511135258091,
+        "ami": 0.799428042795702,
+        "clusters": 141,
+        "false_merge_pairs": 1403,
+        "false_split_pairs": 17258,
+        "positive_pairs": 32620,
+        "pair_precision": 0.9163137488815986,
+        "pair_recall": 0.47093807480073574
+      },
+      {
+        "images": 1715,
+        "ari": 0.9014436281774985,
+        "ami": 0.9047280159086942,
+        "clusters": 230,
+        "false_merge_pairs": 465,
+        "false_split_pairs": 5361,
+        "positive_pairs": 32620,
+        "pair_precision": 0.9832275284951666,
+        "pair_recall": 0.8356529736358063
+      }
+    ]
+  ],
+  "score": {
+    "private": "0.57086",
+    "public": "0.51987"
+  },
+  "salamander_local_ablation": [
+    [
+      0.42485388443648886,
+      0.5104688093347602
+    ],
+    [
+      0.42953590983998724,
+      0.4702833448514167
+    ]
+  ],
+  "salamander_coverage": {
+    "all": {
+      "candidate_pairs": 34980,
+      "covered_positives": 390,
+      "total_positives": 390,
+      "covered_top_side_positives": 179,
+      "total_top_side_positives": 179
+    },
+    "blend_05": {
+      "candidate_pairs": 3156,
+      "covered_positives": 94,
+      "total_positives": 390,
+      "covered_top_side_positives": 10,
+      "total_top_side_positives": 179
+    },
+    "blend_20": {
+      "candidate_pairs": 5491,
+      "covered_positives": 123,
+      "total_positives": 390,
+      "covered_top_side_positives": 10,
+      "total_top_side_positives": 179
+    },
+    "blend_50": {
+      "candidate_pairs": 9755,
+      "covered_positives": 157,
+      "total_positives": 390,
+      "covered_top_side_positives": 14,
+      "total_top_side_positives": 179
+    }
+  },
+  "official_clusters": {
+    "LynxID2025": 160,
+    "SalamanderID2025": 643,
+    "SeaTurtleID2022": 185,
+    "TexasHornedLizards": 216
+  },
+  "qualitative": [
+    {
+      "case": "Lynx / same ID, cross-view",
+      "row_indices": [
+        1171,
+        1626
+      ],
+      "variant": "raw",
+      "cached_matches": 647,
+      "cached_affine_inliers": 245,
+      "rendered_matches": 647,
+      "branch": "aliked",
+      "source": "Identity-disjoint Confirm"
+    },
+    {
+      "case": "Salamander / spot pattern",
+      "row_indices": [
+        4095,
+        4100
+      ],
+      "variant": "salamander_spots",
+      "cached_matches": 389,
+      "cached_affine_inliers": 337,
+      "rendered_matches": 389,
+      "branch": "aliked",
+      "source": "Identity-disjoint Confirm"
+    },
+    {
+      "case": "Sea turtle / head texture",
+      "row_indices": [
+        13665,
+        14310
+      ],
+      "variant": "raw",
+      "cached_matches": 714,
+      "cached_affine_inliers": 587,
+      "rendered_matches": 714,
+      "branch": "disk",
+      "source": "Identity-disjoint Confirm"
+    },
+    {
+      "case": "Horned lizard / unlabeled",
+      "row_indices": [
+        15268,
+        15389
+      ],
+      "variant": "raw",
+      "cached_matches": 747,
+      "cached_affine_inliers": 581,
+      "rendered_matches": 747,
+      "branch": "aliked",
+      "source": "Unlabeled official lizard queries"
+    },
+    {
+      "case": "Lynx / false merge",
+      "row_indices": [
+        3384,
+        3890
+      ],
+      "variant": "raw",
+      "cached_matches": 31,
+      "cached_affine_inliers": 5,
+      "rendered_matches": 31,
+      "branch": "aliked",
+      "source": "Identity-disjoint Confirm"
+    },
+    {
+      "case": "Lynx / false split",
+      "row_indices": [
+        1731,
+        3460
+      ],
+      "variant": "raw",
+      "cached_matches": 1,
+      "cached_affine_inliers": 0,
+      "rendered_matches": 1,
+      "branch": "aliked",
+      "source": "Identity-disjoint Confirm"
+    }
+  ]
+}

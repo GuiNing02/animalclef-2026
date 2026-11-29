@@ -1,0 +1,29 @@
+{
+  "competition": "AnimalCLEF 2026",
+  "phase": 8,
+  "platform": "Kaggle",
+  "submission_filename": "submission1.csv",
+  "score_metric": "ARI",
+  "displayed_scores": {
+    "private": "0.57086",
+    "public": "0.51987"
+  },
+  "phase5_scores": {
+    "private": "0.39656",
+    "public": "0.35700"
+  },
+  "absolute_gain": {
+    "private": "0.17430",
+    "public": "0.16287"
+  },
+  "private_target": "0.55000",
+  "above_private_target": "0.02086",
+  "status_as_displayed": "Complete (after deadline)",
+  "selected_as_displayed": false,
+  "recorded_at": "2026-11-24T08:17:00+00:00",
+  "evidence": {
+    "source": "User-provided Kaggle screenshot",
+    "file": "official_submission_result.png",
+    "sha256": "08b3e0171418e7c2af4319f86ea3db51962a9b0dfd109ee815a3ad98cd53915e"
+  }
+}

@@ -1,0 +1,13 @@
+# Editable course talk
+
+Open `presentation.pptx` in PowerPoint or LibreOffice Impress and fill the
+blank cover fields. The 12 slides include Chinese speaker notes. The data tables, diagrams and charts
+use editable PowerPoint objects. The photo panels and Kaggle screenshot are
+embedded images.
+
+The generator uses Python 3.10 and `python-pptx==1.0.2`. Install
+Noto Sans CJK SC for the same typography as the checked PDF render.
+
+```bash
+python presentation/make_slides.py --figures paper/figures --output presentation.pptx
+```
