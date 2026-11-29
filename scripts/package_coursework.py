@@ -5,74 +5,25 @@ import shutil
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from artifact_layout import artifact_dir
-from global_embeddings import load_json, sha256_file, store_json
+from global_embeddings import sha256_file, store_json
 from replay_submission import verify_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 
-CPU_REQUIREMENTS = """# CPython 3.10, Linux x86-64; scoring and cache-only replay.
-numpy==1.26.4
-pandas==2.3.3
-scipy==1.15.3
-scikit-image==0.25.2
-scikit-learn==1.7.2
-h5py==3.15.1
-opencv-python-headless==4.11.0.86
-Pillow==12.3.0
-matplotlib==3.10.9
-lightgbm==3.3.5
-safetensors==0.8.0
-# The existing tests also import torch. CPU wheels suffice for the tests.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.5.1+cpu
-torchvision==0.20.1+cpu
+def download_links():
+    return """# 模型来源
+
+课程模型包包含猞猁的 Logistic 评分参数、海龟的 LightGBM 模型、蝾螈的校准参数以及角蜥的固定规则。解压后，使用 `final_models/` 作为预测重放命令的 `--models` 参数。
+
+| 模型 | 来源与许可 |
+| --- | --- |
+| DINOv2 ViT-B/14 | [DINOv2](https://github.com/facebookresearch/dinov2)，参照发布者许可 |
+| MegaDescriptor-T-224 与 MegaDescriptor-L-384 | [Mega-T](https://huggingface.co/BVRA/MegaDescriptor-T-224) · [Mega-L](https://huggingface.co/BVRA/MegaDescriptor-L-384)，权重为 CC BY-NC 4.0 |
+| ALIKED 与 DISK | [ALIKED](https://github.com/Shiaoming/ALIKED) · [DISK](https://github.com/cvlab-epfl/disk)，提取器权重按发布者条款使用 |
+| LightGlue | [LightGlue](https://github.com/cvg/LightGlue)，参照发布者许可 |
+
+上游预训练权重及提取后的特征另存，模型包提供最终评分所需的拟合参数。海龟结果需结合 MegaDescriptor 的潜在预训练数据重叠风险解读。
 """
-
-
-def download_links(out):
-    weights=load_json(ROOT/"checkpoints/lightglue/weights.json")
-    dino=load_json(ROOT/"configs/benchmark_official.json")["dinov2"]
-    mega=load_json(ROOT/"configs/embedding_benchmark.json")["mega"]
-    archive=out/"AnimalCLEF2026_FinalModels.zip"
-    lines=[
-      "# Model Downloads",
-      "",
-      f"Bundle `{archive.name}`",
-      "",
-      "教师可访问的网盘下载链接　________________________________",
-      "",
-      "提取码（如需）　________________________________",
-      "",
-      "课程交付版另附模型 ZIP。请将该 ZIP 上传至网盘并在这里填写真实下载链接，提交前以教师权限检查可访问性。",
-      "",
-      f"ZIP SHA-256 `{sha256_file(archive)}`",
-      "",
-      "解压后进入 `final_models/`，执行 `sha256sum -c SHA256SUMS`。"
-      "将该目录作为 `replay_submission.py replay --models` 的输入。",
-      "",
-      "项目拟合件包括猞猁 Logistic 系数与标准化参数、海龟 LightGBM 以及蝾螈保存的全局和局部 isotonic 校准器。"
-      "角蜥采用固定的几何支持评分，无拟合权重。注册表包含特征列顺序、候选、图库、聚类阈值和缓存哈希。",
-      "",
-      "## 第三方权重来源",
-      "",
-      "第三方权重由下列发布者提供。请核对 revision 和文件 SHA-256，并遵守上游许可。",
-      "",
-      "| 部件 | 上游版本与许可 | SHA-256 |",
-      "| --- | --- | --- |",
-      f"| [DINOv2 ViT-B/14]({dino['weights']}) | `{dino['revision']}` · Apache-2.0 | `{dino['checkpoint_sha256']}` |",
-    ]
-    for s,m in mega.items():
-        url=f"https://huggingface.co/{m['repo']}/resolve/{m['revision']}/{m['weights']}"
-        lines.append(f"| [MegaDescriptor-{s}]({url}) | `{m['revision']}` · CC BY-NC 4.0 | `{m['sha256']}` |")
-    for method, license_name in (("aliked","BSD-3-Clause source"), ("disk","Apache-2.0 source")):
-        extractor, glue = weights["methods"][method]
-        for name, m, lic in ((method.upper(),extractor,license_name),(f"LightGlue ({method.upper()})",glue,"Apache-2.0")):
-            lines.append(f"| [{name}]({m['url']}) | `{m['revision']}` · {lic} | `{m['sha256']}` |")
-    lines += ["", f"LightGlue 代码 revision 为 `{weights['source_commit']}`。"
-              "提取器权重请遵循发布者条款。本地模型包只装入本项目拟合件，未重新打包第三方权重。",
-              "", "## 评估范围", "",
-              "MegaDescriptor 的海龟预训练来源存在数据重叠风险。使用范围为非商业课程项目。", ""]
-    return "\n".join(lines)
 
 
 def copy_checked(source,target):
@@ -83,6 +34,9 @@ def copy_checked(source,target):
 
 
 def compose(project, raw, out):
+    model_archive = out / "AnimalCLEF2026_FinalModels.zip"
+    if not model_archive.is_file():
+        raise FileNotFoundError(model_archive)
     course = out/"coursework_final"
     code = course/"project"
     code.mkdir(parents=True,exist_ok=True)
@@ -94,8 +48,8 @@ def compose(project, raw, out):
     copy_checked(source,code/"submission.csv")
     copy_checked(ROOT/"coursework/project_README.md",code/"README.md")
     copy_checked(ROOT/"requirements.txt",code/"requirements-gpu.txt")
-    (code/"requirements.txt").write_text(CPU_REQUIREMENTS,encoding="utf-8")
-    (code/"model_download_links.md").write_text(download_links(out),encoding="utf-8")
+    copy_checked(ROOT/"requirements-replay.txt", code/"requirements.txt")
+    (code/"model_download_links.md").write_text(download_links(),encoding="utf-8")
     for folder, pattern in (("scripts","*.py"),("configs","*.json"),("tests","*.py"),("compatibility","*.json")):
         for file in sorted((ROOT/folder).rglob(pattern)):
             copy_checked(file,code/file.relative_to(ROOT))
@@ -111,15 +65,15 @@ def compose(project, raw, out):
     with ZipFile(archive) as z:
         if z.testzip() is not None:
             raise ValueError("Coursework archive is corrupt")
-    print(f"{archive} ({len(contents)} files), SHA-256 {sha256_file(archive)}")
-    store_json(out/"delivery_manifest.json",{
-        "coursework_zip_sha256":sha256_file(archive),
-        "models_zip_sha256":sha256_file(out/"AnimalCLEF2026_FinalModels.zip"),
-        "files":{str(f.relative_to(out)):sha256_file(f) for f in contents},
-        "submission_filename_on_kaggle":"submission1.csv",
-        "submission_association":"User confirmed rename only, no content change",
-        "metadata_fields":"Left blank at user request",
-        "model_link":"Model ZIP delivered separately. Teacher-accessible URL is left for the user.",
+    print(f"{archive.name}: {len(contents)} files")
+    store_json(out/"delivery_manifest.json", {
+        "coursework_archive": archive.name,
+        "report": "coursework_final/report.pdf",
+        "presentation": {"file": "coursework_final/presentation.pptx", "slides": 10},
+        "submission": "coursework_final/project/submission.csv",
+        "reproduction_guide": "coursework_final/project/README.md",
+        "model_sources": "coursework_final/project/model_download_links.md",
+        "separate_model_bundle": model_archive.name,
     })
 
 

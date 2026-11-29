@@ -1,32 +1,23 @@
-AnimalCLEF 2026 身份识别基准 基准报告
-2026-11-23T20:08:46+08:00
+身份识别基准：全局表征、局部匹配和聚类
 
 实验协议
-MiewID disabled。使用 .venv-animalclef 中的 PyTorch 2.5.1+cu121 和 TITAN X Pascal，模型推理为 FP32。
-使用原有 seed_7、seed_42、seed_2026 的身份分区及 fit_allowed 标记，兼容已有本地划分。各分区只从自身身份建立 gallery/query。外层未知身份及外层已知身份均未参与拟合或阈值选择。
-DINOv2 跑三个身份划分。局部复合实验、裁剪与校准比较使用 seed_2026。三个划分共享固定外层身份，因此不是三个独立外层样本。
-每个身份最多选择 5 张用于配对实验。正对按视角与日期跨层抽样，每身份上限 12。难负来自不同身份的高余弦候选，随机负排除已选难负。
-聚类局部边来自每张图 Top-5、图库候选及蝾螈额外跨视角 Top-2。正对采样只用于训练或离线配对指标，不强制补入推理图。
-匹配率为匹配数除以两图较少的关键点数。RANSAC 阈值在长边 640 的坐标中为 3 像素。空间覆盖率为匹配点或内点凸包面积占对应图像面积的比例。
-猞猁与海龟重排在外层预先抽样的查询上实跑每个可用 Top-50 图库候选。另对全部已知外层查询补齐了 Top-50 的 ALIKED/DISK 重排。图库规模不足 50 时使用全部图库。
-Logistic / Isotonic 在 fit 配对拟合，权重、阈值、聚类方式只用 calib 的 query ARI 选择。最终 ARI、AMI、错误合并/拆分在 holdout query 上计算，图库不计分。错误合并/拆分以错误图对数计，Brier 在采样配对分布上测量。
 
-数据核查
-元数据共 15483 张。SHA-256 判定完全重复，63 位 pHash 汉明距离 ≤4 作为近重复候选。
+使用身份隔离分区构建图库和查询。三个随机种子共享固定外层身份。局部匹配、裁剪与校准对照使用 seed 2026。拟合正对按视角和日期抽样，困难负对来自不同身份的高余弦候选。Calib 用于选择融合和聚类，所有外层指标都在查询图上计算。
+
+候选包含近邻、图库参考和额外的蝾螈跨视角近邻。RANSAC 在统一缩放坐标中以 3 像素检验几何一致性。空间覆盖按匹配点或内点凸包的面积占比计算。配对指标按抽样图对计算，聚类指标按外层查询分组计算。
+
+数据统计
+
 物种 | 训练图 | 公开身份 | 测试图 | 缺失/无法解码 | 完全重复组 | 近重复候选对
 欧亚猞猁 | 2957 | 77 | 946 | 0 | 0 | 233
 火蝾螈 | 1388 | 587 | 689 | 0 | 0 | 37
 赤蠵龟 | 8729 | 438 | 500 | 0 | 10 | 25
 德州角蜥 | 0 | 0 | 274 | 0 | 0 | 0
 
-DINOv2 与全局特征
-Meta ViT-B/14 commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8。Apache-2.0，checkpoint SHA-256 0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73。
-518×518，15483 张 × 768 维。单图冷启动推理 1.696 秒、显存峰值 646.73 MiB。
-全量 batch 4、四张 Pascal 卡，最长分片 450.6 秒，累计推理 1792.2 GPU 秒、峰值 1565.36 MiB。
-分别保存原始 embedding、L2 embedding、按物种的完整 cosine 矩阵、Top-50 索引和分数。
+共 15,483 张图像。近重复候选采用图像感知距离筛查，只用于诊断。海龟包含 10 组完全重复图像。
 
 外层混合 Query ARI（seed_2026）
-物种 | DINOv2 | ALIKED | DISK | SuperPoint Open | 仅用 calib 选择的最终结果
+物种 | DINOv2 | ALIKED | DISK | SuperPoint Open | Calib 选出的基线方案
 欧亚猞猁 | 0.0313 | 0.1285 | 0.1456 | 0.0277 | best_fusion 0.1190
 火蝾螈 | 0.1613 | 0.4249 | 0.4295 | 0.1983 | best_fusion 0.5006
 赤蠵龟 | 0.1270 | 0.2479 | 0.2497 | 0.1441 | best_ensemble 0.2383
@@ -34,7 +25,6 @@ Meta ViT-B/14 commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8。Apache-2.0，che
 
 各物种明细
 欧亚猞猁
-局部缓存图片条目 1005，提取累计 92.0 worker 秒，匹配累计 841.3 worker 秒，局部显存峰值 1549.6797 MiB。
   DINOv2 seed 7 ARI 0.0450，Top-1 / Top-5 0.3667 / 0.7167，已知查询 60。
   DINOv2 seed 42 ARI 0.0880，Top-1 / Top-5 0.3167 / 0.6000，已知查询 60。
   DINOv2 seed 2026 ARI 0.0313，Top-1 / Top-5 0.2586 / 0.5690，已知查询 58。
@@ -75,7 +65,6 @@ Meta ViT-B/14 commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8。Apache-2.0，che
     superpoint-open/calibrator/isotonic，cap 1024，none/isotonic，ARI 0.0182，AMI 0.0297，AUC 0.4952，AP 0.3239，P/R 0.3449/0.7647，Brier 0.2299，簇数 66，误合并/拆分 88/237。
 
 火蝾螈
-局部缓存图片条目 7692，提取累计 887.4 worker 秒，匹配累计 2982.0 worker 秒，局部显存峰值 748.0918 MiB。
   DINOv2 seed 7 ARI 0.2103，Top-1 / Top-5 0.3333 / 0.4722，已知查询 36。
   DINOv2 seed 42 ARI 0.1186，Top-1 / Top-5 0.1739 / 0.3913，已知查询 46。
   DINOv2 seed 2026 ARI 0.1613，Top-1 / Top-5 0.2000 / 0.4889，已知查询 45。
@@ -120,7 +109,6 @@ Meta ViT-B/14 commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8。Apache-2.0，che
     superpoint-open/region/salamander_spots，cap 512，affine/logistic，ARI 0.2887，AMI 0.3220，AUC 0.5163，AP 0.4866，P/R 0.8684/0.2062，Brier 0.2038，簇数 115，误合并/拆分 22/89。
 
 赤蠵龟
-局部缓存图片条目 5568，提取累计 292.2 worker 秒，匹配累计 2444.2 worker 秒，局部显存峰值 645.8760 MiB。
   DINOv2 seed 7 ARI 0.0955，Top-1 / Top-5 0.3828 / 0.6094，已知查询 128。
   DINOv2 seed 42 ARI 0.1165，Top-1 / Top-5 0.2667 / 0.4667，已知查询 135。
   DINOv2 seed 2026 ARI 0.1270，Top-1 / Top-5 0.3145 / 0.5000，已知查询 124。
@@ -161,7 +149,6 @@ Meta ViT-B/14 commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8。Apache-2.0，che
     superpoint-open/region/turtle_head，cap 1024，none/isotonic，ARI 0.1231，AMI 0.1570，AUC 0.5206，AP 0.3466，P/R 0.3333/1.0000，Brier 0.2213，簇数 130，误合并/拆分 150/455。
 
 德州角蜥
-局部缓存图片条目 548，提取累计 52.8 worker 秒，匹配累计 3670.5 worker 秒，局部显存峰值 628.8667 MiB。
   官方图像缺少身份标签，ARI、校准、最佳融合和最优阈值均不可评估。
   raw cap 512 完成 37401/37401 图对，平均匹配 39.0059，仿射/单应非零分数图对 37353/37293。
   raw cap 1024 完成 37401/37401 图对，平均匹配 53.5458，仿射/单应非零分数图对 37367/37322。
@@ -172,7 +159,3 @@ Meta ViT-B/14 commit 7764ea0f912e53c92e82eb78a2a1631e92725fc8。Apache-2.0，che
 蝾螈 body/aligned/spots 使用黄色区域启发式。aligned 归一化身体主轴，头尾 180° 尚未标准化。海龟原图以头部为主，head 对比采用宽松中心裁剪。当前缺少已验证的眼周检测框。角蜥 ventral 为保留宽边的腹部提议，以官方原图比较并保留原图的手部和环境。
 SuperPoint Open 使用 MIT 权重与 Apache-2.0 LightGlue，后者在 Magic Leap 版描述子上训练。两种 SuperPoint 变体的结果不可视为同一实验。
 with_external 保留单独配置。未引入无法确认图像许可或与角蜥官方隐藏测试独立性的 TCU 数据。
-
-复跑入口
-.venv-animalclef/bin/python -B scripts/benchmark_identity.py
-阶段日志、配置、checkpoint 来源、fit 参数、阈值试验、每对匹配统计和本地外层结果均保存在 身份识别基准 目录。

@@ -1,12 +1,5 @@
-# 课程交付源文件
+# 课程材料源码
 
-成品 PDF 和可编辑 PPT 位于[最终交付目录](../artifacts/coursework/)。
+[技术报告和 PPT](../artifacts/coursework/)与源文件一并提供。`paper/` 存放 CVPR LaTeX 文件和研究图表，`slides/` 存放 10 页演示稿的生成脚本。编译和生成命令见各目录的说明。
 
-| 目录或文件 | 用途 |
-| --- | --- |
-| [paper/](paper/) | CVPR LaTeX 报告、参考文献和图表生成源码 |
-| [slides/](slides/) | PPTX 生成器和中文讲稿 |
-| [check_documents.py](check_documents.py) | 验收 PDF、PPTX 和渲染结果 |
-| [project_README.md](project_README.md) | 课程压缩包内的复现说明模板 |
-
-使用[课程打包脚本](../scripts/package_coursework.py)从仓库和本地缓存生成提交包。
+[项目说明](project_README.md)随课程压缩包提供。

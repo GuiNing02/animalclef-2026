@@ -16,6 +16,16 @@ from complete_local_matches import setup
 ROOT = Path(__file__).resolve().parents[1]
 
 
+MODEL_BUNDLE_README = """# 最终模型包
+
+解压后将目录 final_models 作为预测重放命令的 --models 参数。
+
+猞猁使用多特征 Logistic，海龟使用 LightGBM，蝾螈使用全局和斑点区域的固定融合，角蜥使用局部几何规则。注册表记录所用参数、已有图库及候选图对。
+
+预测重放还需要竞赛数据和与送评版本相对应的全局特征、局部匹配记录。第三方预训练权重遵循上游许可。
+"""
+
+
 def make_models(project, raw, out):
     release_dir = artifact_dir(project, "release_evaluation")
     frozen_path = release_dir / "frozen_config.json"
@@ -108,15 +118,7 @@ def make_models(project, raw, out):
     score = {"type":"texas_affine","support_count":cache.options["texas"]["support_count"], "fitted_parameters":False}
     store_route(texas,build,score,data,edges,[branch("aliked","raw",1024,benchmark_match_files(texas,"raw","aliked"))])
     store_json(root/"registry.json",manifest)
-    (root/"README.md").write_text(
-        "# Final model bundle\n\n"
-        "Unzip this archive and point `scripts/replay_submission.py replay --models` at this directory. "
-        "The registry includes the exact 25-feature Lynx Logistic coefficients and scaler, Sea Turtle's "
-        "42-feature LightGBM binary scorer in `lgbm.txt`, the retained Salamander DINOv2 and ALIKED isotonic "
-        "calibrators, and the fixed unlabeled Texas rule. It also stores the released candidate keys, gallery "
-        "row indices, feature order, graph thresholds, and SHA-256 fingerprints for the frozen caches. "
-        "Only the final turtle booster is included. Third-party weights are downloaded separately.\n",
-        encoding="utf-8")
+    (root/"README.md").write_text(MODEL_BUNDLE_README, encoding="utf-8")
     files = sorted(p for p in root.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     (root/"SHA256SUMS").write_text("".join(f"{sha256_file(p)}  {p.relative_to(root)}\n" for p in files),encoding="utf-8")
     archive = out/"AnimalCLEF2026_FinalModels.zip"

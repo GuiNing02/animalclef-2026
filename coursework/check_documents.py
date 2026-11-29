@@ -38,6 +38,12 @@ def audit(out, screenshot):
         r"\b(?:GPU|Python|PyTorch|CUDA|HDF5|SHA-256)\b|显存|运行耗时|文件路径|缓存目录|模型下载|单元测试",
         re.IGNORECASE,
     )
+    editorial = re.compile(
+        r"/(?:home|mnt)/|[A-Z]:\\\\Users\\\\|/Users/|_{4,}|SHA(?:-?256|256sum)|"
+        r"用户确认|按(?:照)?用户要求|用户提供|待用户填写|留待用户|"
+        r"user[- ]provided|author confirmed|ChatGPT|Codex",
+        re.IGNORECASE,
+    )
     bodies = []
     for index, (slide, page) in enumerate(zip(slides.slides, preview), 1):
         rendered = page.get_text()
@@ -47,6 +53,7 @@ def audit(out, screenshot):
         assert len(notes) > 30 and re.search(r"[\u3400-\u9fff]", notes)
         assert not chronological.search(notes), index
         assert not engineering.search(rendered + "\n" + notes), index
+        assert not editorial.search(rendered + notes), index
         bodies.append(body)
         assert "\ufffd" not in body
         for shape in slide.shapes:
@@ -111,6 +118,8 @@ def audit(out, screenshot):
     assert all(p.rect.width==612 and p.rect.height==792 for p in report)
     text="\n".join(page.get_text() for page in report)
     assert not chronological.search(text)
+    assert not engineering.search(text)
+    assert not editorial.search(text)
     for excerpt in ("0.57086", "0.51987", "References", "Contribution statement", "after deadline",
                     "Data and Task", "Evaluation Protocol", "Limitations and Risks", "0.90144", "0.55118"):
         assert excerpt in text,excerpt
@@ -121,7 +130,7 @@ def audit(out, screenshot):
     assert any((img[2],img[3])==size for page in report for img in page.get_images())
     assert any("NimbusRomNo9L-Regu" in font[3] for page in report for font in page.get_fonts())
     contact(report,out/"rendered/report_contact.png",3,.465,"Page")
-    print("Slides: 10 in the required order, editable text, original images, verified results and no engineering details")
+    print("Slides: 10 in the required order, editable text, original images, verified results and presentation-language checks passed")
     print(f"Report: {len(report)} pages, CVPR Times-family text, actual score screenshot, and contribution statement")
 
 

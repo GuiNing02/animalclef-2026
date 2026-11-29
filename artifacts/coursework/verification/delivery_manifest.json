@@ -1,13 +1,10 @@
 {
-  "models_zip_sha256": "1a1b3b5c4eb99ca62657d38bf79e39fadb0519f6da332d4ffa11a9cecaedf2bd",
-  "files": {
-    "artifacts/coursework/report.pdf": "e17ecb3a56d6d10de1fe9ee2cb4198eb7f01bb06701ef3fbb6f07dc643d4df3a",
-    "artifacts/coursework/presentation.pptx": "1bc2e11dd4bba2d7a94fe756869a72b98c99dd48c1ebf578812ef95a351d26fb"
+  "report": "artifacts/coursework/report.pdf",
+  "presentation": {
+    "file": "artifacts/coursework/presentation.pptx",
+    "slides": 10
   },
-  "submission_filename_on_kaggle": "submission1.csv",
-  "submission_association": "User confirmed rename only, no content change",
-  "metadata_fields": "Left blank at user request",
-  "model_link": "Model ZIP delivered separately. Teacher-accessible URL is left for the user.",
-  "archived_package_source": "https://github.com/GuiNing02/animalclef-2026/tree/e7dd03b097468243ccfc98edbf63e386bb66437d",
-  "archived_coursework_zip_sha256": "681be022a4f97c7d090456ecf3e93680a595bb711d4ecfc3a014574f17dc7d35"
+  "acceptance": "artifacts/coursework/verification/acceptance.md",
+  "coursework_archive": "AnimalCLEF2026_Coursework.zip",
+  "separate_model_bundle": "AnimalCLEF2026_FinalModels.zip"
 }

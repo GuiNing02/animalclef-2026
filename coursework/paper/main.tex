@@ -5,9 +5,7 @@
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 \title{Multi-Species Animal Re-identification with Global Retrieval and Local Geometry}
-\author{Name \underline{\hspace{1.32in}}\hspace{1em} Student ID \underline{\hspace{1.0in}}\\
-Institution \underline{\hspace{1.28in}}\hspace{1em} Course \underline{\hspace{1.17in}}\\
-Computer vision course project\enspace\textbar\enspace Single-author submission}
+\author{Computer Vision Course Project}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -126,13 +124,13 @@ Horned lizard & ALIKED (1024), affine support and confidence & All 37,401 query 
 
 \section{Evaluation Protocol}
 \paragraph{Identity-disjoint comparison.}
-We split the public labeled identities into Fit, Calib and Confirm (seed 61423). Identities linked by exact image hashes or flagged near-duplicate components are kept in the same partition. Fit is used to estimate scoring functions with candidate pairs, hard negatives and background pairs. Calib selects score features, candidate settings and graph cuts. Confirm is scored after model and threshold selection are frozen. It has 143 lynx photos (11 identities), 310 salamander photos (117 identities) and 1,801 turtle photos (87 identities), including gallery references. Gallery images contribute labels during inference and are excluded from query metrics.
+We split the public labeled identities into Fit, Calib and Confirm (seed 61423). Identities linked by exact duplicate images or flagged near-duplicate components are kept in the same partition. Fit is used to estimate scoring functions with candidate pairs, hard negatives and background pairs. Calib selects score features, candidate settings and graph cuts. Confirm is scored after model and threshold selection are frozen. It has 143 lynx photos (11 identities), 310 salamander photos (117 identities) and 1,801 turtle photos (87 identities), including gallery references. Gallery images contribute labels during inference and are excluded from query metrics.
 
 \paragraph{Metrics.}
 Adjusted Rand index (ARI) measures agreement between the inferred and true partitions after correction for chance~\cite{ari}. Adjusted mutual information (AMI) measures information shared by the partitions, also correcting for chance~\cite{ami}. Pair precision measures how often co-clustered queries share a true identity. Pair recall measures how many same-identity query pairs are co-clustered. False merges and false splits count these two types of pair error. Known-query Top-1 tests whether the first gallery retrieval has the right identity. The retrieval evaluation therefore describes known individuals, and mixed-query clustering also includes unknown ones.
 
-\paragraph{Implementation.}
-DINOv2 ViT-B/14 uses $518\times518$ inputs and 768-dimensional embeddings. Mega-T uses $224\times224$ and 768 dimensions. Mega-L uses $384\times384$ and 1,536 dimensions. Local extraction and matching use FP32. Inference used TITAN X Pascal GPUs with PyTorch 2.5.1 and CUDA 12.1. Descriptor and match summaries are cached. Inference and export with cached evidence and saved species predictions took 9.84 minutes. The CSV was verified against the official sample for one row per query, sample row order and identity-partition preservation.
+\paragraph{Global encoders.}
+DINOv2 ViT-B/14 uses $518\times518$ inputs and 768-dimensional embeddings. Mega-T uses $224\times224$ and 768 dimensions. Mega-L uses $384\times384$ and 1,536 dimensions.
 
 \section{Results}
 \subsection{Global retrieval and local candidate coverage}
@@ -183,7 +181,7 @@ Figure~\ref{fig:matches} shows actual LightGlue correspondences. The same-identi
 \end{figure*}
 
 \subsection{Official test submission}
-The 2,409 official queries produce 160 lynx, 643 salamander, 185 turtle and 216 lizard predicted clusters. The Kaggle screenshot (Fig.~\ref{fig:screenshot}) records \textbf{0.51987 Public ARI} and \textbf{0.57086 Private ARI}. The author confirmed that the validated CSV was uploaded with only the filename changed to \texttt{submission1.csv}. The submission was evaluated after the deadline. The scores are aggregate measurements of the submitted partition. Species-level official test ARI is unavailable, and cluster counts measure output structure rather than recognition quality.
+The 2,409 official queries produce 160 lynx, 643 salamander, 185 turtle and 216 lizard predicted clusters. The Kaggle screenshot (Fig.~\ref{fig:screenshot}) records \textbf{0.51987 Public ARI} and \textbf{0.57086 Private ARI}. The submission was evaluated after the deadline. The scores are aggregate measurements of the submitted partition. Species-level official test ARI is unavailable, and cluster counts measure output structure rather than recognition quality.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.99\textwidth]{figures/kaggle_actual.png}
@@ -205,7 +203,7 @@ A weak link can affect membership beyond its endpoints. The official turtle run 
 The data expose two different obstacles to open-set identification: sparse repeated observations and appearance changes across views. Global descriptors help shortlist lynx and turtle matches, while local geometry can support a decision through spatially consistent markings. The held-out experiments favor learned pair scores for lynx and turtles and fixed fusion for the tested salamander configurations. The four-species submission attains 0.57086 Private ARI and 0.51987 Public ARI. The cross-view, sample-size and pretrained-data limitations bound the conclusions from these metrics.
 
 \paragraph{Contribution statement.}
-This is a single-author course project. The sole group member completed data analysis, implementation, experiments, validation, and preparation of the report and presentation.
+This course project was completed independently.
 
 {\small
 \bibliographystyle{ieeenat_fullname}

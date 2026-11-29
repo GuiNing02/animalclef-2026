@@ -1,5 +1,7 @@
-# 最终交付物
+# 课程交付
 
-[coursework/](coursework/) 包含最终报告和可编辑 PPT。成绩、交付清单和验收日志位于 [verification/](coursework/verification/)。
+- [技术报告 PDF](coursework/report.pdf)
+- [10 页可编辑 PPT](coursework/presentation.pptx)
+- [验收说明](coursework/verification/acceptance.md)
 
-可浏览的历史报告归入[历史实验结果](../docs/results/)。运行时生成的特征、预测和大型缓存按[实验手册](../docs/experiments.md)保存在本地工作区。
+各种方法的对照实验、负面结果和评估范围见[实验记录](../docs/results/README.md)。

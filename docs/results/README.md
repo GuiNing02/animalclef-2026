@@ -1,16 +1,16 @@
-# 历史实验结果
+# 实验记录
 
-这里收录各项实验的报告、指标摘要和小型核查记录。执行命令见[实验手册](../experiments.md)，最终报告和幻灯片见[课程交付目录](../../artifacts/coursework/)。
+按研究问题组织不同协议的实验。采用同一分区的结果可以横向比较。历史基线、Calib、独立 Confirm 和 Kaggle 测试各有用途，分数分别报告。
 
-| 目录 | 查阅内容 |
+| 研究问题 | 实验记录 |
 | --- | --- |
-| [gpu_validation](gpu_validation/) | GPU 与模型部署验证 |
-| [identity_benchmark](identity_benchmark/) | 数据审计、嵌入和身份检索基准 |
-| [graph_ablation](graph_ablation/) | 聚类图和重排消融 |
-| [candidate_ablation](candidate_ablation/) | 候选集比较和基线推理 |
-| [baseline_submission](baseline_submission/) | 基线提交、格式核验和身份锚定审计 |
-| [embedding_benchmark](embedding_benchmark/) | 全局表征和配对评分比较 |
-| [species_benchmark](species_benchmark/) | 物种级配对评分与聚类分析 |
-| [release_evaluation](release_evaluation/) | 最终模型选择和局部证据覆盖 |
+| 局部匹配的数值稳定性 | [单图对精度对照](gpu_validation/reports/gpu_validation_report.txt) |
+| 数据分布、特征和局部几何的影响 | [身份识别基准](identity_benchmark/reports/official_only/identity_benchmark_report.txt) |
+| 图约束与邻域重排 | [图聚类消融](graph_ablation/official_only_v1/graph_ablation_report.md) |
+| 候选覆盖与跨视角检索 | [候选集对照](candidate_ablation/official_only_v1/candidate_ablation_report.md) |
+| 基线聚类和预测的结构 | [基线结果](baseline_submission/final_report.md) · [图像与身份锚定审计](baseline_submission/gallery_audit.md) |
+| 全局表征、配对评分与预训练来源 | [编码器对照](embedding_benchmark/embedding_benchmark_report.md) · [模型来源与许可](embedding_benchmark/deployment/source_review.md) |
+| 按物种比较鉴别线索与聚类规则 | [猞猁投影、蝾螈配对与海龟对照](species_benchmark/species_benchmark_report.md) |
+| 覆盖诊断、模型选择及独立验证 | [最终方案评估](release_evaluation/release_report.md) |
 
-历史记录中的源码与缓存哈希指向最初生成结果时的文件。原始记录和完整交付包清单可在[原仓库快照](https://github.com/GuiNing02/animalclef-2026/tree/e7dd03b097468243ccfc98edbf63e386bb66437d)中查阅。预测回放读取本地缓存，旧目录由[兼容清单](../../compatibility/cache_layout.json)识别。
+[复现指南](../experiments.md) · [技术报告](../../artifacts/coursework/report.pdf)
